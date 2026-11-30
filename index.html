@@ -411,6 +411,52 @@
       font-size: 18px;
     }
 
+    .music-works {
+      scroll-margin-top: 165px;
+    }
+
+    .music-works h3 {
+      color: var(--fern);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .music-works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--paper);
+    }
+
+    .music-work {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+      align-items: center;
+      gap: 10px 20px;
+      padding: 14px 0;
+    }
+
+    .music-work + .music-work {
+      border-top: 1px solid var(--border);
+    }
+
+    .music-work h4 {
+      color: var(--fern);
+      font-size: 17px;
+    }
+
+    .music-work audio {
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .music-work {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Story & Packaging */
     .story-grid {
       display: grid;
@@ -826,6 +872,39 @@
         </div>
       </div>
 
+      <div class="music-works" id="music-works" aria-labelledby="music-works-title">
+        <h3 class="serif" id="music-works-title">音乐作品</h3>
+        <ul class="music-works-list">
+          <li class="music-work">
+            <h4 id="song-that-day">那天</h4>
+            <audio controls preload="none" aria-labelledby="song-that-day">
+              <source src="music-that-day.mp3" type="audio/mpeg" />
+              <a href="music-that-day.mp3">收听《那天》</a>
+            </audio>
+          </li>
+          <li class="music-work">
+            <h4 id="song-peach-blossom-fan">桃花扇</h4>
+            <audio controls preload="none" aria-labelledby="song-peach-blossom-fan">
+              <source src="music-peach-blossom-fan.mp3" type="audio/mpeg" />
+              <a href="music-peach-blossom-fan.mp3">收听《桃花扇》</a>
+            </audio>
+          </li>
+          <li class="music-work">
+            <h4 id="song-home-with-you">有你的家</h4>
+            <audio controls preload="none" aria-labelledby="song-home-with-you">
+              <source src="music-home-with-you.mp3" type="audio/mpeg" />
+              <a href="music-home-with-you.mp3">收听《有你的家》</a>
+            </audio>
+          </li>
+          <li class="music-work">
+            <h4 id="song-dust-and-heart">尘与心</h4>
+            <audio controls preload="none" aria-labelledby="song-dust-and-heart">
+              <source src="music-dust-and-heart.mp3" type="audio/mpeg" />
+              <a href="music-dust-and-heart.mp3">收听《尘与心》</a>
+            </audio>
+          </li>
+        </ul>
+      </div>
     </section>
 
     <!-- 品牌故事与养护 -->
@@ -902,17 +981,20 @@
         video.focus();
       });
 
-      video.addEventListener("play", () => {
-        document.querySelectorAll(".studio-diary-frame video").forEach((other) => {
-          if (other !== video) other.pause();
-        });
-      });
-
       video.addEventListener("ended", () => {
         const restoreFocus = document.activeElement === video;
         video.load();
         showPoster();
         if (restoreFocus) play.focus();
+      });
+    });
+
+    const mediaPlayers = document.querySelectorAll(".studio-diary-frame video, .music-work audio");
+    mediaPlayers.forEach((player) => {
+      player.addEventListener("play", () => {
+        mediaPlayers.forEach((other) => {
+          if (other !== player) other.pause();
+        });
       });
     });
 
