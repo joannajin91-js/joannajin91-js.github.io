@@ -1293,14 +1293,64 @@ body::before { opacity: 0.12; }
   background: var(--route-paper);
   color: var(--ink);
 }
-.postcard img {
+.postcard-stage {
   min-width: 0;
   height: 100%;
   max-height: 450px;
-  aspect-ratio: auto;
   padding: clamp(18px, 3vw, 38px);
   background: #e7e9df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.postcard-stage .postcard-static-img {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  padding: 0;
+  background: transparent;
   filter: none;
+}
+.postcard-stage.is-auckland .postcard-static-img { display: none; }
+.auckland-slider-box {
+  display: none;
+  position: relative;
+  width: min(100%, 455px);
+  max-height: 100%;
+  aspect-ratio: 870 / 710;
+  overflow: hidden;
+  filter: drop-shadow(0 10px 18px rgba(32, 43, 32, 0.13));
+}
+.postcard-stage.is-auckland .auckland-slider-box { display: block; }
+.postcard-stage .auckland-bg-img,
+.postcard-stage .auckland-boat-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  filter: none;
+  display: block;
+}
+.postcard-stage .auckland-boat-img {
+  pointer-events: none;
+  will-change: transform;
+  animation: aucklandBoatSail 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes aucklandBoatSail {
+  0%, 8%   { transform: translate3d(-5.8%, 0, 0); }
+  48%, 54% { transform: translate3d(13.2%, -0.35%, 0); }
+  92%, 100%{ transform: translate3d(-5.8%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard-stage .auckland-boat-img { animation: none; }
 }
 .postcard figcaption { min-width: 0; padding: clamp(19px, 3vw, 39px); }
 .postcard h3 {
@@ -1331,7 +1381,8 @@ body::before { opacity: 0.12; }
 @media (max-width: 860px) {
   .journey-stage { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
   .postcard { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .postcard img { max-height: 290px; }
+  .postcard-stage { max-height: 290px; padding: 20px 20px 8px; }
+  .auckland-slider-box { width: auto; height: 100%; max-width: 100%; }
 }
 
 @media (max-width: 640px) {
@@ -1342,7 +1393,7 @@ body::before { opacity: 0.12; }
   .navlinks { column-gap: 10px; row-gap: 4px; }
   .journey-stage { grid-template-columns: minmax(0, 1fr); }
   .postcard { grid-row: 1; }
-  .postcard img { aspect-ratio: 4 / 3; max-height: 250px; height: auto; }
+  .postcard-stage { aspect-ratio: 4 / 3; max-height: 250px; height: auto; padding: 14px; }
   .postcard h3 { margin-block: 5px 8px; }
   .nz-map-card { width: min(100%, 330px); justify-self: center; }
   .city { font-size: clamp(11px, 3.3vw, 14px); padding-inline: 2px; }
@@ -1814,7 +1865,13 @@ p.hand-note {
         </div>
 
         <figure class="postcard" aria-live="polite">
-          <img alt="" width="640" height="400">
+          <div class="postcard-stage is-auckland" id="postcard-stage">
+            <img class="postcard-static-img" alt="" width="640" height="400">
+            <div class="auckland-slider-box">
+              <img class="auckland-bg-img" src="images/auckland-postcard-bg.png" alt="Auckland souvenir magnet" data-en-alt="Auckland souvenir magnet" data-zh-alt="奥克兰旅行冰箱贴">
+              <img class="auckland-boat-img" src="images/auckland-boat-sprite.png" alt="" aria-hidden="true">
+            </div>
+          </div>
           <figcaption>
             <span class="stop"></span>
             <h3></h3>
@@ -2128,9 +2185,15 @@ function choose(index, options = {}) {
   }
   mapCoordReadout.textContent = item.coord;
 
-  const image = card.querySelector("img");
-  if (image.getAttribute("src") !== item.img) image.src = item.img;
-  image.alt = chinese ? item.zh + "旅行冰箱贴" : item.name + " souvenir magnet";
+  const stage = document.getElementById("postcard-stage");
+  const isAuckland = index === 0;
+  if (stage) stage.classList.toggle("is-auckland", isAuckland);
+
+  const image = card.querySelector(".postcard-static-img");
+  if (!isAuckland && image) {
+    if (image.getAttribute("src") !== item.img) image.src = item.img;
+    image.alt = chinese ? item.zh + "旅行冰箱贴" : item.name + " souvenir magnet";
+  }
   card.querySelector(".stop").textContent = chinese ? (index < 2 ? "北岛" : "南岛") : (index < 2 ? "NORTH ISLAND" : "SOUTH ISLAND");
   card.querySelector("h3").textContent = chinese ? item.zh : item.name;
   card.querySelector("p").textContent = chinese ? item.copy : english[index];
