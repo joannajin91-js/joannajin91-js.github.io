@@ -1302,8 +1302,13 @@ body::before { opacity: 0.12; }
   background: #e7e9df;
   filter: none;
 }
-.postcard figcaption { padding: clamp(19px, 3vw, 39px); }
-.postcard h3 { font-size: clamp(30px, 3.65vw, 49px); overflow-wrap: anywhere; }
+.postcard figcaption { min-width: 0; padding: clamp(19px, 3vw, 39px); }
+.postcard h3 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
 .postcard p { font-size: 15px; }
 
 .fridge-showcase {
@@ -2090,6 +2095,19 @@ function focusMagnet(index, nudge = false) {
   }
 }
 
+function fitPostcardHeading() {
+  const heading = card.querySelector("h3");
+  if (!heading) return;
+  heading.style.fontSize = "";
+  const maxW = heading.clientWidth;
+  if (!maxW) return;
+  let size = parseFloat(getComputedStyle(heading).fontSize);
+  while (heading.scrollWidth > maxW && size > 18) {
+    size -= 1;
+    heading.style.fontSize = `${size}px`;
+  }
+}
+
 function choose(index, options = {}) {
   selected = index;
   const item = stops[index];
@@ -2116,6 +2134,7 @@ function choose(index, options = {}) {
   card.querySelector(".stop").textContent = chinese ? (index < 2 ? "北岛" : "南岛") : (index < 2 ? "NORTH ISLAND" : "SOUTH ISLAND");
   card.querySelector("h3").textContent = chinese ? item.zh : item.name;
   card.querySelector("p").textContent = chinese ? item.copy : english[index];
+  fitPostcardHeading();
 
   if (options.fromUser) {
     magnetHasInteracted = true;
@@ -2550,7 +2569,10 @@ function updateScrollThread() {
   scrollThread.style.height = `${pct.toFixed(2)}%`;
 }
 window.addEventListener("scroll", updateScrollThread, { passive: true });
-window.addEventListener("resize", updateScrollThread, { passive: true });
+window.addEventListener("resize", () => {
+  updateScrollThread();
+  fitPostcardHeading();
+}, { passive: true });
 updateScrollThread();
 
 setLanguage(language);
