@@ -6,6 +6,9 @@
 <title>Fernline Studio | A little wild. Made to be treasured.</title>
 <meta name="description" content="Fernline Studio by Joanna — hand-felted wool creations, New Zealand souvenir magnets, and original AI film &amp; music.">
 <link rel="icon" type="image/png" href="images/fernline-fern.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --cream: #f7f2e9;
@@ -1220,9 +1223,193 @@ button:focus-visible, a:focus-visible {
   .sheep-spark { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* Studio palette and anchor spacing */
+:root {
+  --cream: #f5f2e9;
+  --cream-soft: #fcfaf4;
+  --forest: #233a32;
+  --ink: #24362f;
+  --muted: #56635a;
+  --clay: #934d3b;
+  --rule: #d8d2c3;
+}
+
+html { scroll-padding-top: 94px; }
+body::before { opacity: 0.12; }
+.shell { width: min(1160px, calc(100% - 80px)); }
+.bar { background: rgba(245, 242, 233, 0.97); }
+.site-nav { min-height: 73px; padding-block: 9px; }
+.brand-lockup img { width: 135px; }
+.hero { border-radius: 12px; box-shadow: none; }
+.felt-work, .film-open, .music-panel, .hello-card { border-radius: 12px; }
+.felt-work, .music-panel, .hello-card { box-shadow: none; }
+
+/* Souvenir collection */
+.route {
+  --route-paper: #f8f4ea;
+  padding-block: clamp(45px, 6vw, 82px);
+  border-top: 0;
+  background: var(--forest);
+  color: var(--route-paper);
+}
+.route-header { margin-bottom: clamp(26px, 3vw, 38px); }
+.route-header .kicker { color: #edc39e; }
+.route h2 {
+  font-size: clamp(38px, 5.8vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.048em;
+}
+.route .guide { max-width: 54ch; color: #d5e0d6; }
+
+.cities {
+  gap: 8px;
+  border: 0;
+  margin-bottom: 16px;
+}
+.city {
+  border: 1px solid #7d9288;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--route-paper);
+  min-height: 46px;
+  padding: 9px 6px;
+}
+.city:hover { background: #385349; color: var(--route-paper); }
+.city[aria-pressed="true"] {
+  border-color: var(--route-paper);
+  background: var(--route-paper);
+  color: var(--forest);
+}
+.route button:focus-visible { outline-color: #edc39e; }
+
+.journey-stage { grid-template-columns: clamp(220px, 24vw, 300px) minmax(0, 1fr); gap: 16px; }
+.nz-map-card, .postcard { border: 0; border-radius: 10px; box-shadow: none; }
+.nz-map-meta { padding-inline: 14px; }
+.nz-map-label { letter-spacing: 0.06em; }
+.postcard {
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  background: var(--route-paper);
+  color: var(--ink);
+}
+.postcard img {
+  min-width: 0;
+  height: 100%;
+  max-height: 450px;
+  aspect-ratio: auto;
+  padding: clamp(18px, 3vw, 38px);
+  background: #e7e9df;
+  filter: none;
+}
+.postcard figcaption { padding: clamp(19px, 3vw, 39px); }
+.postcard h3 { font-size: clamp(30px, 3.65vw, 49px); overflow-wrap: anywhere; }
+.postcard p { font-size: 15px; }
+
+.fridge-showcase {
+  margin-top: clamp(30px, 5vw, 64px);
+  padding: clamp(15px, 3vw, 34px);
+  background: var(--route-paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.fridge-head h3 { font-weight: 400; }
+.fridge-board {
+  background: linear-gradient(140deg, #f4f5ee, #d9e2d9);
+  border-color: #fffdf7;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(32, 43, 32, 0.12);
+}
+
+@media (max-width: 860px) {
+  .journey-stage { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
+  .postcard { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .postcard img { max-height: 290px; }
+}
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 155px; }
+  .shell { width: calc(100% - 32px); }
+  .site-nav { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .brand-lockup img { width: 105px; }
+  .navlinks { column-gap: 10px; row-gap: 4px; }
+  .journey-stage { grid-template-columns: minmax(0, 1fr); }
+  .postcard { grid-row: 1; }
+  .postcard img { aspect-ratio: 4 / 3; max-height: 250px; height: auto; }
+  .postcard h3 { margin-block: 5px 8px; }
+  .nz-map-card { width: min(100%, 330px); justify-self: center; }
+  .city { font-size: clamp(11px, 3.3vw, 14px); padding-inline: 2px; }
+}
+
+/* Stitched scroll thread & interspersed handwritten notes */
+#scroll-thread {
+  position: fixed;
+  left: 14px;
+  top: 0;
+  width: 2px;
+  height: 0;
+  background: repeating-linear-gradient(var(--forest, #233a32) 0 7px, transparent 7px 13px);
+  opacity: 0.55;
+  z-index: 35;
+  pointer-events: none;
+  transition: height 80ms linear;
+}
+#scroll-thread img {
+  position: absolute;
+  left: -9px;
+  bottom: -16px;
+  width: 20px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 3px rgba(248, 244, 234, 0.92));
+}
+.collection {
+  border-top: 1.5px dashed rgba(35, 58, 50, 0.18);
+}
+.hand-note {
+  margin: 10px 0 0;
+  font-family: "Caveat", "Noto Serif SC", "Songti SC", cursive, serif;
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+  color: var(--clay, #9c4e36);
+}
+.hero .hand-note {
+  margin-top: 16px;
+}
+.felt-shop-head .hand-note {
+  margin: 4px 0 0;
+}
+#magnets .hand-note {
+  color: #edc39e;
+  margin-top: 10px;
+}
+.about-grid .hand-note {
+  margin-top: 14px;
+  color: var(--forest, #233a32);
+  opacity: 0.86;
+}
+.hello-card .hand-note {
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+.sheep-speech {
+  font-family: "Caveat", "Noto Serif SC", "Songti SC", cursive, serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  #scroll-thread { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scroll-thread { transition: none; }
+}
 </style>
 </head>
 <body>
+<div id="scroll-thread" aria-hidden="true"><img src="images/fernline-fern.png" alt=""></div>
 <div class="soft-cursor" id="soft-cursor" aria-hidden="true"></div>
 
 <header class="bar">
@@ -1262,6 +1449,7 @@ button:focus-visible, a:focus-visible {
       <div class="hero-cta-row">
         <a class="cta" href="#magnets" data-en="Explore the magnet collection →" data-zh="探索冰箱贴旅程 →">Explore the magnet collection →</a>
       </div>
+      <p class="hand-note" data-en="Hand-felted in Auckland, New Zealand ~" data-zh="新西兰奥克兰 · 手工羊毛毡 ~">Hand-felted in Auckland, New Zealand ~</p>
 
       <!-- Bespoke Fernline Interactive Little Sheep -->
       <div class="sheep-companion">
@@ -1422,7 +1610,10 @@ button:focus-visible, a:focus-visible {
     </div>
 
     <div class="felt-shop-head">
-      <h3 class="subheading" data-en="Studio shelf · Ready-to-treasure pieces" data-zh="工作室上架 · 手作单品">Studio shelf · Ready-to-treasure pieces</h3>
+      <div>
+        <h3 class="subheading" data-en="Studio shelf · Ready-to-treasure pieces" data-zh="工作室上架 · 手作单品">Studio shelf · Ready-to-treasure pieces</h3>
+        <p class="hand-note" data-en="each one has a little personality ~" data-zh="每一只小伙伴都有自己的小脾气 ~">each one has a little personality ~</p>
+      </div>
       <a class="shop-inquire-link" href="#contact" data-en="Commission or adopt a piece →" data-zh="联系定制或带走它 →">Commission or adopt a piece →</a>
     </div>
 
@@ -1500,11 +1691,12 @@ button:focus-visible, a:focus-visible {
     <div class="shell">
       <div class="route-header">
         <div>
-          <p class="kicker" data-en="02 / New Zealand souvenir magnets" data-zh="02 / 新西兰旅行冰箱贴">02 / New Zealand souvenir magnets</p>
+          <p class="kicker" data-en="New Zealand souvenir magnets" data-zh="新西兰旅行冰箱贴">New Zealand souvenir magnets</p>
           <h2 id="route-heading" data-en="One thread, four stops." data-zh="一根线，四站">One thread, four stops.</h2>
           <p class="guide" data-en="Follow the stitched map through four towns, then play with the magnets on the fridge door below." data-zh="沿着缝线地图走过四座城市，也可以在下方冰箱门上亲手吸一吸、摆一摆四枚冰箱贴。">
             Follow the stitched map through four towns, then play with the magnets on the fridge door below.
           </p>
+          <p class="hand-note" data-en="Tap a town — watch the little sheep travel ~" data-zh="点一点城市，看小羊去旅行 ~">Tap a town — watch the little sheep travel ~</p>
         </div>
       </div>
 
@@ -1581,6 +1773,7 @@ button:focus-visible, a:focus-visible {
       <div>
         <p class="kicker" data-en="03 / AI Cinema &amp; Original Sound" data-zh="03 / 影像与旋律">03 / AI Cinema &amp; Original Sound</p>
         <h2 class="collection-heading" data-en="Sound &amp; moving image" data-zh="声音与影像">Sound &amp; moving image</h2>
+        <p class="hand-note" data-en="Press play &amp; linger a while ~" data-zh="点一下，慢慢看、慢慢听 ~">Press play &amp; linger a while ~</p>
       </div>
     </div>
 
@@ -1679,6 +1872,7 @@ button:focus-visible, a:focus-visible {
         <p data-en="I’m Joanna, a designer based in New Zealand. I make needle-felted characters by hand. A small idea can slowly grow into a world you can see, hear and feel." data-zh="我是 Joanna，一名在新西兰创作的设计师。我一针一针做出羊毛毡角色，也让一个小念头，慢慢做成一个可以看见、听见、感受到的小世界。">
           I’m Joanna, a designer based in New Zealand. I make needle-felted characters by hand. A small idea can slowly grow into a world you can see, hear and feel.
         </p>
+        <p class="hand-note" data-en="Auckland, New Zealand · Wool · Time · A Little Heart" data-zh="新西兰奥克兰 · 羊毛 · 时间 · 一点偏心">Auckland, New Zealand · Wool · Time · A Little Heart</p>
       </div>
 
       <figure class="film-work" id="studio-diary">
@@ -1702,6 +1896,7 @@ button:focus-visible, a:focus-visible {
   <!-- 5. Say hello / Contact -->
   <section class="shell hello-card reveal" id="contact" aria-labelledby="hello-heading">
     <h2 id="hello-heading" data-en="Say hello" data-zh="打个招呼">Say hello</h2>
+    <p class="hand-note" data-en="Custom pieces &amp; warm hellos ~" data-zh="定制、合作，或写一封温柔的信 ~">Custom pieces &amp; warm hellos ~</p>
     <p data-en="For commissions, collaborations, or simply to say hello." data-zh="定制、合作，或者只是打个招呼，都欢迎来信。">
       For commissions, collaborations, or simply to say hello.
     </p>
@@ -2254,6 +2449,21 @@ copyEmailBtn.addEventListener("click", async () => {
     copyEmailBtn.textContent = email;
   }, 2200);
 });
+
+const scrollThread = document.getElementById("scroll-thread");
+function updateScrollThread() {
+  if (!scrollThread) return;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  if (maxScroll <= 0) {
+    scrollThread.style.height = "0%";
+    return;
+  }
+  const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+  scrollThread.style.height = `${pct.toFixed(2)}%`;
+}
+window.addEventListener("scroll", updateScrollThread, { passive: true });
+window.addEventListener("resize", updateScrollThread, { passive: true });
+updateScrollThread();
 
 setLanguage(language);
 </script>
