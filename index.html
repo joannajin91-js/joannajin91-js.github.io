@@ -568,12 +568,12 @@ h1 em { font-style: italic; color: #f2d9c2; }
 .map-traveler-sheep {
   position: absolute;
   left: 60.5%;
-  top: 15.5%;
-  width: 17%;
+  top: 14.2%;
+  width: 13.5%;
   transform: translate(-50%, -62%);
   z-index: 6;
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(32, 43, 32, 0.26));
+  filter: drop-shadow(0 5px 8px rgba(32, 43, 32, 0.24));
   transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .map-traveler-sheep img {
@@ -597,8 +597,8 @@ h1 em { font-style: italic; color: #f2d9c2; }
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: #ebe4d4;
-  border-top: 1px solid var(--rule);
+  background: #f3eee3;
+  border-top: 1px solid rgba(32, 43, 32, 0.08);
 }
 .nz-map-label {
   font-size: 10.5px;
@@ -612,20 +612,26 @@ h1 em { font-style: italic; color: #f2d9c2; }
 .postcard {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
-  align-items: center;
-  background: #e9e4d7;
+  align-items: stretch;
+  background: #f3eee3;
   border: 1px solid var(--rule);
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: 0 14px 30px rgba(32, 43, 32, 0.06);
 }
 .postcard img {
   height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: #f2eee5;
-  padding: 14px;
+  background: #ffffff;
+  padding: 18px;
 }
-.postcard figcaption { padding: clamp(22px, 4vw, 50px); }
+.postcard figcaption {
+  padding: clamp(22px, 4vw, 50px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .postcard h3 {
   font-size: clamp(27px, 3.6vw, 42px);
   line-height: 1.08;
@@ -1612,10 +1618,10 @@ button:focus-visible, a:focus-visible {
 <script>
 // --- 1. Data & Bilingual Setup ---
 const stops = [
-  { name: "Auckland", zh: "奥克兰", img: "images/magnet-auckland.jpg", sheep: [60.5, 16.5], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
-  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-rotorua.jpg", sheep: [78.5, 26.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
-  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-wanaka.jpg", sheep: [25.5, 72.5], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
-  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-queenstown.jpg", sheep: [19.0, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
+  { name: "Auckland", zh: "奥克兰", img: "images/magnet-auckland.jpg", sheep: [60.5, 14.2], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
+  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-rotorua.jpg", sheep: [77.5, 24.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
+  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-wanaka.jpg", sheep: [25.0, 72.0], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
+  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-queenstown.jpg", sheep: [18.5, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
 ];
 const english = [
   "Sail around Auckland Harbour past the Sky Tower, Harbour Bridge and distant sailboats.",
