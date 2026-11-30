@@ -499,29 +499,6 @@ h1 em { font-style: italic; color: #f2d9c2; }
   font-size: 15px;
 }
 
-.mode-switch {
-  display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--cream-soft);
-}
-.mode-switch button {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-.mode-switch button[aria-pressed="true"] {
-  background: var(--forest);
-  color: var(--cream);
-}
-
 .cities {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -627,23 +604,42 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 
 /* Interactive Fridge Magnet Board (using real magnet photos!) */
-.fridge-board-wrap {
-  display: none;
+.fridge-showcase {
+  margin-top: 30px;
+  padding: clamp(24px, 4vw, 36px);
+  border-radius: 24px;
+  border: 1px solid rgba(43, 60, 37, 0.08);
+  background-color: #e8ede0;
+  background-image: radial-gradient(rgba(43, 60, 37, 0.14) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
 }
-.fridge-board-wrap.is-active {
-  display: block;
+.fridge-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 20px;
 }
-.journey-stage.is-hidden {
-  display: none;
+.fridge-head h3 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2b3c25;
+}
+.fridge-head p {
+  margin: 6px 0 0;
+  color: #354230;
+  font-size: 14.5px;
 }
 
 .fridge-board {
   position: relative;
-  height: 460px;
-  background: linear-gradient(155deg, #eef1ea 0%, #dfe7dc 100%);
-  border: 1px solid var(--rule);
-  border-radius: 18px;
-  box-shadow: inset 0 2px 18px rgba(255, 255, 255, 0.85);
+  height: 390px;
+  background: linear-gradient(125deg, #f9fbfc 0%, #e5ebef 56%, #d4dee4 100%);
+  border: 6px solid #ffffff;
+  border-radius: 26px;
+  box-shadow: 0 22px 44px rgba(32, 43, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
   user-select: none;
 }
@@ -652,58 +648,69 @@ h1 em { font-style: italic; color: #f2d9c2; }
   right: 26px;
   top: 50%;
   transform: translateY(-50%);
-  width: 9px;
-  height: 120px;
+  width: 11px;
+  height: 180px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(32, 43, 32, 0.12);
+  background: linear-gradient(180deg, #b8c2c8 0%, #9faab1 100%);
+  box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(32, 43, 32, 0.12);
   pointer-events: none;
 }
 .fridge-caption {
   position: absolute;
-  left: 26px;
-  bottom: 22px;
+  left: 20px;
+  bottom: 16px;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(32, 43, 32, 0.08);
+  border-radius: 999px;
+  padding: 5px 14px;
   pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 .fridge-caption strong {
-  display: block;
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: 20px;
+  font-family: Georgia, "Songti SC", serif;
+  font-weight: 600;
+  font-size: 13px;
   color: var(--forest);
 }
 .fridge-caption span {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .fridge-reset {
-  position: absolute;
-  right: 22px;
-  top: 18px;
-  z-index: 15;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(43, 60, 37, 0.16);
   border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 12px;
+  padding: 7px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #2b3c25;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.fridge-reset:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
 }
 
 .real-magnet {
   position: absolute;
-  width: 170px;
-  background: #fffdf9;
-  padding: 7px 7px 10px;
-  border: 1px solid rgba(32, 43, 32, 0.12);
-  border-radius: 12px;
-  box-shadow: 0 12px 26px rgba(32, 43, 32, 0.14);
+  width: 175px;
+  background: #ffffff;
+  padding: 6px;
+  border: 1px solid rgba(32, 43, 32, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 14px 26px rgba(32, 43, 32, 0.16);
   cursor: grab;
   touch-action: none;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .real-magnet.is-selected {
   border-color: var(--clay);
-  box-shadow: 0 18px 34px rgba(162, 74, 53, 0.2);
+  box-shadow: 0 18px 34px rgba(162, 74, 53, 0.24);
 }
 .real-magnet.is-nudged {
   animation: magnetNudge 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -714,21 +721,13 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 .real-magnet:active {
   cursor: grabbing;
-  box-shadow: 0 22px 42px rgba(32, 43, 32, 0.22);
+  box-shadow: 0 24px 44px rgba(32, 43, 32, 0.24);
 }
 .real-magnet img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: 12px;
   pointer-events: none;
-}
-.real-magnet span {
-  display: block;
-  margin-top: 6px;
-  font-size: 12px;
-  font-family: Georgia, "Songti SC", serif;
-  color: var(--ink);
-  text-align: center;
 }
 
 /* Sound & Moving Image */
@@ -1116,9 +1115,11 @@ button:focus-visible, a:focus-visible {
   .navlinks { gap: 12px; font-size: 13px; flex-wrap: wrap; justify-content: flex-end; }
   .felt-grid, .film-grid { grid-template-columns: 1fr; gap: 22px; }
   .record { max-width: 140px; margin: auto; }
-  .fridge-board { height: 500px; }
-  .real-magnet { width: 132px; }
-  .fridge-caption { right: 20px; bottom: 16px; left: 18px; }
+  .fridge-board { height: 420px; border-width: 4px; border-radius: 20px; }
+  .fridge-handle { right: 14px; width: 8px; height: 120px; }
+  .real-magnet { width: 132px; border-radius: 14px; padding: 4px; }
+  .real-magnet img { border-radius: 10px; }
+  .fridge-caption { left: 14px; right: 14px; bottom: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1336,13 +1337,9 @@ button:focus-visible, a:focus-visible {
         <div>
           <p class="kicker" data-en="02 / New Zealand souvenir magnets" data-zh="02 / 新西兰旅行冰箱贴">02 / New Zealand souvenir magnets</p>
           <h2 id="route-heading" data-en="One thread, four stops." data-zh="一根线，四站">One thread, four stops.</h2>
-          <p class="guide" data-en="Choose a town along the stitched map—or switch to the fridge board to arrange the magnets yourself." data-zh="沿着缝线地图选一座城市，或者切换到「冰箱贴互动墙」亲手把它们摆一摆。">
-            Choose a town along the stitched map—or switch to the fridge board to arrange the magnets yourself.
+          <p class="guide" data-en="Follow the stitched map through four towns, then play with the magnets on the fridge door below." data-zh="沿着缝线地图走过四座城市，也可以在下方冰箱门上亲手吸一吸、摆一摆四枚冰箱贴。">
+            Follow the stitched map through four towns, then play with the magnets on the fridge door below.
           </p>
-        </div>
-        <div class="mode-switch" role="group" aria-label="Display mode" data-en-label="Display mode" data-zh-label="展示模式">
-          <button type="button" id="mode-route" aria-pressed="true" data-en="Route &amp; Postcard" data-zh="旅程明信片">Route &amp; Postcard</button>
-          <button type="button" id="mode-fridge" aria-pressed="false" data-en="Fridge Board" data-zh="冰箱贴互动墙">Fridge Board</button>
         </div>
       </div>
 
@@ -1380,31 +1377,34 @@ button:focus-visible, a:focus-visible {
         </figure>
       </div>
 
-      <!-- Mode B: Interactive Fridge Magnet Board with Real Photos -->
-      <div class="fridge-board-wrap" id="fridge-board-wrap">
+      <!-- Interactive Fridge Magnet Board with Real Photos -->
+      <div class="fridge-showcase" id="fridge-board-wrap">
+        <div class="fridge-head">
+          <div>
+            <h3 data-en="New Zealand Fridge Magnets" data-zh="新西兰冰箱贴互动墙">New Zealand Fridge Magnets</h3>
+            <p data-en="Grab a magnet and stick it wherever you like on the fridge door." data-zh="抓住一枚冰箱贴，把它吸到冰箱门上任何你喜欢的位置。">Grab a magnet and stick it wherever you like on the fridge door.</p>
+          </div>
+          <button type="button" class="fridge-reset" id="fridge-reset" data-en="Reset layout" data-zh="恢复排版">Reset layout</button>
+        </div>
+
         <div class="fridge-board" id="fridge-board">
           <div class="fridge-handle" aria-hidden="true"></div>
-          <button type="button" class="fridge-reset" id="fridge-reset" data-en="Reset layout" data-zh="恢复排版">Reset layout</button>
           <div class="fridge-caption" id="fridge-caption" aria-live="polite">
             <strong id="fridge-caption-title" data-en="Fernline Fridge" data-zh="Fernline 冰箱门">Fernline Fridge</strong>
-            <span id="fridge-caption-note" data-en="Drag your favourite souvenir magnets anywhere on the door" data-zh="在冰箱门上自由拖拽四枚实拍冰箱贴">Drag your favourite souvenir magnets anywhere on the door</span>
+            <span id="fridge-caption-note" data-en="Drag or tap any magnet" data-zh="拖拽或点击任意冰箱贴">Drag or tap any magnet</span>
           </div>
 
-          <div class="real-magnet" tabindex="0" data-stop="0" data-x="8" data-y="16" data-mx="8" data-my="14" style="left:8%; top:16%; transform:rotate(-4deg);">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="0" data-x="8" data-y="24" data-mx="8" data-my="14" style="left:8%; top:24%; transform:rotate(-10deg);" aria-label="Auckland magnet" data-en-label="Auckland magnet" data-zh-label="奥克兰冰箱贴">
             <img src="images/magnet-auckland.jpg" alt="Auckland magnet" data-en-alt="Auckland magnet" data-zh-alt="奥克兰冰箱贴">
-            <span data-en="Auckland" data-zh="奥克兰">Auckland</span>
           </div>
-          <div class="real-magnet" tabindex="0" data-stop="1" data-x="33" data-y="20" data-mx="52" data-my="16" style="left:33%; top:20%; transform:rotate(3deg);">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="1" data-x="30" data-y="27" data-mx="50" data-my="16" style="left:30%; top:27%; transform:rotate(-8deg);" aria-label="Rotorua magnet" data-en-label="Rotorua magnet" data-zh-label="罗托鲁瓦冰箱贴">
             <img src="images/magnet-rotorua.jpg" alt="Rotorua magnet" data-en-alt="Rotorua magnet" data-zh-alt="罗托鲁瓦冰箱贴">
-            <span data-en="Rotorua" data-zh="罗托鲁瓦">Rotorua</span>
           </div>
-          <div class="real-magnet" tabindex="0" data-stop="2" data-x="58" data-y="16" data-mx="10" data-my="48" style="left:58%; top:16%; transform:rotate(-3deg);">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="2" data-x="52" data-y="28" data-mx="10" data-my="50" style="left:52%; top:28%; transform:rotate(2deg);" aria-label="Wānaka magnet" data-en-label="Wānaka magnet" data-zh-label="瓦纳卡冰箱贴">
             <img src="images/magnet-wanaka.jpg" alt="Wānaka magnet" data-en-alt="Wānaka magnet" data-zh-alt="瓦纳卡冰箱贴">
-            <span data-en="Wānaka" data-zh="瓦纳卡">Wānaka</span>
           </div>
-          <div class="real-magnet" tabindex="0" data-stop="3" data-x="40" data-y="50" data-mx="50" data-my="50" style="left:40%; top:50%; transform:rotate(4deg);">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="3" data-x="72" data-y="27" data-mx="50" data-my="48" style="left:72%; top:27%; transform:rotate(-12deg);" aria-label="Queenstown magnet" data-en-label="Queenstown magnet" data-zh-label="皇后镇冰箱贴">
             <img src="images/magnet-queenstown.jpg" alt="Queenstown magnet" data-en-alt="Queenstown magnet" data-zh-alt="皇后镇冰箱贴">
-            <span data-en="Queenstown" data-zh="皇后镇">Queenstown</span>
           </div>
         </div>
       </div>
@@ -1602,7 +1602,7 @@ const buttons = stops.map((_item, index) => {
   const button = document.createElement("button");
   button.className = "city";
   button.type = "button";
-  button.addEventListener("click", () => choose(index));
+  button.addEventListener("click", () => choose(index, { fromUser: true }));
   cityList.append(button);
   return button;
 });
@@ -1614,9 +1614,9 @@ const mapPinEls = stops.map((item, index) => {
   g.classList.add("map-pin");
   g.setAttribute("role", "button");
   g.setAttribute("tabindex", "0");
-  g.addEventListener("click", () => choose(index));
+  g.addEventListener("click", () => choose(index, { fromUser: true }));
   g.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(index); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(index, { fromUser: true }); }
   });
 
   const ring = document.createElementNS(svgNS, "circle");
@@ -1662,14 +1662,12 @@ function updateFridgeCaption() {
   const chinese = language === "zh";
   if (!magnetHasInteracted) {
     fridgeCaptionTitle.textContent = chinese ? "Fernline 冰箱门" : "Fernline Fridge";
-    fridgeCaptionNote.textContent = chinese
-      ? "在冰箱门上自由拖拽四枚实拍冰箱贴"
-      : "Drag your favourite souvenir magnets anywhere on the door";
+    fridgeCaptionNote.textContent = chinese ? "拖拽或点击任意冰箱贴" : "Drag or tap any magnet";
     return;
   }
   const item = stops[selected];
   fridgeCaptionTitle.textContent = chinese ? item.zh : item.name;
-  fridgeCaptionNote.textContent = chinese ? item.copy : english[selected];
+  fridgeCaptionNote.textContent = item.coord;
 }
 
 function focusMagnet(index, nudge = false) {
@@ -1709,17 +1707,13 @@ function choose(index, options = {}) {
   card.querySelector("h3").textContent = chinese ? item.zh : item.name;
   card.querySelector("p").textContent = chinese ? item.copy : english[index];
 
-  if (options.fromUser && fridgeWrap.classList.contains("is-active")) {
+  if (options.fromUser) {
     magnetHasInteracted = true;
     focusMagnet(index, true);
     playWoolChime(523.25 + index * 44);
   }
   updateFridgeCaption();
 }
-
-buttons.forEach((button, index) => {
-  button.onclick = () => choose(index, { fromUser: true });
-});
 
 // --- 2. Interactive Fernline Studio Sheep ---
 const sheepBtn = document.getElementById("sheep-btn");
@@ -1811,11 +1805,7 @@ sheepGlassesBtn.addEventListener("click", () => {
   playWoolChime(on ? 783.99 : 523.25);
 });
 
-// --- 3. Magnet Mode Toggle & Draggable Real Magnets ---
-const modeRouteBtn = document.getElementById("mode-route");
-const modeFridgeBtn = document.getElementById("mode-fridge");
-const journeyStage = document.getElementById("journey-stage");
-const fridgeWrap = document.getElementById("fridge-board-wrap");
+// --- 3. Draggable Real Magnets on Fridge Door ---
 const fridgeBoard = document.getElementById("fridge-board");
 
 function resetFridgeLayout(clearSelection = false) {
@@ -1830,17 +1820,7 @@ function resetFridgeLayout(clearSelection = false) {
     updateFridgeCaption();
   }
 }
-
-function setMagnetMode(mode) {
-  const isFridge = mode === "fridge";
-  modeRouteBtn.setAttribute("aria-pressed", String(!isFridge));
-  modeFridgeBtn.setAttribute("aria-pressed", String(isFridge));
-  journeyStage.classList.toggle("is-hidden", isFridge);
-  fridgeWrap.classList.toggle("is-active", isFridge);
-  if (isFridge && !magnetHasInteracted) resetFridgeLayout(false);
-}
-modeRouteBtn.addEventListener("click", () => setMagnetMode("route"));
-modeFridgeBtn.addEventListener("click", () => setMagnetMode("fridge"));
+resetFridgeLayout(false);
 
 realMagnets.forEach((el, index) => {
   let down = false, moved = false, sx = 0, sy = 0, ol = 0, ot = 0;
