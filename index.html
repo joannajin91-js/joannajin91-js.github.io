@@ -827,26 +827,40 @@ h1 em { font-style: italic; color: #f2d9c2; }
   cursor: pointer;
   overflow: hidden;
 }
-.film-open img {
+.film-open img,
+.film-player video {
+  width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
   background: #e9e3d6;
+  display: block;
   transition: transform 0.6s ease, opacity 0.3s ease;
 }
-.film-open img.is-portrait {
+.film-player {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1e221d;
+}
+.film-player video {
+  background: #1e221d;
+}
+.film-open img.is-portrait,
+.film-player video.is-portrait {
   object-fit: contain;
   background: #242620;
 }
-#studio-diary .film-open {
+#studio-diary .film-open,
+#studio-diary .film-player {
   background: transparent;
   border-radius: 18px;
 }
-#studio-diary .film-open img {
+#studio-diary .film-open img,
+#studio-diary .film-player video {
   aspect-ratio: 1 / 1;
   height: auto;
   object-fit: cover;
-  background: transparent;
+  background: #1e221d;
 }
 #studio-diary .play-icon {
   width: auto;
@@ -2117,25 +2131,58 @@ audioProgress.addEventListener("input", () => {
   if (audio.duration) audio.currentTime = (audioProgress.value / 100) * audio.duration;
 });
 
-// --- 6. Lightbox Dialog (Images & AI Films) ---
+// --- 6. Inline Film Playback & Image Lightbox ---
 const dialog = document.querySelector(".preview-dialog");
 const dialogMedia = dialog.querySelector(".dialog-media");
 
+function pauseAllVideos(except = null) {
+  document.querySelectorAll(".film-player video").forEach((v) => {
+    if (v !== except && !v.paused) v.pause();
+  });
+}
+
 function showMedia(media, title) {
   audio.pause();
+  pauseAllVideos();
   dialog.querySelector("h2").textContent = title;
   dialogMedia.append(media);
   dialog.showModal();
 }
 
 document.querySelectorAll(".film-open").forEach((button) => button.addEventListener("click", () => {
+  audio.pause();
+  pauseAllVideos();
+  cursor.textContent = "";
+  cursor.classList.remove("is-active");
+
+  const posterImg = button.querySelector("img");
+  const playerWrap = document.createElement("div");
+  playerWrap.className = "film-player";
+
   const video = document.createElement("video");
   video.src = button.dataset.video;
+  if (posterImg) {
+    video.poster = posterImg.getAttribute("src") || "";
+    if (posterImg.classList.contains("is-portrait")) video.classList.add("is-portrait");
+  }
   video.controls = true;
   video.playsInline = true;
-  showMedia(video, button.dataset.title);
+  video.preload = "auto";
+  video.setAttribute("aria-label", button.dataset.title || "Video player");
+
+  video.addEventListener("play", () => {
+    audio.pause();
+    pauseAllVideos(video);
+  });
+
+  playerWrap.append(video);
+  button.replaceWith(playerWrap);
   video.play().catch(() => {});
 }));
+
+audio.addEventListener("play", () => {
+  pauseAllVideos();
+});
 
 document.querySelectorAll(".image-open").forEach((button) => button.addEventListener("click", () => {
   const original = button.querySelector("img");
