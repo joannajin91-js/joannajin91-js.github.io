@@ -474,6 +474,38 @@ h1 em { font-style: italic; color: #f2d9c2; }
   margin-top: 2px;
 }
 
+.felt-shop-head {
+  margin-top: 48px;
+  padding-top: 34px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.felt-shop-head .subheading { margin: 0; }
+.shop-inquire-link {
+  font-size: 13.5px;
+  color: var(--clay);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(162, 74, 53, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.shop-inquire-link:hover {
+  border-color: var(--clay);
+  transform: translateX(2px);
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
 /* Route & Magnets */
 .route {
   padding: 72px 0;
@@ -1137,7 +1169,7 @@ button:focus-visible, a:focus-visible {
 }
 
 @media (max-width: 1020px) {
-  .felt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .felt-grid, .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
@@ -1155,7 +1187,7 @@ button:focus-visible, a:focus-visible {
   .brand-lockup span { font-size: 8px; letter-spacing: 0.1em; white-space: nowrap; }
   .nav-actions { gap: 10px; flex-direction: column; align-items: flex-end; }
   .navlinks { gap: 12px; font-size: 13px; flex-wrap: wrap; justify-content: flex-end; }
-  .felt-grid, .film-grid { grid-template-columns: 1fr; gap: 22px; }
+  .felt-grid, .shop-grid, .film-grid { grid-template-columns: 1fr; gap: 22px; }
   .record { max-width: 140px; margin: auto; }
   .fridge-board { height: 420px; border-width: 4px; border-radius: 20px; }
   .fridge-handle { right: 14px; width: 8px; height: 120px; }
@@ -1368,6 +1400,79 @@ button:focus-visible, a:focus-visible {
           <span class="felt-tag" data-en="Workbench" data-zh="工作台日常">Workbench</span>
           <h3 data-en="Studio Shelf" data-zh="工作室一角">Studio Shelf</h3>
           <p data-en="Charms, tiny bells, colourful wool balls and handmade friends waiting quietly on the workbench." data-zh="工作室一角的日常合集：挂件、小铃铛、彩色羊毛球与正在排队等待被带走的小伙伴。">Charms, tiny bells, colourful wool balls and handmade friends waiting quietly on the workbench.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="felt-shop-head">
+      <h3 class="subheading" data-en="Studio shelf · Ready-to-treasure pieces" data-zh="工作室上架 · 手作单品">Studio shelf · Ready-to-treasure pieces</h3>
+      <a class="shop-inquire-link" href="#contact" data-en="Commission or adopt a piece →" data-zh="联系定制或带走它 →">Commission or adopt a piece →</a>
+    </div>
+
+    <div class="shop-grid">
+      <figure class="felt-work">
+        <button class="image-open" type="button" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="Pastel Swirl Heart Charm" data-image-title-zh="彩虹羊毛毡爱心挂件">
+          <img src="images/product-heart-charm.jpg" alt="Pastel Swirl Heart Charm" data-en-alt="Pastel Swirl Heart Charm" data-zh-alt="彩虹羊毛毡爱心挂件" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="felt-tag" data-en="Bag Charm" data-zh="包包挂件">Bag Charm</span>
+          <h3 data-en="Pastel Swirl Heart" data-zh="彩虹羊毛毡爱心">Pastel Swirl Heart</h3>
+          <p data-en="Hand-marbled tangerine, lemon, blush and mint wool heart finished with a sunny little brass bell." data-zh="橘黄、粉蓝混色戳制的蓬松爱心，配上暖黄色小铃铛和手工绕线挂绳。">Hand-marbled tangerine, lemon, blush and mint wool heart finished with a sunny little brass bell.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="felt-work">
+        <button class="image-open" type="button" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="Little Paw Standee" data-image-title-zh="木座小狗摆件">
+          <img src="images/product-puppy-stand.jpg" alt="Little Paw Standee" data-en-alt="Little Paw Standee" data-zh-alt="木座小狗摆件" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="felt-tag" data-en="Desk Friend" data-zh="桌面摆件">Desk Friend</span>
+          <h3 data-en="Little Paw Friend" data-zh="木座小狗摆件">Little Paw Friend</h3>
+          <p data-en="A sleepy-eyed wool puppy with cocoa ears and scarf, resting on a warm solid wood block." data-zh="带着可可色耳朵与小围巾的奶白羊毛毡小狗，稳稳站在带黄铜爪印的实木底座上。">A sleepy-eyed wool puppy with cocoa ears and scarf, resting on a warm solid wood block.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="felt-work">
+        <button class="image-open" type="button" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="Sleepy Clover Lamb" data-image-title-zh="绿衣睡眼小羊挂件">
+          <img src="images/product-lamb-charm.jpg" alt="Sleepy Clover Lamb" data-en-alt="Sleepy Clover Lamb" data-zh-alt="绿衣睡眼小羊挂件" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="felt-tag" data-en="Keychain" data-zh="随身挂件">Keychain</span>
+          <h3 data-en="Sleepy Clover Lamb" data-zh="绿衣睡眼小羊">Sleepy Clover Lamb</h3>
+          <p data-en="Cozy inside a moss-green hooded onesie with rosy cheeks and a soft lilac wool strap." data-zh="裹在青苔绿连帽小衣服里的闭眼小羊，配着粉色绒线挂环，挂在包上刚刚好。">Cozy inside a moss-green hooded onesie with rosy cheeks and a soft lilac wool strap.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="felt-work">
+        <button class="image-open" type="button" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="Smoky Lilac Rebel" data-image-title-zh="灰紫卷发酷女孩">
+          <img src="images/product-cool-character.jpg" alt="Smoky Lilac Rebel" data-en-alt="Smoky Lilac Rebel" data-zh-alt="灰紫卷发酷女孩" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="felt-tag" data-en="Character Series" data-zh="性格角色">Character Series</span>
+          <h3 data-en="Smoky Lilac Rebel" data-zh="灰紫卷发酷女孩">Smoky Lilac Rebel</h3>
+          <p data-en="Fluffy smoky-grey curls, olive-framed coral sunnies and a cheeky expression full of attitude." data-zh="蓬松烟灰紫卷发、绿框珊瑚色墨镜，还有一张自带傲娇脾气的小脸蛋。">Fluffy smoky-grey curls, olive-framed coral sunnies and a cheeky expression full of attitude.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="felt-work">
+        <button class="image-open" type="button" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="Polar Bear &amp; Lost Poster · Front" data-image-title-zh="寻企鹅北极熊 · 正面">
+          <img src="images/product-polar-bear-front.jpg" alt="Polar Bear holding a penguin poster" data-en-alt="Polar Bear holding a penguin poster" data-zh-alt="手里捧着寻企鹅海报的羊毛毡北极熊正面" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="felt-tag" data-en="Story Piece" data-zh="故事摆件">Story Piece</span>
+          <h3 data-en="Searching Bear · Front" data-zh="寻企鹅北极熊 · 正面">Searching Bear · Front</h3>
+          <p data-en="A gentle white polar bear with a red felt heart, earnestly holding up a tiny penguin flyer." data-zh="胸口别着小红心的白色北极熊，正一脸认真地举着寻找小企鹅的迷你传单。">A gentle white polar bear with a red felt heart, earnestly holding up a tiny penguin flyer.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="felt-work">
+        <button class="image-open" type="button" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="Polar Bear &amp; Hidden Penguin · Back" data-image-title-zh="身后藏着小企鹅 · 背面">
+          <img src="images/product-polar-bear-back.jpg" alt="Baby penguin hiding behind the polar bear" data-en-alt="Baby penguin hiding behind the polar bear" data-zh-alt="小企鹅悄悄藏在北极熊尾巴后面的背面细节" loading="lazy">
+        </button>
+        <figcaption>
+          <span class="felt-tag" data-en="Story Detail" data-zh="背面彩蛋">Story Detail</span>
+          <h3 data-en="Hidden Penguin · Back" data-zh="躲猫猫小企鹅 · 背面">Hidden Penguin · Back</h3>
+          <p data-en="Turn the bear around and spot the missing baby penguin from the “LOST” flyer hiding under its tail." data-zh="转到背面才发现，「LOST」寻人启事里走丢的小企鹅，正悄悄躲在北极熊尾巴底下。">Turn the bear around and spot the missing baby penguin from the “LOST” flyer hiding under its tail.</p>
         </figcaption>
       </figure>
     </div>
