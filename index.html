@@ -3,18 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joanna 的创意百宝箱 | 设计 · 视频 · 音乐</title>
+  <title>Fernline Studio | A little wild. Made to be treasured.</title>
   <style>
     :root {
-      --bg: #0e1015;
-      --surface: rgba(255, 255, 255, 0.05);
-      --surface-hover: rgba(255, 255, 255, 0.09);
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #f472b6;
-      --accent-2: #818cf8;
-      --accent-3: #34d399;
+      --cream: #fbf7f2;
+      --linen: #f2eae0;
+      --paper: #ffffff;
+      --fern: #234b35;
+      --fern-light: #3b6b4f;
+      --moss: #6d8468;
+      --terracotta: #b05b3c;
+      --ink: #2f2923;
+      --muted: #766b60;
+      --border: #e5dbce;
+      --shadow: 0 14px 40px rgba(47, 41, 35, 0.08);
     }
 
     * {
@@ -23,599 +25,708 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      background:
-        radial-gradient(circle at 12% 12%, rgba(244, 114, 182, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.16), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.08), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
     }
 
-    .container {
-      max-width: 960px;
+    .serif {
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 247, 242, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 56px 24px 80px;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
-    header {
-      margin-bottom: 44px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--fern);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: var(--accent);
-      background: rgba(244, 114, 182, 0.12);
-      border: 1px solid rgba(244, 114, 182, 0.25);
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name strong {
+      font-size: 17px;
+      letter-spacing: 0.1em;
+    }
+
+    .brand-name span {
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--fern);
+    }
+
+    /* Shared Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 52px);
+      line-height: 1.16;
+      color: var(--fern);
+      font-weight: 600;
       margin-bottom: 18px;
     }
 
-    h1 {
-      font-size: clamp(30px, 5vw, 46px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      background: linear-gradient(120deg, #ffffff, #e5e7eb, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      font-size: 16px;
+    .hero p {
+      font-size: 16.5px;
       color: var(--muted);
-      max-width: 640px;
+      max-width: 500px;
+      margin-bottom: 28px;
     }
 
-    /* Interactive Playground Section */
-    .playground {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-bottom: 48px;
-    }
-
-    .widget {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+    .hero-actions {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .widget-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
     }
 
-    .widget-title {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .btn-action {
-      cursor: pointer;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-action:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
-    }
-
-    .btn-action:active {
-      transform: scale(0.97);
-    }
-
-    .idea-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px dashed rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 16px;
-      min-height: 86px;
-      display: flex;
-      flex-direction: column;
+    .btn {
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      gap: 6px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .idea-tag {
-      font-size: 12px;
-      color: var(--accent-3);
-      font-weight: 600;
+    .btn-fern {
+      background: var(--fern);
+      color: #fff;
     }
 
-    .idea-text {
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    .palette-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .swatch {
-      cursor: pointer;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      transition: transform 0.15s ease;
-      background: rgba(0, 0, 0, 0.25);
-    }
-
-    .swatch:hover {
+    .btn-fern:hover {
+      background: var(--fern-light);
       transform: translateY(-2px);
     }
 
-    .swatch-color {
-      height: 58px;
-      width: 100%;
-    }
-
-    .swatch-code {
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 11px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
-    }
-
-    .copy-tip {
-      font-size: 12px;
-      color: var(--muted);
-      min-height: 18px;
-    }
-
-    /* Filter Tabs */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab {
-      cursor: pointer;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
+    .btn-outline {
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      transition: all 0.2s ease;
+      background: var(--paper);
+      color: var(--ink);
     }
 
-    .tab.active,
-    .tab:hover {
-      color: #fff;
-      background: rgba(244, 114, 182, 0.18);
-      border-color: rgba(244, 114, 182, 0.45);
+    .btn-outline:hover {
+      border-color: var(--fern);
+      color: var(--fern);
+      transform: translateY(-2px);
     }
 
-    /* Tool Cards */
-    .grid {
+    .hero-collage {
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
+      align-items: start;
     }
 
-    .card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
+    .hero-photo {
+      background: var(--paper);
+      padding: 10px;
+      border-radius: 20px;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
     }
 
-    .card:hover {
-      background: var(--surface-hover);
-      border-color: rgba(129, 140, 248, 0.45);
-      transform: translateY(-3px);
+    .hero-photo:hover {
+      transform: translateY(-4px);
     }
 
-    .card.hidden {
-      display: none;
+    .hero-photo.offset {
+      margin-top: 32px;
     }
 
-    .card-top {
+    .hero-photo img {
+      width: 100%;
+      display: block;
+      border-radius: 13px;
+      object-fit: cover;
+    }
+
+    /* Section Header */
+    section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
     }
 
-    .card-cat {
+    .section-label {
       font-size: 12px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.4vw, 34px);
+      color: var(--fern);
+      font-weight: 600;
+    }
+
+    .section-desc {
+      max-width: 460px;
+      font-size: 15px;
       color: var(--muted);
     }
 
-    .card-badge {
-      font-size: 11px;
-      color: var(--accent-3);
+    /* Gallery Grids */
+    .gallery-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 20px;
     }
 
-    .card h3 {
+    .gallery-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(47, 41, 35, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-img-wrap {
+      aspect-ratio: 4 / 4.3;
+      overflow: hidden;
+      background: var(--linen);
+      cursor: zoom-in;
+    }
+
+    .product-img-wrap.square {
+      aspect-ratio: 4 / 3.4;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .product-info {
+      padding: 18px 20px 20px;
+    }
+
+    .product-tag {
+      font-size: 11.5px;
+      color: var(--terracotta);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .product-info h3 {
       font-size: 17px;
-      margin-bottom: 4px;
+      color: var(--fern);
+      margin: 4px 0 6px;
     }
 
-    .card p {
+    .product-info p {
       font-size: 13.5px;
       color: var(--muted);
     }
 
-    .card-link {
-      font-size: 12.5px;
-      color: var(--accent);
+    /* AI Creative Section */
+    .ai-band {
+      background: var(--linen);
+      border-radius: 24px;
+      padding: 36px;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .ai-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .ai-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .ai-card h3 {
+      font-size: 18px;
+      color: var(--fern);
+      margin-bottom: 8px;
+    }
+
+    .ai-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(35, 75, 53, 0.08);
+      color: var(--fern);
       font-weight: 500;
     }
 
-    footer {
-      margin-top: 60px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+    /* Story & Packaging */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
     }
 
-    footer a {
-      color: var(--text);
+    .story-card-img {
+      background: var(--paper);
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      cursor: zoom-in;
+    }
+
+    .story-card-img img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .story-copy blockquote {
+      font-size: 24px;
+      color: var(--fern);
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .care-box {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: var(--linen);
+      border: 1px solid var(--border);
+    }
+
+    .care-box strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+      margin-bottom: 6px;
+    }
+
+    .care-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--fern);
       text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(31, 27, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: min(92vw, 880px);
+      max-height: 86vh;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 40px 0 48px;
+      }
+
+      .hero-photo.offset {
+        margin-top: 0;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">✨ Joanna's Creative Toolbox</span>
-      <h1>创意工具百宝箱</h1>
-      <p class="subtitle">
-        为自己整理的中文创意导航与互动小玩具：包含好用的免费设计、视频剪辑、音乐制作网站与软件，全部点开即用。
-      </p>
-    </header>
-
-    <!-- 互动小机关 -->
-    <section class="playground">
-      <div class="widget">
-        <div class="widget-header">
-          <span class="widget-title">🎲 今日创作灵感抽卡</span>
-          <button class="btn-action" id="drawBtn">抽一张灵感</button>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M8 29C12 20 19 12 29 7C25 17 18 24 8 29Z" fill="#234B35"/>
+          <path d="M9 28C5 31 4 27 8 24" stroke="#234B35" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-name">
+          <strong class="serif">FERNLINE</strong>
+          <span>STUDIO</span>
         </div>
-        <div class="idea-card">
-          <span class="idea-tag" id="ideaTag">点击右上角按钮试试</span>
-          <span class="idea-text" id="ideaText">不知道今天做什么？抽一张小挑战，花 10 分钟玩一玩。</span>
-        </div>
-        <span class="copy-tip">小提示：每次点击都会随机匹配一个设计、视频或音乐小点子</span>
+      </a>
+      <div class="nav-links">
+        <a href="#felt">羊毛毡手作</a>
+        <a href="#magnets">冰箱贴系列</a>
+        <a href="#ai-lab">AI 音乐与视频</a>
+        <a href="#story">关于工作室</a>
+        <a href="toolbox.html">创作百宝箱</a>
       </div>
+    </div>
+  </nav>
 
-      <div class="widget">
-        <div class="widget-header">
-          <span class="widget-title">🎨 随机配色灵感卡</span>
-          <button class="btn-action" id="paletteBtn">换一组配色</button>
-        </div>
-        <div class="palette-row" id="paletteRow"></div>
-        <span class="copy-tip" id="copyTip">点击任意色块即可复制色号（如 #F472B6）</span>
-      </div>
-    </section>
-
-    <!-- 工具百宝箱 -->
-    <section>
-      <div class="toolbar">
-        <div class="section-title">实用资源收藏 / Toolbox</div>
-        <div class="tabs" id="tabs">
-          <button class="tab active" data-filter="all">全部 (13)</button>
-          <button class="tab" data-filter="design">🎨 设计</button>
-          <button class="tab" data-filter="video">🎬 视频</button>
-          <button class="tab" data-filter="music">🎵 音乐</button>
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <div class="eyebrow">🌿 Hand-Felted in New Zealand</div>
+        <h1 class="serif">A little wild.<br />Made to be treasured.</h1>
+        <p>
+          欢迎来到 <strong>Fernline Studio</strong>。这是 Joanna 在新西兰的独立设计与手作工作室——我们一针一针戳出有脾气又温柔的羊毛毡伙伴，设计定格山海旅行记忆的冰箱贴，也用 AI 探索音乐与影像的更多可能。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-fern" href="#felt">浏览手作系列</a>
+          <a class="btn btn-outline" href="#magnets">查看冰箱贴产品</a>
         </div>
       </div>
 
-      <div class="grid" id="toolGrid">
-        <!-- 设计 -->
-        <a class="card" data-category="design" href="https://coolors.co/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎨 设计</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>Coolors 配色生成器</h3>
-            <p>按空格键秒换高级配色组合，做海报、PPT 或网页配色超顺手。</p>
-          </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
+      <div class="hero-collage">
+        <div class="hero-photo" data-lightbox="images/felt-trio.jpg">
+          <img src="images/felt-trio.jpg" alt="Fernline Studio 羊毛毡个性系列" />
+        </div>
+        <div class="hero-photo offset" data-lightbox="images/felt-kiwi-alpaca.jpg">
+          <img src="images/felt-kiwi-alpaca.jpg" alt="Fernline Studio 戴羊驼帽的奇异鸟羊毛毡" />
+        </div>
+      </div>
+    </div>
 
-        <a class="card" data-category="design" href="https://undraw.co/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎨 设计</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>unDraw 免费插画库</h3>
-            <p>海量扁平风矢量插画，还能一键统一改主色调后免费下载。</p>
-          </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
+    <!-- 羊毛毡手作 -->
+    <section id="felt">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Wool · Time · A Little Heart</div>
+          <h2 class="serif">手工羊毛毡系列</h2>
+        </div>
+        <p class="section-desc">
+          Made by hand, one at a time. 每一只小家伙都带着一点点独一无二的性格和手作的温度（点击图片可放大欣赏细节）。
+        </p>
+      </div>
 
-        <a class="card" data-category="design" href="https://excalidraw.com/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎨 设计</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>Excalidraw 手绘白板</h3>
-            <p>画流程图、思维导图或排版草图自带高级手绘质感，免登录打开即画。</p>
+      <div class="gallery-4">
+        <article class="product-card">
+          <div class="product-img-wrap" data-lightbox="images/felt-trio.jpg">
+            <img src="images/felt-trio.jpg" alt="For your favourite person 羊毛毡三人组" />
           </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
+          <div class="product-info">
+            <span class="product-tag">CHARACTER SERIES</span>
+            <h3 class="serif">A Little Personality</h3>
+            <p>紫发、粉毛与戴红框眼镜的酷女孩们——有点小叛逆，也很适合送给最特别的人。</p>
+          </div>
+        </article>
 
-        <a class="card" data-category="design" href="https://lucide.dev/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎨 设计</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>Lucide 极简图标库</h3>
-            <p>线条干净统一的高颜值免费图标，支持直接复制 SVG 用在作品里。</p>
+        <article class="product-card">
+          <div class="product-img-wrap" data-lightbox="images/felt-kiwi-alpaca.jpg">
+            <img src="images/felt-kiwi-alpaca.jpg" alt="戴羊驼帽的新西兰奇异鸟羊毛毡" />
           </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
+          <div class="product-info">
+            <span class="product-tag">NEW ZEALAND EDITION</span>
+            <h3 class="serif">Kiwi &amp; Alpaca</h3>
+            <p>戴着羊驼头套、架着草绿色小眼镜的新西兰奇异鸟，坐在柔软苔藓羊毛云上。</p>
+          </div>
+        </article>
 
-        <a class="card" data-category="design" href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎨 设计</span>
-              <span class="card-badge">Mac 软件</span>
-            </div>
-            <h3>Upscayl AI 高清放大</h3>
-            <p>把模糊低清图片拖进去一键变清晰，本地免费运行不限次数。</p>
+        <article class="product-card">
+          <div class="product-img-wrap" data-lightbox="images/felt-artist-bear.jpg">
+            <img src="images/felt-artist-bear.jpg" alt="戴圆眼镜的小画家羊毛毡" />
           </div>
-          <span class="card-link">去 GitHub 下载 →</span>
-        </a>
+          <div class="product-info">
+            <span class="product-tag">STUDIO FRIEND</span>
+            <h3 class="serif">Little Sketcher</h3>
+            <p>穿着青草绿毛衣、胸口别着红心的小画师，手里捧着刚画好的小作品。</p>
+          </div>
+        </article>
 
-        <!-- 视频 -->
-        <a class="card" data-category="video" href="https://www.pexels.com/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎬 视频</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>Pexels 免费视频素材</h3>
-            <p>海量可免费商用的高清空镜视频与摄影图片，剪片子找素材必备。</p>
+        <article class="product-card">
+          <div class="product-img-wrap" data-lightbox="images/felt-collection.jpg">
+            <img src="images/felt-collection.jpg" alt="Fernline Studio 工作室展示角" />
           </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
-
-        <a class="card" data-category="video" href="https://github.com/chidiwilliams/buzz" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎬 视频</span>
-              <span class="card-badge">Mac 软件</span>
-            </div>
-            <h3>Buzz AI 自动字幕</h3>
-            <p>把视频或录音拖进去，离线自动识别中文语音并生成字幕文件。</p>
+          <div class="product-info">
+            <span class="product-tag">WORKBENCH</span>
+            <h3 class="serif">Studio Shelf</h3>
+            <p>工作室一角的日常合集：挂件、小铃铛、彩色羊毛球与正在排队等待被带走的小伙伴。</p>
           </div>
-          <span class="card-link">去 GitHub 下载 →</span>
-        </a>
-
-        <a class="card" data-category="video" href="https://github.com/mifi/losslesscut" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎬 视频</span>
-              <span class="card-badge">Mac 软件</span>
-            </div>
-            <h3>LosslessCut 无损快剪</h3>
-            <p>截取长视频片段、提取背景音乐几乎秒完成，完全不掉画质。</p>
-          </div>
-          <span class="card-link">去 GitHub 下载 →</span>
-        </a>
-
-        <a class="card" data-category="video" href="https://github.com/OpenShot/openshot-qt" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎬 视频</span>
-              <span class="card-badge">Mac 软件</span>
-            </div>
-            <h3>OpenShot 开源剪辑</h3>
-            <p>界面友好的免费多轨道视频剪辑软件，适合做日常拼接与转场。</p>
-          </div>
-          <span class="card-link">去 GitHub 下载 →</span>
-        </a>
-
-        <!-- 音乐 -->
-        <a class="card" data-category="music" href="https://musiclab.chromeexperiments.com/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎵 音乐</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>Chrome 音乐实验室</h3>
-            <p>超好玩的互动音乐网页，点几下格子或画几条线就能做出一段旋律。</p>
-          </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
-
-        <a class="card" data-category="music" href="https://freesound.org/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎵 音乐</span>
-              <span class="card-badge">网页直用</span>
-            </div>
-            <h3>Freesound 免费音效库</h3>
-            <p>雨声、键盘声、转场音效等海量真实采样，做视频和编曲都能用。</p>
-          </div>
-          <span class="card-link">打开网站 →</span>
-        </a>
-
-        <a class="card" data-category="music" href="https://github.com/Anjok07/ultimatevocalremovergui" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎵 音乐</span>
-              <span class="card-badge">Mac 软件</span>
-            </div>
-            <h3>UVR5 人声伴奏分离</h3>
-            <p>口碑超强的免费 AI 音频工具，一键把歌曲拆成纯人声和纯伴奏。</p>
-          </div>
-          <span class="card-link">去 GitHub 下载 →</span>
-        </a>
-
-        <a class="card" data-category="music" href="https://www.audacityteam.org/" target="_blank" rel="noopener">
-          <div>
-            <div class="card-top">
-              <span class="card-cat">🎵 音乐</span>
-              <span class="card-badge">Mac 软件</span>
-            </div>
-            <h3>Audacity 音频剪辑</h3>
-            <p>免费开源的经典录音、降噪与剪辑工具，处理播客和配音很方便。</p>
-          </div>
-          <span class="card-link">打开官网 →</span>
-        </a>
+        </article>
       </div>
     </section>
 
-    <footer>
-      <span>© 2026 Joanna · <a href="https://github.com/joannajin91-js" target="_blank" rel="noopener">GitHub (@joannajin91-js)</a></span>
-      <span>Powered by GitHub Pages</span>
-    </footer>
+    <!-- 冰箱贴产品 -->
+    <section id="magnets">
+      <div class="section-head">
+        <div>
+          <div class="section-label">New Zealand Souvenir Magnets</div>
+          <h2 class="serif">新西兰旅行冰箱贴系列</h2>
+        </div>
+        <p class="section-desc">
+          把新西兰的小绵羊、花奶牛与奇异鸟放进冒险旅程里，做成值得收藏的浮雕质感城市纪念冰箱贴。
+        </p>
+      </div>
+
+      <div class="gallery-3">
+        <article class="product-card">
+          <div class="product-img-wrap square" data-lightbox="images/magnet-queenstown.jpg">
+            <img src="images/magnet-queenstown.jpg" alt="Queenstown 皇后镇冰箱贴" />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">SOUTH ISLAND</span>
+            <h3 class="serif">Queenstown · 皇后镇</h3>
+            <p>乘着彩虹滑翔伞掠过瓦卡蒂普湖与雪山，还有蒸汽船与天空缆车陪伴。</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img-wrap square" data-lightbox="images/magnet-wanaka.jpg">
+            <img src="images/magnet-wanaka.jpg" alt="Wanaka 瓦纳卡冰箱贴" />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">SOUTH ISLAND</span>
+            <h3 class="serif">Wanaka · 瓦纳卡</h3>
+            <p>开着红色双翼水上飞机飞过金秋湖岸，与瓦纳卡孤独的树一起入画。</p>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-img-wrap square" data-lightbox="images/magnet-rotorua.jpg">
+            <img src="images/magnet-rotorua.jpg" alt="Rotorua 罗托鲁瓦冰箱贴" />
+          </div>
+          <div class="product-info">
+            <span class="product-tag">NORTH ISLAND</span>
+            <h3 class="serif">Rotorua · 罗托鲁瓦</h3>
+            <p>在蕨类植物与地热喷泉环绕的露天温泉里，舒舒服服泡个暖汤。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI 音乐与视频 -->
+    <section id="ai-lab">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Digital Storytelling</div>
+          <h2 class="serif">AI 音乐与视频创作</h2>
+        </div>
+        <p class="section-desc">
+          除了能捧在手心里的实体手作，我也一直在用 AI 音乐与视频工具，为作品编织声音氛围与动态故事。
+        </p>
+      </div>
+
+      <div class="ai-band">
+        <div class="ai-card">
+          <div class="ai-icon">🎵</div>
+          <h3 class="serif">AI 原创旋律与氛围音景</h3>
+          <p>结合手工节奏与 AI 音乐生成，为羊毛毡角色与新西兰风物创作轻快、治愈或古灵精怪的背景配乐。</p>
+          <span class="pill">Sound Design · AI Music</span>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">🎬</div>
+          <h3 class="serif">AI 短片与产品故事影像</h3>
+          <p>用 AI 视觉与动态剪辑，让静止的手作小人动起来，讲述属于 Fernline Studio 的小剧场故事。</p>
+          <span class="pill">Visual Stories · AI Video</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌故事与养护 -->
+    <section id="story">
+      <div class="story-grid">
+        <div class="story-card-img" data-lightbox="images/fernline-card.jpg">
+          <img src="images/fernline-card.jpg" alt="Fernline Studio 品牌背卡" />
+        </div>
+        <div class="story-copy">
+          <div class="section-label">About Fernline Studio</div>
+          <blockquote class="serif">“Made by hand, one at a time.”</blockquote>
+          <p>
+            每一件 Fernline Studio 的羊毛毡作品都在新西兰手工制作完成，没有两只一模一样。它们带着一点点野趣、一点点幽默感，希望能安静地陪在你书桌或行囊里很久很久。
+          </p>
+          <div class="care-box">
+            <strong>CARE · 养护小贴士</strong>
+            <p>Handle gently. Keep dry. Trim loose fibres; do not pull.（请轻柔对待、保持干燥；若有少量浮毛，可用小剪刀轻轻修剪，不要直接拉扯。）</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Fernline Studio · Wool · Time · A Little Heart</span>
+      <div class="footer-links">
+        <a href="https://github.com/joannajin91-js" target="_blank" rel="noopener">GitHub (@joannajin91-js)</a>
+        <a href="toolbox.html">创作百宝箱 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="作品大图预览" />
   </div>
 
   <script>
-    // 1. 今日创作灵感抽卡
-    const ideas = [
-      { tag: "🎨 设计小挑战", text: "用右侧生成的一组新配色，去 Excalidraw 画一张 3 分钟极简情绪板。" },
-      { tag: "🎬 视频小挑战", text: "去 Pexels 下载 3 段 5 秒的空镜素材，剪一个 15 秒的氛围感日常片段。" },
-      { tag: "🎵 音乐小挑战", text: "打开 Chrome 音乐实验室的 Song Maker，随手点出一段 8 小节的 Lo-fi 旋律。" },
-      { tag: "🎨 视觉小挑战", text: "找一张手机里的旧照片或模糊截图，用 Upscayl 试试 AI 高清修复效果。" },
-      { tag: "🎵 声音小挑战", text: "去 Freesound 搜一个「rain」或「cafe」环境音，当成今天工作时的白噪音。" },
-      { tag: "🎬 字幕小挑战", text: "录一段 30 秒的语音备忘，丢进 Buzz 看看它自动识别中文有多准。" }
-    ];
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
 
-    const drawBtn = document.getElementById("drawBtn");
-    const ideaTag = document.getElementById("ideaTag");
-    const ideaText = document.getElementById("ideaText");
-    let lastIdeaIdx = -1;
-
-    drawBtn.addEventListener("click", () => {
-      let idx;
-      do {
-        idx = Math.floor(Math.random() * ideas.length);
-      } while (idx === lastIdeaIdx);
-      lastIdeaIdx = idx;
-      ideaTag.textContent = ideas[idx].tag;
-      ideaText.textContent = ideas[idx].text;
+    document.querySelectorAll("[data-lightbox]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.dataset.lightbox;
+        lightbox.classList.add("open");
+      });
     });
 
-    // 2. 随机和谐配色生成器
-    const paletteRow = document.getElementById("paletteRow");
-    const paletteBtn = document.getElementById("paletteBtn");
-    const copyTip = document.getElementById("copyTip");
-
-    function hslToHex(h, s, l) {
-      l /= 100;
-      const a = (s * Math.min(l, 1 - l)) / 100;
-      const f = (n) => {
-        const k = (n + h / 30) % 12;
-        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-        return Math.round(255 * color).toString(16).padStart(2, "0");
-      };
-      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
-    }
-
-    function renderPalette() {
-      const baseHue = Math.floor(Math.random() * 360);
-      const colors = [
-        hslToHex(baseHue, 72, 62),
-        hslToHex((baseHue + 28) % 360, 68, 56),
-        hslToHex((baseHue + 165) % 360, 62, 60),
-        hslToHex((baseHue + 205) % 360, 38, 22)
-      ];
-
-      paletteRow.innerHTML = "";
-      colors.forEach((hex) => {
-        const item = document.createElement("div");
-        item.className = "swatch";
-        item.innerHTML = `
-          <div class="swatch-color" style="background:${hex}"></div>
-          <div class="swatch-code">${hex}</div>
-        `;
-        item.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(hex);
-            copyTip.textContent = `✅ 已复制色号 ${hex}，可以直接粘贴去用啦！`;
-          } catch {
-            copyTip.textContent = `色号：${hex}`;
-          }
-        });
-        paletteRow.appendChild(item);
-      });
-    }
-
-    paletteBtn.addEventListener("click", renderPalette);
-    renderPalette();
-
-    // 3. 分类筛选
-    const tabs = document.querySelectorAll(".tab");
-    const cards = document.querySelectorAll(".card");
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        const filter = tab.dataset.filter;
-        cards.forEach((card) => {
-          if (filter === "all" || card.dataset.category === filter) {
-            card.classList.remove("hidden");
-          } else {
-            card.classList.add("hidden");
-          }
-        });
-      });
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
     });
   </script>
 </body>

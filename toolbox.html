@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fernline Studio | 创作百宝箱</title>
+  <style>
+    :root {
+      --cream: #fbf7f2;
+      --linen: #f2eae0;
+      --paper: #ffffff;
+      --fern: #234b35;
+      --terracotta: #b05b3c;
+      --ink: #2f2923;
+      --muted: #766b60;
+      --border: #e5dbce;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--fern);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, "Noto Serif SC", serif;
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--fern);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    .playground {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .widget {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .widget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .widget-title {
+      font-weight: 600;
+      color: var(--fern);
+    }
+
+    .btn-action {
+      cursor: pointer;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--fern);
+    }
+
+    .idea-card {
+      background: var(--linen);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      min-height: 82px;
+    }
+
+    .idea-tag {
+      display: block;
+      font-size: 12px;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .palette-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .swatch {
+      cursor: pointer;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--cream);
+    }
+
+    .swatch-color { height: 54px; }
+
+    .swatch-code {
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+
+    .copy-tip {
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+    }
+
+    .tab.active {
+      background: var(--fern);
+      border-color: var(--fern);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--fern);
+    }
+
+    .card.hidden { display: none; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .card-cat {
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--linen);
+      color: var(--fern);
+    }
+
+    .card-badge {
+      font-size: 11px;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 16.5px;
+      color: var(--fern);
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .card-link {
+      font-size: 12.5px;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-link" href="index.html">← 返回 Fernline Studio 主页</a>
+      <span style="font-size:12px; color:var(--muted);">Joanna 的私人工具收藏</span>
+    </div>
+
+    <h1>创作百宝箱</h1>
+    <p class="subtitle">顺手收藏的设计、视频与音乐免费工具，加上两个随时找灵感的互动小机关。</p>
+
+    <section class="playground">
+      <div class="widget">
+        <div class="widget-header">
+          <span class="widget-title">🎲 今日创作灵感抽卡</span>
+          <button class="btn-action" id="drawBtn">抽一张灵感</button>
+        </div>
+        <div class="idea-card">
+          <span class="idea-tag" id="ideaTag">点击右上角抽一张</span>
+          <span id="ideaText">给今天的羊毛毡、冰箱贴或 AI 视听创作来一点随机火花。</span>
+        </div>
+        <span class="copy-tip">每次点击随机匹配一个设计、视频或音乐小点子</span>
+      </div>
+
+      <div class="widget">
+        <div class="widget-header">
+          <span class="widget-title">🎨 羊毛毡配色灵感卡</span>
+          <button class="btn-action" id="paletteBtn">换一组配色</button>
+        </div>
+        <div class="palette-row" id="paletteRow"></div>
+        <span class="copy-tip" id="copyTip">点击任意色块直接复制色号</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="toolbar">
+        <strong style="color:var(--fern);">常用工具库</strong>
+        <div class="tabs">
+          <button class="tab active" data-filter="all">全部 (13)</button>
+          <button class="tab" data-filter="design">🎨 设计</button>
+          <button class="tab" data-filter="video">🎬 视频</button>
+          <button class="tab" data-filter="music">🎵 音乐</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <a class="card" data-category="design" href="https://coolors.co/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎨 设计</span><span class="card-badge">网页直用</span></div><h3>Coolors 配色生成器</h3><p>按空格键秒换配色组合，搭配羊毛毛线色卡特别方便。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="design" href="https://undraw.co/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎨 设计</span><span class="card-badge">网页直用</span></div><h3>unDraw 免费插画库</h3><p>可改主色调的免费矢量插画素材，适合配宣传卡与网页。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="design" href="https://excalidraw.com/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎨 设计</span><span class="card-badge">网页直用</span></div><h3>Excalidraw 手绘白板</h3><p>画产品构思草图和排版结构的手绘白板，打开即用。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="design" href="https://lucide.dev/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎨 设计</span><span class="card-badge">网页直用</span></div><h3>Lucide 极简图标库</h3><p>线条干净的免费开源图标，适合用于包装或页面装饰。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="design" href="https://github.com/upscayl/upscayl" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎨 设计</span><span class="card-badge">Mac 软件</span></div><h3>Upscayl AI 高清放大</h3><p>把产品图或 AI 设计草图本地无损变高清，不花钱无水印。</p></div><span class="card-link">去 GitHub 下载 →</span>
+        </a>
+        <a class="card" data-category="video" href="https://www.pexels.com/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎬 视频</span><span class="card-badge">网页直用</span></div><h3>Pexels 免费视频素材</h3><p>免费可商用的高清空镜与自然风景视频素材。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="video" href="https://github.com/chidiwilliams/buzz" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎬 视频</span><span class="card-badge">Mac 软件</span></div><h3>Buzz AI 自动字幕</h3><p>给工作室短视频离线自动识别语音并生成字幕。</p></div><span class="card-link">去 GitHub 下载 →</span>
+        </a>
+        <a class="card" data-category="video" href="https://github.com/mifi/losslesscut" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎬 视频</span><span class="card-badge">Mac 软件</span></div><h3>LosslessCut 无损快剪</h3><p>快速截取产品视频片段或分离背景音频，无损画质。</p></div><span class="card-link">去 GitHub 下载 →</span>
+        </a>
+        <a class="card" data-category="video" href="https://github.com/OpenShot/openshot-qt" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎬 视频</span><span class="card-badge">Mac 软件</span></div><h3>OpenShot 开源剪辑</h3><p>免费的桌面多轨视频剪辑软件，上手直观。</p></div><span class="card-link">去 GitHub 下载 →</span>
+        </a>
+        <a class="card" data-category="music" href="https://musiclab.chromeexperiments.com/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎵 音乐</span><span class="card-badge">网页直用</span></div><h3>Chrome 音乐实验室</h3><p>互动感十足的网页小作曲实验室，随手点出可爱旋律。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="music" href="https://freesound.org/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎵 音乐</span><span class="card-badge">网页直用</span></div><h3>Freesound 免费音效库</h3><p>海量真实自然声音与转场音效采样，配视频超实用。</p></div><span class="card-link">打开网站 →</span>
+        </a>
+        <a class="card" data-category="music" href="https://github.com/Anjok07/ultimatevocalremovergui" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎵 音乐</span><span class="card-badge">Mac 软件</span></div><h3>UVR5 人声伴奏分离</h3><p>本地 AI 拆解音乐里的人声与纯伴奏，剪辑配乐好帮手。</p></div><span class="card-link">去 GitHub 下载 →</span>
+        </a>
+        <a class="card" data-category="music" href="https://www.audacityteam.org/" target="_blank" rel="noopener">
+          <div><div class="card-top"><span class="card-cat">🎵 音乐</span><span class="card-badge">Mac 软件</span></div><h3>Audacity 音频剪辑</h3><p>经典的免费录音、降噪与剪辑软件。</p></div><span class="card-link">打开官网 →</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ideas = [
+      { tag: "🎨 配色挑战", text: "用右边生成的 4 个颜色，搭配出一组新的羊毛毡毛线组合！" },
+      { tag: "🧲 冰箱贴灵感", text: "想一个新西兰还没画过的小镇风景，让小绵羊、奶牛和奇异鸟去那里露营。" },
+      { tag: "🎬 短视频挑战", text: "拍 3 个手作戳羊毛毡的特写镜头，配上一段舒缓的 AI 吉他旋律剪成 15 秒短片。" },
+      { tag: "🎵 声音挑战", text: "去 Freesound 找一段微风或森林鸟鸣声，混进你的 AI 背景音乐里。" },
+      { tag: "🖼️ 修图挑战", text: "选一张产品细节图，用 Upscayl 放大看看质感细节有没有更惊艳。" }
+    ];
+
+    const drawBtn = document.getElementById("drawBtn");
+    const ideaTag = document.getElementById("ideaTag");
+    const ideaText = document.getElementById("ideaText");
+    let lastIdx = -1;
+
+    drawBtn.addEventListener("click", () => {
+      let idx;
+      do { idx = Math.floor(Math.random() * ideas.length); } while (idx === lastIdx);
+      lastIdx = idx;
+      ideaTag.textContent = ideas[idx].tag;
+      ideaText.textContent = ideas[idx].text;
+    });
+
+    const paletteRow = document.getElementById("paletteRow");
+    const paletteBtn = document.getElementById("paletteBtn");
+    const copyTip = document.getElementById("copyTip");
+
+    function hslToHex(h, s, l) {
+      l /= 100;
+      const a = (s * Math.min(l, 1 - l)) / 100;
+      const f = (n) => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, "0");
+      };
+      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
+    }
+
+    function renderPalette() {
+      const baseHue = Math.floor(Math.random() * 360);
+      const colors = [
+        hslToHex(baseHue, 42, 88),
+        hslToHex((baseHue + 24) % 360, 48, 52),
+        hslToHex((baseHue + 135) % 360, 38, 32),
+        hslToHex((baseHue + 18) % 360, 52, 46)
+      ];
+      paletteRow.innerHTML = "";
+      colors.forEach((hex) => {
+        const item = document.createElement("div");
+        item.className = "swatch";
+        item.innerHTML = `<div class="swatch-color" style="background:${hex}"></div><div class="swatch-code">${hex}</div>`;
+        item.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(hex);
+            copyTip.textContent = `✅ 已复制色号 ${hex}`;
+          } catch {
+            copyTip.textContent = `色号：${hex}`;
+          }
+        });
+        paletteRow.appendChild(item);
+      });
+    }
+
+    paletteBtn.addEventListener("click", renderPalette);
+    renderPalette();
+
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.querySelectorAll(".card");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const f = tab.dataset.filter;
+        cards.forEach((c) => c.classList.toggle("hidden", f !== "all" && c.dataset.category !== f));
+      });
+    });
+  </script>
+</body>
+</html>
