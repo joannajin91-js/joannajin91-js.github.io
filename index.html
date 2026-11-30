@@ -364,8 +364,14 @@
 
     .video-works-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .video-works-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .video-work {
@@ -386,62 +392,23 @@
     }
 
     .video-work figcaption {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: baseline;
-      gap: 12px;
-      padding: 12px 16px;
+      gap: 4px 12px;
+      padding: 14px 16px 16px;
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .video-work figcaption p {
+      grid-column: 1 / -1;
+      font-size: 14px;
     }
 
     .video-work h4 {
       color: var(--fern);
       font-size: 18px;
-    }
-
-    .ai-band {
-      background: var(--linen);
-      border-radius: 24px;
-      padding: 36px;
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-    }
-
-    .ai-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-    }
-
-    .ai-icon {
-      font-size: 26px;
-      margin-bottom: 12px;
-    }
-
-    .ai-card h3 {
-      font-size: 18px;
-      color: var(--fern);
-      margin-bottom: 8px;
-    }
-
-    .ai-card p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      display: inline-block;
-      font-size: 12px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(35, 75, 53, 0.08);
-      color: var(--fern);
-      font-weight: 500;
     }
 
     /* Story & Packaging */
@@ -796,30 +763,48 @@
             <div class="studio-diary-frame">
               <video controls playsinline preload="none" poster="gallery-christmas-story.jpg" aria-labelledby="title-christmas-story">
                 <source src="gallery-christmas-story.mp4" type="video/mp4" />
-                <a href="gallery-christmas-story.mp4">观看《那年圣诞》</a>
+                <a href="gallery-christmas-story.mp4">观看《那年》</a>
               </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《那年圣诞》" hidden>
+              <button class="studio-diary-play" type="button" aria-label="播放《那年》" hidden>
                 <span aria-hidden="true">▶</span> 播放
               </button>
             </div>
             <figcaption>
-              <h4 class="serif" id="title-christmas-story">那年圣诞</h4>
+              <h4 class="serif" id="title-christmas-story">那年</h4>
               <span>3:19</span>
+              <p>从我自己的经历出发，回望那一年的圣诞。</p>
             </figcaption>
           </figure>
           <figure class="video-work">
             <div class="studio-diary-frame">
               <video controls playsinline preload="none" poster="gallery-journey-animation.jpg" aria-labelledby="title-journey-animation">
                 <source src="gallery-journey-animation.mp4" type="video/mp4" />
-                <a href="gallery-journey-animation.mp4">观看《西游旅途》</a>
+                <a href="gallery-journey-animation.mp4">观看《尘与心》</a>
               </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《西游旅途》" hidden>
+              <button class="studio-diary-play" type="button" aria-label="播放《尘与心》" hidden>
                 <span aria-hidden="true">▶</span> 播放
               </button>
             </div>
             <figcaption>
-              <h4 class="serif" id="title-journey-animation">西游旅途</h4>
+              <h4 class="serif" id="title-journey-animation">尘与心</h4>
               <span>3:55</span>
+              <p>灵感来自《西游记》中唐僧扫塔的故事。</p>
+            </figcaption>
+          </figure>
+          <figure class="video-work">
+            <div class="studio-diary-frame">
+              <video controls playsinline preload="none" poster="gallery-riverside-music.jpg" aria-labelledby="title-riverside-music">
+                <source src="gallery-riverside-music.mp4" type="video/mp4" />
+                <a href="gallery-riverside-music.mp4">观看《扇上痕》</a>
+              </video>
+              <button class="studio-diary-play" type="button" aria-label="播放《扇上痕》" hidden>
+                <span aria-hidden="true">▶</span> 播放
+              </button>
+            </div>
+            <figcaption>
+              <h4 class="serif" id="title-riverside-music">扇上痕</h4>
+              <span>1:44</span>
+              <p>取材自《桃花扇》，写一段悲欢离合。</p>
             </figcaption>
           </figure>
           <figure class="video-work">
@@ -835,40 +820,12 @@
             <figcaption>
               <h4 class="serif" id="title-memory">Memory</h4>
               <span>1:29</span>
-            </figcaption>
-          </figure>
-          <figure class="video-work">
-            <div class="studio-diary-frame">
-              <video controls playsinline preload="none" poster="gallery-riverside-music.jpg" aria-labelledby="title-riverside-music">
-                <source src="gallery-riverside-music.mp4" type="video/mp4" />
-                <a href="gallery-riverside-music.mp4">观看《水乡夜色》</a>
-              </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《水乡夜色》" hidden>
-                <span aria-hidden="true">▶</span> 播放
-              </button>
-            </div>
-            <figcaption>
-              <h4 class="serif" id="title-riverside-music">水乡夜色</h4>
-              <span>1:44</span>
+              <p>献给我在天堂的母亲。</p>
             </figcaption>
           </figure>
         </div>
       </div>
 
-      <div class="ai-band">
-        <div class="ai-card">
-          <div class="ai-icon">🎵</div>
-          <h3 class="serif">AI 原创旋律与氛围音景</h3>
-          <p>结合手工节奏与 AI 音乐生成，为羊毛毡角色与新西兰风物创作轻快、治愈或古灵精怪的背景配乐。</p>
-          <span class="pill">Sound Design · AI Music</span>
-        </div>
-        <div class="ai-card">
-          <div class="ai-icon">🎬</div>
-          <h3 class="serif">AI 短片与产品故事影像</h3>
-          <p>用 AI 视觉与动态剪辑，让静止的手作小人动起来，讲述属于 Fernline Studio 的小剧场故事。</p>
-          <span class="pill">Visual Stories · AI Video</span>
-        </div>
-      </div>
     </section>
 
     <!-- 品牌故事与养护 -->
