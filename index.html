@@ -1,946 +1,107 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en-NZ">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fernline Studio | A little wild. Made to be treasured.</title>
-  <style>
-    :root {
-      --cream: #fbf7f2;
-      --linen: #f2eae0;
-      --paper: #ffffff;
-      --fern: #234b35;
-      --fern-light: #3b6b4f;
-      --moss: #6d8468;
-      --terracotta: #b05b3c;
-      --ink: #2f2923;
-      --muted: #766b60;
-      --border: #e5dbce;
-      --shadow: 0 14px 40px rgba(47, 41, 35, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
-      background-color: var(--cream);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-
-    .serif {
-      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
-    }
-
-    /* Navigation */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(251, 247, 242, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand {
-      display: grid;
-      justify-items: center;
-      gap: 2px;
-      flex: 0 0 auto;
-      color: #3f4930;
-      text-decoration: none;
-    }
-
-    .brand img {
-      display: block;
-      width: clamp(156px, 24vw, 184px);
-      height: auto;
-    }
-
-    .brand-location {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-
-    .footer-heart {
-      margin-inline: 3px;
-      color: var(--terracotta);
-      font-size: 0.9em;
-      line-height: 1;
-      letter-spacing: normal;
-    }
-
-    section[id] {
-      scroll-margin-top: 100px;
-    }
-
-    @media (max-width: 680px) {
-      section[id] {
-        scroll-margin-top: 165px;
-      }
-
-      .nav-inner {
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .nav-links {
-        gap: 8px 16px;
-      }
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      font-size: 14px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--fern);
-    }
-
-    /* Shared Container */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 72px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 4.6vw, 52px);
-      line-height: 1.16;
-      color: var(--fern);
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      font-size: 16.5px;
-      color: var(--muted);
-      max-width: 500px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 22px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-fern {
-      background: var(--fern);
-      color: #fff;
-    }
-
-    .btn-fern:hover {
-      background: var(--fern-light);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      border: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--fern);
-      color: var(--fern);
-      transform: translateY(-2px);
-    }
-
-    .hero-collage {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .hero-photo {
-      background: var(--paper);
-      padding: 10px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      cursor: zoom-in;
-      transition: transform 0.25s ease;
-    }
-
-    .hero-photo:hover {
-      transform: translateY(-4px);
-    }
-
-    .hero-photo.offset {
-      margin-top: 32px;
-    }
-
-    .hero-photo img {
-      width: 100%;
-      display: block;
-      border-radius: 13px;
-      object-fit: cover;
-    }
-
-    /* Section Header */
-    section {
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 34px;
-    }
-
-    .section-label {
-      font-size: 12px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(26px, 3.4vw, 34px);
-      color: var(--fern);
-      font-weight: 600;
-    }
-
-    .section-desc {
-      max-width: 460px;
-      font-size: 15px;
-      color: var(--muted);
-    }
-
-    /* Gallery Grids */
-    .gallery-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 20px;
-    }
-
-    .gallery-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .product-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(47, 41, 35, 0.04);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-
-    .product-img-wrap {
-      aspect-ratio: 4 / 4.3;
-      overflow: hidden;
-      background: var(--linen);
-      cursor: zoom-in;
-    }
-
-    .product-img-wrap.square {
-      aspect-ratio: 4 / 3.4;
-    }
-
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .product-card:hover .product-img-wrap img {
-      transform: scale(1.03);
-    }
-
-    .product-info {
-      padding: 18px 20px 20px;
-    }
-
-    .product-tag {
-      font-size: 11.5px;
-      color: var(--terracotta);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-    }
-
-    .product-info h3 {
-      font-size: 17px;
-      color: var(--fern);
-      margin: 4px 0 6px;
-    }
-
-    .product-info p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* AI Creative Section */
-    .video-works {
-      margin: 0 0 28px;
-    }
-
-    .video-works h3 {
-      color: var(--fern);
-      font-size: 22px;
-      margin-bottom: 12px;
-    }
-
-    .video-works-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-    }
-
-    @media (max-width: 640px) {
-      .video-works-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .video-work {
-      min-width: 0;
-      margin: 0;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--paper);
-    }
-
-    .video-work video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: contain;
-      background: var(--ink);
-    }
-
-    .video-work figcaption {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: baseline;
-      gap: 4px 12px;
-      padding: 14px 16px 16px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .video-work figcaption p {
-      grid-column: 1 / -1;
-      font-size: 14px;
-    }
-
-    .video-work h4 {
-      color: var(--fern);
-      font-size: 18px;
-    }
-
-    .music-works {
-      scroll-margin-top: 165px;
-    }
-
-    .music-works h3 {
-      color: var(--fern);
-      font-size: 22px;
-      margin-bottom: 12px;
-    }
-
-    .music-works-list {
-      list-style: none;
-      margin: 0;
-      padding: 0 18px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--paper);
-    }
-
-    .music-work {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
-      align-items: center;
-      gap: 10px 20px;
-      padding: 14px 0;
-    }
-
-    .music-work + .music-work {
-      border-top: 1px solid var(--border);
-    }
-
-    .music-work h4 {
-      color: var(--fern);
-      font-size: 17px;
-    }
-
-    .music-work audio {
-      width: 100%;
-    }
-
-    @media (max-width: 640px) {
-      .music-work {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Story & Packaging */
-    .story-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-      gap: clamp(24px, 5vw, 64px);
-      align-items: center;
-    }
-
-    .story-copy h2 {
-      color: var(--fern);
-      font-size: clamp(28px, 4vw, 42px);
-      line-height: 1.2;
-      margin: 8px 0 18px;
-    }
-
-    .story-copy p {
-      max-width: 36em;
-    }
-
-    .studio-diary {
-      margin: 0;
-      scroll-margin-top: 165px;
-    }
-
-    .studio-diary-frame {
-      position: relative;
-    }
-
-    .studio-diary video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1;
-      background: var(--linen);
-      border-radius: 18px;
-    }
-
-    .studio-diary-play {
-      position: absolute;
-      inset: 50% auto auto 50%;
-      transform: translate(-50%, -50%);
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 20px;
-      background: var(--cream);
-      color: var(--fern);
-      font: inherit;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .studio-diary figcaption {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-
-    .story-care {
-      margin-top: 32px;
-      padding: 16px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .story-care summary {
-      color: var(--fern);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .story-care p {
-      margin: 12px 0;
-      color: var(--muted);
-    }
-
-    .story-care img {
-      display: block;
-      width: min(100%, 480px);
-      border-radius: 12px;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0 48px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-identity {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .footer-identity img {
-      width: 44px;
-      height: auto;
-    }
-
-    .footer-location {
-      display: block;
-      color: #3f4930;
-      font-weight: 600;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .footer-links a {
-      color: var(--fern);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .footer-links a:hover {
-      text-decoration: underline;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(31, 27, 23, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      cursor: zoom-out;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox img {
-      max-width: min(92vw, 880px);
-      max-height: 86vh;
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-    }
-
-    @media (max-width: 820px) {
-      .hero,
-      .story-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 40px 0 48px;
-      }
-
-      .hero-photo.offset {
-        margin-top: 0;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernline Studio | A little wild. Made to be treasured.</title>
+<style>
+:root{--cream:#f7f2e9;--ink:#202b20;--muted:#5a6459;--clay:#a24a35;--rule:#d5cbbb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}h1,h2,h3,p,figure{margin:0}a{color:inherit}button{font:inherit}img{display:block;width:100%}.shell{width:min(1220px,calc(100% - 72px));margin:auto}.bar{border-bottom:1px solid var(--rule)}nav{height:84px;display:flex;align-items:center;justify-content:space-between}nav img{width:144px}.navlinks{display:flex;gap:24px;font-size:14px}.navlinks a{text-decoration:none}.navlinks a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:.9fr 1.1fr;min-height:610px;margin-block:36px 72px;background:#243329;color:var(--cream)}.hero>div:first-child{padding:clamp(28px,5vw,76px);align-self:center}.hero .kicker{color:#ead0b3}.kicker{color:var(--clay);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:750}h1,h2,h3{font-family:Georgia,"Songti SC",serif;font-weight:400}h1{font-size:clamp(44px,6vw,83px);line-height:.98;letter-spacing:-.06em;margin:24px 0}h1 em{font-weight:400}.lead{color:#e2e8db;max-width:30ch;margin:20px 0 30px}.cta{display:inline-block;text-decoration:none;border-bottom:1px solid #dcb89d;padding:0 0 5px}.visual,.feature{height:100%;min-height:0;position:relative}.feature img{height:100%;min-height:480px;object-fit:cover;object-position:center 47%;position:absolute;inset:0}.feature figcaption{position:absolute;bottom:0;left:0;background:#243329;color:var(--cream);padding:8px 17px;font:italic 15px Georgia,serif}.route{padding:0 0 65px}.route h2{font-size:clamp(40px,6vw,70px);line-height:1.05;letter-spacing:-.05em;margin:9px 0}.route h2 small{display:block;font:500 17px system-ui;letter-spacing:0;margin-top:9px}.guide{color:var(--muted);margin:14px 0 24px}.cities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);margin-bottom:26px}.city{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:13px 6px;cursor:pointer}.city[aria-pressed=true]{border-color:var(--clay);color:var(--ink);font-weight:700}.postcard{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;background:#e9e4d7}.postcard img{height:auto;aspect-ratio:4/3;object-fit:contain;background:#f2eee5}.postcard figcaption{padding:clamp(22px,5vw,60px)}.postcard h3{font-size:clamp(27px,4vw,43px);line-height:1.08;margin:10px 0 14px}.postcard p{color:var(--muted)}.stop{color:var(--clay);font-size:11px;font-weight:750;letter-spacing:.09em}footer{padding:20px 0 32px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}button:focus-visible,a:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+@media(max-width:700px){.shell{width:calc(100% - 28px)}nav{height:67px}.navlinks{gap:12px}nav img{width:112px}.hero,.postcard{grid-template-columns:1fr}.hero{min-height:0;margin-block:18px 45px}.feature{height:auto}.feature img{position:static;height:auto;min-height:0;aspect-ratio:1.16}.city{font-size:12px}.route{padding-bottom:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.site-nav{min-height:90px;height:auto;padding:14px 0;gap:22px}
+.brand-lockup{display:grid;justify-items:center;gap:5px;text-decoration:none;flex-shrink:0}
+.brand-lockup img{width:164px}
+.brand-lockup span{font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.nav-actions,.language{display:flex;align-items:center}
+.nav-actions{gap:26px}
+.language{gap:3px;padding:3px;border:1px solid var(--rule);border-radius:999px}
+.language button{color:var(--ink);background:transparent;border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:650;cursor:pointer}
+.language button[aria-pressed=true]{color:var(--cream);background:var(--ink)}
+@media(max-width:540px){.site-nav{gap:10px}.brand-lockup img{width:117px}.brand-lockup span{font-size:8px;letter-spacing:.08em}.nav-actions{gap:9px;flex-direction:column;align-items:flex-end}.site-nav .navlinks{gap:14px;font-size:12px}.language button{padding:3px 8px}}
+
+.collection{padding-block:66px;border-top:1px solid var(--rule)}
+.collection-heading{font-size:clamp(35px,5vw,62px);line-height:1.08;letter-spacing:-.047em;margin:0 0 25px}
+.felt-grid,.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.felt-work button,.film-open{position:relative;display:block;width:100%;background:#e9e3d6;padding:0;border:0;cursor:pointer}
+.felt-work img{aspect-ratio:4/3;object-fit:cover}
+.felt-work figcaption,.film-work figcaption{padding:12px 0}
+.felt-work h3,.film-work h3{font-size:23px}
+.collection p:not(.kicker){color:var(--muted)}
+.subheading{font-size:25px;margin:22px 0 15px}
+.film-open img{aspect-ratio:16/9;object-fit:contain;background:#292b26}
+.play-icon{position:absolute;top:50%;left:50%;translate:-50% -50%;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--cream);color:var(--ink)}
+.film-work figcaption>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.film-work figcaption span{color:var(--muted);font-size:13px}
+#music-works{margin-top:32px;border-top:1px solid var(--rule)}
+.music-panel{display:grid;grid-template-columns:minmax(130px,220px) 1fr;gap:32px;align-items:center;padding:24px;background:#e8e5d8}
+.record{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#242620 0 3px,#34372e 4px 5px)}
+.record i{width:34%;aspect-ratio:1;border-radius:50%;display:block;background:conic-gradient(var(--clay) 90deg,#c18163 90deg 140deg,var(--clay) 140deg);border:8px solid #e3c6a6}
+.record.is-playing{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.track-list{display:grid;gap:3px;margin-bottom:14px}
+.track{display:block;text-align:left;padding:8px 12px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer}
+.track[aria-pressed=true]{color:#873d2c;font-weight:700}
+.music-ui audio{display:block;width:100%}.about-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:50px;align-items:center}
+.about .collection-heading{margin:9px 0 18px}.about p:not(.kicker){margin:0 0 12px}.care{margin-top:28px;border-top:1px solid var(--rule);padding:14px 0}.care summary{cursor:pointer;font-weight:650}.care p{margin-top:12px!important}.care img{max-width:460px}
+footer{border-top:1px solid #e5dbce;padding:36px 0 48px;color:#766b60;font-size:13.5px;background:#fbf7f2}
+.container{max-width:1080px;padding:0 24px;margin:0 auto}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-identity{display:flex;align-items:center;gap:14px}.footer-identity img{width:44px;height:auto}
+.footer-location{display:block;color:#3f4930;font-weight:600}.footer-heart{margin-inline:3px;color:#b05b3c;font-size:.9em;line-height:1}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:#234b35;text-decoration:none;font-weight:500}.footer-links a:hover{text-decoration:underline}
+.preview-dialog{border:1px solid var(--rule);max-width:min(850px,94vw);max-height:93vh;background:var(--cream);color:var(--ink);padding:16px}.preview-dialog::backdrop{background:#1e271ee0}.preview-dialog header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}.preview-dialog header h2{font-size:24px}.preview-dialog header button{border:1px solid var(--rule);background:none;padding:5px 10px;cursor:pointer}.dialog-media img,.dialog-media video{width:auto;max-width:100%;max-height:74vh;display:block;margin:auto}
+@media(max-width:700px){.collection{padding-block:42px}.about-grid,.music-panel{grid-template-columns:1fr;gap:18px}.record{max-width:128px;margin:auto}.felt-grid,.film-grid{gap:18px}}
+@media(max-width:540px){.site-nav{align-items:flex-start}.navlinks{flex-wrap:wrap;justify-content:flex-end}.site-nav .navlinks{gap:3px 12px}.felt-grid,.film-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.record.is-playing{animation:none}}
+</style>
 </head>
 <body>
-  <nav>
-    <div class="nav-inner">
-      <a class="brand" href="#">
-        <img src="images/fernline-horizontal.png" alt="Fernline Studio" width="451" height="152" />
-        <span class="brand-location" lang="en">Based in New Zealand</span>
-      </a>
-      <div class="nav-links">
-        <a href="#felt">羊毛毡手作</a>
-        <a href="#magnets">冰箱贴系列</a>
-        <a href="#ai-lab">AI 音乐与视频</a>
-        <a href="#story">关于工作室</a>
-        <a href="toolbox.html">创作百宝箱</a>
-      </div>
-    </div>
-  </nav>
+<header class="bar">
+<nav class="shell site-nav" aria-label="Main navigation" data-en-label="Main navigation" data-zh-label="主导航">
+<a class="brand-lockup" href="#top"><img src="images/fernline-horizontal.png" alt="Fernline Studio"><span data-en="Based in New Zealand" data-zh="来自新西兰">Based in New Zealand</span></a>
+<div class="nav-actions">
+<div class="navlinks"><a href="#felt" data-en="Felt" data-zh="羊毛毡">Felt</a><a href="#magnets" data-en="Magnets" data-zh="冰箱贴">Magnets</a><a href="#ai-lab" data-en="Film &amp; Music" data-zh="影像与音乐">Film &amp; Music</a><a href="#story" data-en="About" data-zh="关于">About</a></div>
+<div class="language" role="group" aria-label="Language" data-en-label="Language" data-zh-label="语言">
+<button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+<button type="button" data-language="zh" lang="zh-CN" aria-label="中文" aria-pressed="false">中文</button>
+</div></div></nav>
+</header>
+<main id="top">
+<section class="shell hero" aria-labelledby="hero-heading">
+<div><p class="kicker" data-en="Independent design studio" data-zh="独立设计工作室">Independent design studio</p><h1 id="hero-heading" ><span data-en="A little wild." data-zh="一点野趣。">A little wild.</span><br><em data-en="Made to be treasured." data-zh="值得珍藏。">Made to be treasured.</em></h1><p class="lead" data-en="Kia ora, I’m Joanna. I make felt characters, design souvenir magnets, and tell stories through film and music." data-zh="Kia ora，我是 Joanna。我在新西兰做羊毛毡角色、设计旅行冰箱贴，也用影像和音乐讲故事。">Kia ora, I’m Joanna. I make felt characters, design souvenir magnets, and tell stories through film and music.</p><a class="cta" href="#magnets" data-en="Explore the magnet collection →" data-zh="探索冰箱贴旅程 →">Explore the magnet collection →</a></div>
+<div class="visual"><figure class="feature"><img src="images/felt-kiwi-alpaca.jpg" alt="Felt kiwi wearing an alpaca hat and green glasses" data-en-alt="Felt kiwi wearing an alpaca hat and green glasses" data-zh-alt="戴羊驼帽和绿眼镜的奇异鸟羊毛毡"><figcaption>Kiwi &amp; Alpaca</figcaption></figure></div>
+</section>
+<section class="shell collection" id="felt">
+<h2 class="collection-heading" data-en="Needle-felted friends" data-zh="手工羊毛毡">Needle-felted friends</h2>
+<div class="felt-grid"><figure class="felt-work"><button class="image-open" type="button" data-image-title-en="A Little Personality" data-image-title-zh="有点个性"><img src="images/felt-trio.jpg" alt="A Little Personality" data-en-alt="A Little Personality" data-zh-alt="有点个性" loading="lazy"></button><figcaption><h3  data-en="A Little Personality" data-zh="有点个性">A Little Personality</h3><p  data-en="Purple hair, pink fluff and red glasses." data-zh="紫发、粉毛和红框眼镜，一群有自己脾气的小伙伴。">Purple hair, pink fluff and red glasses.</p></figcaption></figure><figure class="felt-work"><button class="image-open" type="button" data-image-title-en="Kiwi &amp; Alpaca" data-image-title-zh="奇异鸟与羊驼帽"><img src="images/felt-kiwi-alpaca.jpg" alt="Kiwi &amp; Alpaca" data-en-alt="Kiwi &amp; Alpaca" data-zh-alt="奇异鸟与羊驼帽" loading="lazy"></button><figcaption><h3  data-en="Kiwi &amp; Alpaca" data-zh="奇异鸟与羊驼帽">Kiwi &amp; Alpaca</h3><p  data-en="A little kiwi in an alpaca hat and green glasses." data-zh="戴羊驼帽和草绿色眼镜的新西兰奇异鸟。">A little kiwi in an alpaca hat and green glasses.</p></figcaption></figure><figure class="felt-work"><button class="image-open" type="button" data-image-title-en="Little Sketcher" data-image-title-zh="小小画师"><img src="images/felt-artist-bear.jpg" alt="Little Sketcher" data-en-alt="Little Sketcher" data-zh-alt="小小画师" loading="lazy"></button><figcaption><h3  data-en="Little Sketcher" data-zh="小小画师">Little Sketcher</h3><p  data-en="A small painter with a red heart on a green jumper." data-zh="穿青草绿毛衣、胸口别着红心的小画师。">A small painter with a red heart on a green jumper.</p></figcaption></figure><figure class="felt-work"><button class="image-open" type="button" data-image-title-en="Studio Shelf" data-image-title-zh="工作室一角"><img src="images/felt-collection.jpg" alt="Studio Shelf" data-en-alt="Studio Shelf" data-zh-alt="工作室一角" loading="lazy"></button><figcaption><h3  data-en="Studio Shelf" data-zh="工作室一角">Studio Shelf</h3><p  data-en="Charms, bells and wool from the workbench." data-zh="挂件、小铃铛和彩色羊毛球，从工作台上带来的一点日常。">Charms, bells and wool from the workbench.</p></figcaption></figure></div>
+</section>
+<section id="magnets" class="route" aria-labelledby="route-heading"><div class="shell">
+<p class="kicker" data-en="New Zealand souvenir magnets" data-zh="新西兰旅行冰箱贴">New Zealand souvenir magnets</p><h2 id="route-heading" data-en="One thread, four stops." data-zh="一根线，四站">One thread, four stops.</h2><p class="guide" data-en="Choose a town to see how a place became a magnet." data-zh="选一座城市，看看我怎样把旅途中的风景做成冰箱贴。">Choose a town to see how a place became a magnet.</p>
+<div class="cities" role="group" aria-label="Choose a city" data-en-label="Choose a city" data-zh-label="选择城市"></div>
+<div class="journey">
+<figure class="postcard" aria-live="polite"><img alt="" width="640" height="400"><figcaption><span class="stop"></span><h3></h3><p></p></figcaption></figure>
+</div>
+</div></section>
 
-  <main class="container">
-    <!-- Hero -->
-    <div class="hero">
-      <div>
-        <div class="eyebrow">🌿 Hand-Felted in New Zealand</div>
-        <h1 class="serif">A little wild.<br />Made to be treasured.</h1>
-        <p>
-          欢迎来到 <strong>Fernline Studio</strong>。这是 Joanna 在新西兰的独立设计与手作工作室——我们一针一针戳出有脾气又温柔的羊毛毡伙伴，设计定格山海旅行记忆的冰箱贴，也用 AI 探索音乐与影像的更多可能。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-fern" href="#felt">浏览手作系列</a>
-          <a class="btn btn-outline" href="#magnets">查看冰箱贴产品</a>
-        </div>
-      </div>
-
-      <div class="hero-collage">
-        <div class="hero-photo" data-lightbox="images/felt-trio.jpg">
-          <img src="images/felt-trio.jpg" alt="Fernline Studio 羊毛毡个性系列" />
-        </div>
-        <div class="hero-photo offset" data-lightbox="images/felt-kiwi-alpaca.jpg">
-          <img src="images/felt-kiwi-alpaca.jpg" alt="Fernline Studio 戴羊驼帽的奇异鸟羊毛毡" />
-        </div>
-      </div>
-    </div>
-
-    <!-- 羊毛毡手作 -->
-    <section id="felt">
-      <div class="section-head">
-        <div>
-          <div class="section-label">Wool · Time · A Little Heart</div>
-          <h2 class="serif">手工羊毛毡系列</h2>
-        </div>
-        <p class="section-desc">
-          Made by hand, one at a time. 每一只小家伙都带着一点点独一无二的性格和手作的温度（点击图片可放大欣赏细节）。
-        </p>
-      </div>
-
-      <div class="gallery-4">
-        <article class="product-card">
-          <div class="product-img-wrap" data-lightbox="images/felt-trio.jpg">
-            <img src="images/felt-trio.jpg" alt="For your favourite person 羊毛毡三人组" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">CHARACTER SERIES</span>
-            <h3 class="serif">A Little Personality</h3>
-            <p>紫发、粉毛与戴红框眼镜的酷女孩们——有点小叛逆，也很适合送给最特别的人。</p>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-img-wrap" data-lightbox="images/felt-kiwi-alpaca.jpg">
-            <img src="images/felt-kiwi-alpaca.jpg" alt="戴羊驼帽的新西兰奇异鸟羊毛毡" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">NEW ZEALAND EDITION</span>
-            <h3 class="serif">Kiwi &amp; Alpaca</h3>
-            <p>戴着羊驼头套、架着草绿色小眼镜的新西兰奇异鸟，坐在柔软苔藓羊毛云上。</p>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-img-wrap" data-lightbox="images/felt-artist-bear.jpg">
-            <img src="images/felt-artist-bear.jpg" alt="戴圆眼镜的小画家羊毛毡" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">STUDIO FRIEND</span>
-            <h3 class="serif">Little Sketcher</h3>
-            <p>穿着青草绿毛衣、胸口别着红心的小画师，手里捧着刚画好的小作品。</p>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-img-wrap" data-lightbox="images/felt-collection.jpg">
-            <img src="images/felt-collection.jpg" alt="Fernline Studio 工作室展示角" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">WORKBENCH</span>
-            <h3 class="serif">Studio Shelf</h3>
-            <p>工作室一角的日常合集：挂件、小铃铛、彩色羊毛球与正在排队等待被带走的小伙伴。</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 冰箱贴产品 -->
-    <section id="magnets">
-      <div class="section-head">
-        <div>
-          <div class="section-label">New Zealand Souvenir Magnets</div>
-          <h2 class="serif">新西兰旅行冰箱贴系列</h2>
-        </div>
-        <p class="section-desc">
-          把新西兰的小绵羊、花奶牛与奇异鸟放进冒险旅程里，做成值得收藏的浮雕质感城市纪念冰箱贴。
-        </p>
-      </div>
-
-      <div class="gallery-3">
-        <article class="product-card">
-          <div class="product-img-wrap square" data-lightbox="images/magnet-auckland.jpg">
-            <img src="images/magnet-auckland.jpg" alt="奥克兰冰箱贴，画面有天空塔、海港大桥和海港小船" width="1050" height="788" loading="lazy" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">NORTH ISLAND</span>
-            <h3 class="serif">Auckland · 奥克兰</h3>
-            <p>和小绵羊、花奶牛一起坐船游奥克兰海港，一路看天空塔、海港大桥和远处的帆船。</p>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-img-wrap square" data-lightbox="images/magnet-queenstown.jpg">
-            <img src="images/magnet-queenstown.jpg" alt="Queenstown 皇后镇冰箱贴" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">SOUTH ISLAND</span>
-            <h3 class="serif">Queenstown · 皇后镇</h3>
-            <p>乘着彩虹滑翔伞掠过瓦卡蒂普湖与雪山，还有蒸汽船与天空缆车陪伴。</p>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-img-wrap square" data-lightbox="images/magnet-wanaka.jpg">
-            <img src="images/magnet-wanaka.jpg" alt="Wanaka 瓦纳卡冰箱贴" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">SOUTH ISLAND</span>
-            <h3 class="serif">Wanaka · 瓦纳卡</h3>
-            <p>开着红色双翼水上飞机飞过金秋湖岸，与瓦纳卡孤独的树一起入画。</p>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-img-wrap square" data-lightbox="images/magnet-rotorua.jpg">
-            <img src="images/magnet-rotorua.jpg" alt="Rotorua 罗托鲁瓦冰箱贴" />
-          </div>
-          <div class="product-info">
-            <span class="product-tag">NORTH ISLAND</span>
-            <h3 class="serif">Rotorua · 罗托鲁瓦</h3>
-            <p>在蕨类植物与地热喷泉环绕的露天温泉里，舒舒服服泡个暖汤。</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- AI 音乐与视频 -->
-    <section id="ai-lab">
-      <div class="section-head">
-        <div>
-          <div class="section-label">Digital Storytelling</div>
-          <h2 class="serif">AI 音乐与视频创作</h2>
-        </div>
-        <p class="section-desc">
-          除了能捧在手心里的实体手作，我也一直在用 AI 音乐与视频工具，为作品编织声音氛围与动态故事。
-        </p>
-      </div>
-
-      <div class="video-works" aria-labelledby="video-works-title">
-        <h3 class="serif" id="video-works-title">视频作品</h3>
-        <div class="video-works-grid">
-          <figure class="video-work">
-            <div class="studio-diary-frame">
-              <video controls playsinline preload="none" poster="gallery-christmas-story.jpg" aria-labelledby="title-christmas-story">
-                <source src="gallery-christmas-story.mp4" type="video/mp4" />
-                <a href="gallery-christmas-story.mp4">观看《那年》</a>
-              </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《那年》" hidden>
-                <span aria-hidden="true">▶</span> 播放
-              </button>
-            </div>
-            <figcaption>
-              <h4 class="serif" id="title-christmas-story">那年</h4>
-              <span>3:19</span>
-              <p>从我自己的经历出发，回望那一年的圣诞。</p>
-            </figcaption>
-          </figure>
-          <figure class="video-work">
-            <div class="studio-diary-frame">
-              <video controls playsinline preload="none" poster="gallery-journey-animation.jpg" aria-labelledby="title-journey-animation">
-                <source src="gallery-journey-animation.mp4" type="video/mp4" />
-                <a href="gallery-journey-animation.mp4">观看《尘与心》</a>
-              </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《尘与心》" hidden>
-                <span aria-hidden="true">▶</span> 播放
-              </button>
-            </div>
-            <figcaption>
-              <h4 class="serif" id="title-journey-animation">尘与心</h4>
-              <span>3:55</span>
-              <p>灵感来自《西游记》中唐僧扫塔的故事。</p>
-            </figcaption>
-          </figure>
-          <figure class="video-work">
-            <div class="studio-diary-frame">
-              <video controls playsinline preload="none" poster="gallery-riverside-music.jpg" aria-labelledby="title-riverside-music">
-                <source src="gallery-riverside-music.mp4" type="video/mp4" />
-                <a href="gallery-riverside-music.mp4">观看《扇上痕》</a>
-              </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《扇上痕》" hidden>
-                <span aria-hidden="true">▶</span> 播放
-              </button>
-            </div>
-            <figcaption>
-              <h4 class="serif" id="title-riverside-music">扇上痕</h4>
-              <span>1:44</span>
-              <p>取材自《桃花扇》，写一段悲欢离合。</p>
-            </figcaption>
-          </figure>
-          <figure class="video-work">
-            <div class="studio-diary-frame">
-              <video controls playsinline preload="none" poster="gallery-memory.jpg" aria-labelledby="title-memory">
-                <source src="gallery-memory.mp4" type="video/mp4" />
-                <a href="gallery-memory.mp4">观看《Memory》</a>
-              </video>
-              <button class="studio-diary-play" type="button" aria-label="播放《Memory》" hidden>
-                <span aria-hidden="true">▶</span> 播放
-              </button>
-            </div>
-            <figcaption>
-              <h4 class="serif" id="title-memory">Memory</h4>
-              <span>1:29</span>
-              <p>献给我在天堂的母亲。</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="music-works" id="music-works" aria-labelledby="music-works-title">
-        <h3 class="serif" id="music-works-title">音乐作品</h3>
-        <ul class="music-works-list">
-          <li class="music-work">
-            <h4 id="song-that-day">那天</h4>
-            <audio controls preload="none" aria-labelledby="song-that-day">
-              <source src="music-that-day.mp3" type="audio/mpeg" />
-              <a href="music-that-day.mp3">收听《那天》</a>
-            </audio>
-          </li>
-          <li class="music-work">
-            <h4 id="song-peach-blossom-fan">桃花扇</h4>
-            <audio controls preload="none" aria-labelledby="song-peach-blossom-fan">
-              <source src="music-peach-blossom-fan.mp3" type="audio/mpeg" />
-              <a href="music-peach-blossom-fan.mp3">收听《桃花扇》</a>
-            </audio>
-          </li>
-          <li class="music-work">
-            <h4 id="song-home-with-you">有你的家</h4>
-            <audio controls preload="none" aria-labelledby="song-home-with-you">
-              <source src="music-home-with-you.mp3" type="audio/mpeg" />
-              <a href="music-home-with-you.mp3">收听《有你的家》</a>
-            </audio>
-          </li>
-          <li class="music-work">
-            <h4 id="song-dust-and-heart">尘与心</h4>
-            <audio controls preload="none" aria-labelledby="song-dust-and-heart">
-              <source src="music-dust-and-heart.mp3" type="audio/mpeg" />
-              <a href="music-dust-and-heart.mp3">收听《尘与心》</a>
-            </audio>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 品牌故事与养护 -->
-    <section id="story" aria-labelledby="story-heading">
-      <div class="story-grid">
-        <div class="story-copy">
-          <div class="section-label" lang="en">About Fernline Studio</div>
-          <h2 class="serif" id="story-heading" lang="en">Made by hand, one at a time.</h2>
-          <p>每一件 Fernline Studio 的羊毛毡作品都在新西兰手工制作完成，没有两只一模一样。它们带着一点点野趣、一点点幽默感，希望能安静地陪在你书桌或行囊里很久很久。</p>
-        </div>
-        <figure class="studio-diary" id="studio-diary">
-          <div class="studio-diary-frame">
-            <video controls playsinline preload="none" width="1080" height="1080"
-              poster="fernline-studio-diary-full-poster.jpg" aria-labelledby="studio-diary-title">
-              <source src="fernline-studio-diary-full.mp4" type="video/mp4" />
-              <a href="fernline-studio-diary-full.mp4">下载《工作室手记》视频</a>
-            </video>
-            <button class="studio-diary-play" type="button" hidden>
-              <span aria-hidden="true">▶</span> 播放短片
-            </button>
-          </div>
-          <figcaption id="studio-diary-title">工作室手记 · 27 秒</figcaption>
-        </figure>
-      </div>
-
-      <details class="story-care">
-        <summary>包装与养护</summary>
-        <p>请轻柔对待、保持干燥。若有少量浮毛，可用小剪刀轻轻修剪，避免直接拉扯。</p>
-        <p lang="en">Handle gently. Keep dry. Trim loose fibres instead of pulling them.</p>
-        <a href="images/fernline-card.jpg">
-          <img src="images/fernline-card.jpg" alt="Fernline Studio 包装背卡正反面" loading="lazy" />
-        </a>
-      </details>
-    </section>
-  </main>
-
+<section class="shell collection" id="ai-lab">
+<h2 class="collection-heading" data-en="Sound &amp; moving image" data-zh="声音与影像">Sound &amp; moving image</h2>
+<h3 class="subheading" data-en="Short films" data-zh="视频作品">Short films</h3>
+<div class="film-grid"><figure class="film-work"><button type="button" class="film-open" data-video="gallery-christmas-story.mp4" data-title="那年 · That Year" aria-label="Play That Year" data-en-label="Play That Year" data-zh-label="播放《那年》"><img src="gallery-christmas-story.jpg" alt="" loading="lazy"><span class="play-icon" aria-hidden="true">▶</span></button><figcaption><div><h3>那年 · That Year</h3><span>3:19</span></div><p  data-en="A look back at one Christmas, from my own story." data-zh="从我自己的经历出发，回望那一年的圣诞。">A look back at one Christmas, from my own story.</p></figcaption></figure><figure class="film-work"><button type="button" class="film-open" data-video="gallery-journey-animation.mp4" data-title="尘与心 · Dust and Heart" aria-label="Play Dust and Heart" data-en-label="Play Dust and Heart" data-zh-label="播放《尘与心》"><img src="gallery-journey-animation.jpg" alt="" loading="lazy"><span class="play-icon" aria-hidden="true">▶</span></button><figcaption><div><h3>尘与心 · Dust and Heart</h3><span>3:55</span></div><p  data-en="Inspired by the story of Tang Sanzang sweeping the pagoda in Journey to the West." data-zh="灵感来自《西游记》中唐僧扫塔的故事。">Inspired by the story of Tang Sanzang sweeping the pagoda in Journey to the West.</p></figcaption></figure><figure class="film-work"><button type="button" class="film-open" data-video="gallery-riverside-music.mp4" data-title="扇上痕 · Marks on the Fan" aria-label="Play Marks on the Fan" data-en-label="Play Marks on the Fan" data-zh-label="播放《扇上痕》"><img src="gallery-riverside-music.jpg" alt="" loading="lazy"><span class="play-icon" aria-hidden="true">▶</span></button><figcaption><div><h3>扇上痕 · Marks on the Fan</h3><span>1:44</span></div><p  data-en="Inspired by The Peach Blossom Fan, a story of love and parting." data-zh="取材自《桃花扇》，写一段悲欢离合。">Inspired by The Peach Blossom Fan, a story of love and parting.</p></figcaption></figure><figure class="film-work"><button type="button" class="film-open" data-video="gallery-memory.mp4" data-title="Memory" aria-label="Play Memory" data-en-label="Play Memory" data-zh-label="播放《Memory》"><img src="gallery-memory.jpg" alt="" loading="lazy"><span class="play-icon" aria-hidden="true">▶</span></button><figcaption><div><h3>Memory</h3><span>1:29</span></div><p  data-en="For my mother in heaven." data-zh="献给我在天堂的母亲。">For my mother in heaven.</p></figcaption></figure></div>
+<div id="music-works">
+<h3 class="subheading" data-en="Music" data-zh="音乐作品">Music</h3>
+<div class="music-panel"><div class="record" aria-hidden="true"><i></i></div><div class="music-ui"><div class="track-list"><button type="button" class="track" data-track="music-that-day.mp3" aria-pressed="false" data-en="那天 · That Day" data-zh="那天">那天 · That Day</button><button type="button" class="track" data-track="music-peach-blossom-fan.mp3" aria-pressed="false" data-en="桃花扇 · The Peach Blossom Fan" data-zh="桃花扇">桃花扇 · The Peach Blossom Fan</button><button type="button" class="track" data-track="music-home-with-you.mp3" aria-pressed="false" data-en="有你的家 · A Home With You" data-zh="有你的家">有你的家 · A Home With You</button><button type="button" class="track" data-track="music-dust-and-heart.mp3" aria-pressed="false" data-en="尘与心 · Dust and Heart" data-zh="尘与心">尘与心 · Dust and Heart</button></div><audio controls preload="none" aria-label="Music player" data-en-label="Music player" data-zh-label="音乐播放器" src="music-that-day.mp3"></audio></div></div>
+</div>
+</section>
+<section class="shell collection about" id="story">
+<div class="about-grid"><div>
+<p class="kicker" data-en="About Fernline Studio" data-zh="关于 Fernline Studio">About Fernline Studio</p>
+<h2 class="collection-heading" data-en="Made by hand, one at a time." data-zh="一针一线，慢慢做。">Made by hand, one at a time.</h2>
+<p  data-en="Fern is the plant. Line is the thread. A frond unfurls a little at a time. A thread passes through, stitch by stitch." data-zh="Fern 是蕨叶，Line 是线。蕨叶一点点舒展，线一针针穿过。">Fern is the plant. Line is the thread. A frond unfurls a little at a time. A thread passes through, stitch by stitch.</p>
+<p  data-en="I’m Joanna, a designer based in New Zealand. I make needle-felted characters by hand. A small idea can slowly grow into a world you can see, hear and feel." data-zh="我是 Joanna，一名在新西兰创作的设计师。我一针一针做出羊毛毡角色，也让一个小念头，慢慢做成一个可以看见、听见、感受到的小世界。">I’m Joanna, a designer based in New Zealand. I make needle-felted characters by hand. A small idea can slowly grow into a world you can see, hear and feel.</p>
+</div><figure class="film-work" id="studio-diary"><button type="button" class="film-open" data-video="fernline-studio-diary-full.mp4" data-title="Studio Diary · 工作室手记" aria-label="Play Studio Diary" data-en-label="Play Studio Diary" data-zh-label="播放《工作室手记》"><img src="fernline-studio-diary-full-poster.jpg" alt="" loading="lazy"><span class="play-icon" aria-hidden="true">▶</span></button><figcaption  data-en="Studio Diary · 27 seconds" data-zh="工作室手记 · 27 秒">Studio Diary · 27 seconds</figcaption></figure></div>
+<details class="care"><summary  data-en="Packaging &amp; care" data-zh="包装与养护">Packaging &amp; care</summary><p  data-en="Handle gently. Keep dry. Trim loose fibres instead of pulling them." data-zh="请轻柔对待、保持干燥。若有少量浮毛，可用小剪刀轻轻修剪，避免直接拉扯。">Handle gently. Keep dry. Trim loose fibres instead of pulling them.</p><img src="images/fernline-card.jpg" alt="Fernline Studio packaging" data-en-alt="Fernline Studio packaging" data-zh-alt="Fernline Studio 包装背卡" loading="lazy"></details>
+</section>
+</main>
   <footer>
     <div class="container footer-inner">
       <div class="footer-identity">
@@ -956,61 +117,101 @@
       </div>
     </div>
   </footer>
+<dialog class="preview-dialog" aria-labelledby="preview-dialog-title"><header><h2 id="preview-dialog-title"></h2><form method="dialog"><button  data-en="Close" data-zh="关闭">Close</button></form></header><div class="dialog-media"></div></dialog>
+<script>
+const stops=[
+ {name:"Auckland",zh:"奥克兰",img:"images/magnet-auckland.jpg",xy:[158,76],copy:"坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。"},
+ {name:"Rotorua",zh:"罗托鲁瓦",img:"images/magnet-rotorua.jpg",xy:[184,118],copy:"蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。"},
+ {name:"Wānaka",zh:"瓦纳卡",img:"images/magnet-wanaka.jpg",xy:[91,279],copy:"红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。"},
+ {name:"Queenstown",zh:"皇后镇",img:"images/magnet-queenstown.jpg",xy:[72,305],copy:"乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。"}
+];
+const english = [
+ "Sail around Auckland Harbour past the Sky Tower, Harbour Bridge and distant sailboats.",
+ "Take a warm soak among ferns and geothermal springs.",
+ "A red seaplane flies past the golden lakeshore and Wānaka’s lone tree.",
+ "A rainbow paraglider crosses Lake Wakatipu, above the steamship and gondola."
+];
+const cityList=document.querySelector(".cities");
+const card=document.querySelector(".postcard");
+const languageButtons=[...document.querySelectorAll("[data-language]")];
+let language="en";
+let selected=0;
+try { if(localStorage.getItem("fernline-language")==="zh") language="zh"; } catch {}
+const buttons=stops.map((_item,index)=>{
+ const button=document.createElement("button");
+ button.className="city";
+ button.type="button";
+ button.addEventListener("click",()=>choose(index));
+ cityList.append(button);
+ return button;
+});
+function choose(index){
+ selected=index;
+ const item=stops[index];
+ const chinese=language==="zh";
+ buttons.forEach((button,i)=>{
+   button.textContent=chinese?stops[i].zh:stops[i].name;
+   button.setAttribute("aria-pressed",String(i===index));
+ });
+ const image=card.querySelector("img");
+ if(image.getAttribute("src")!==item.img) image.src=item.img;
+ image.alt=chinese?item.zh+"旅行冰箱贴":item.name+" souvenir magnet";
+ card.querySelector(".stop").textContent=chinese?(index<2?"北岛":"南岛"):(index<2?"NORTH ISLAND":"SOUTH ISLAND");
+ card.querySelector("h3").textContent=chinese?item.zh:item.name;
+ card.querySelector("p").textContent=chinese?item.copy:english[index];
+}
+function setLanguage(value){
+ language=value;
+ document.documentElement.lang=language==="zh"?"zh-CN":"en-NZ";
+ document.querySelectorAll("[data-en]").forEach(element=>element.textContent=element.dataset[language]);
+ document.querySelectorAll("[data-en-label]").forEach(element=>element.setAttribute("aria-label",element.dataset[language+"Label"]));
+ document.querySelectorAll("[data-en-alt]").forEach(element=>element.alt=element.dataset[language+"Alt"]);
+ languageButtons.forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.language===language)));
+ try { localStorage.setItem("fernline-language",language); } catch {}
+ choose(selected);
+}
+languageButtons.forEach(button=>button.addEventListener("click",()=>setLanguage(button.dataset.language)));
+setLanguage(language);
 
-  <!-- Lightbox Preview -->
-  <div class="lightbox" id="lightbox">
-    <img id="lightboxImg" src="" alt="作品大图预览" />
-  </div>
-
-  <script>
-    document.querySelectorAll(".studio-diary-frame").forEach((frame) => {
-      const video = frame.querySelector("video");
-      const play = frame.querySelector(".studio-diary-play");
-
-      function showPoster() {
-        video.controls = false;
-        play.hidden = false;
-      }
-
-      showPoster();
-
-      play.addEventListener("click", () => {
-        play.hidden = true;
-        video.controls = true;
-        video.play().catch(showPoster);
-        video.focus();
-      });
-
-      video.addEventListener("ended", () => {
-        const restoreFocus = document.activeElement === video;
-        video.load();
-        showPoster();
-        if (restoreFocus) play.focus();
-      });
-    });
-
-    const mediaPlayers = document.querySelectorAll(".studio-diary-frame video, .music-work audio");
-    mediaPlayers.forEach((player) => {
-      player.addEventListener("play", () => {
-        mediaPlayers.forEach((other) => {
-          if (other !== player) other.pause();
-        });
-      });
-    });
-
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-
-    document.querySelectorAll("[data-lightbox]").forEach((el) => {
-      el.addEventListener("click", () => {
-        lightboxImg.src = el.dataset.lightbox;
-        lightbox.classList.add("open");
-      });
-    });
-
-    lightbox.addEventListener("click", () => {
-      lightbox.classList.remove("open");
-    });
-  </script>
+const dialog=document.querySelector(".preview-dialog");
+const dialogMedia=dialog.querySelector(".dialog-media");
+const audio=document.querySelector(".music-ui audio");
+const record=document.querySelector(".record");
+const tracks=[...document.querySelectorAll(".track")];
+let activeTrack=0;
+function highlightTrack(index){
+ tracks.forEach((item,i)=>item.setAttribute("aria-pressed",String(i===index)));
+}
+highlightTrack(0);
+tracks.forEach((item,index)=>item.addEventListener("click",()=>{
+ if(activeTrack===index&&!audio.paused){audio.pause();return;}
+ if(activeTrack!==index){activeTrack=index;audio.src=item.dataset.track;highlightTrack(index);}
+ audio.play().catch(()=>{});
+}));
+audio.addEventListener("play",()=>record.classList.add("is-playing"));
+audio.addEventListener("pause",()=>record.classList.remove("is-playing"));
+audio.addEventListener("ended",()=>record.classList.remove("is-playing"));
+function showMedia(media,title){
+ audio.pause();
+ dialog.querySelector("h2").textContent=title;
+ dialogMedia.append(media);
+ dialog.showModal();
+}
+document.querySelectorAll(".film-open").forEach(button=>button.addEventListener("click",()=>{
+ const video=document.createElement("video");
+ video.src=button.dataset.video;
+ video.controls=true;
+ video.playsInline=true;
+ showMedia(video,button.dataset.title);
+ video.play().catch(()=>{});
+}));
+document.querySelectorAll(".image-open").forEach(button=>button.addEventListener("click",()=>{
+ const original=button.querySelector("img");
+ const picture=original.cloneNode();
+ picture.loading="eager";
+ showMedia(picture,button.dataset[language==="zh"?"imageTitleZh":"imageTitleEn"]);
+}));
+dialog.addEventListener("close",()=>dialogMedia.replaceChildren());
+</script>
 </body>
 </html>
