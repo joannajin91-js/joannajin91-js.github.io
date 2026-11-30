@@ -352,6 +352,44 @@
     }
 
     /* AI Creative Section */
+    .studio-diary {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 44px);
+      padding: clamp(16px, 3vw, 28px);
+      margin-top: 24px;
+      background: var(--linen);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .studio-diary video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      background: var(--ink);
+      border-radius: 12px;
+    }
+
+    .studio-diary h3 {
+      color: var(--fern);
+      font-size: clamp(23px, 3vw, 32px);
+      margin: 4px 0 8px;
+    }
+
+    .studio-diary p {
+      color: var(--muted);
+    }
+
+    @media (max-width: 680px) {
+      .studio-diary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
     .ai-band {
       background: var(--linen);
       border-radius: 24px;
@@ -743,6 +781,19 @@
           </div>
         </div>
       </div>
+
+      <article class="studio-diary" id="studio-diary">
+        <video controls playsinline preload="none" width="1080" height="1080"
+          poster="fernline-studio-diary-full-poster.jpg" aria-labelledby="studio-diary-title">
+          <source src="fernline-studio-diary-full.mp4" type="video/mp4" />
+          <a href="fernline-studio-diary-full.mp4">下载《工作室手记》视频</a>
+        </video>
+        <div>
+          <div class="section-label" lang="en">Studio Diary</div>
+          <h3 class="serif" id="studio-diary-title">工作室手记</h3>
+          <p>一个小念头，慢慢做成一个小世界。</p>
+        </div>
+      </article>
     </section>
   </main>
 
