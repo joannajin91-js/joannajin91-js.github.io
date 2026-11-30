@@ -965,6 +965,62 @@ h1 em { font-style: italic; color: #f2d9c2; }
   border-radius: 14px;
 }
 
+/* Say hello / Contact section */
+.hello-card {
+  margin-bottom: 72px;
+  padding: clamp(54px, 8vw, 88px) 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(43, 60, 37, 0.1);
+  background-color: #e8ede0;
+  background-image: radial-gradient(rgba(43, 60, 37, 0.16) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.hello-card h2 {
+  font-size: clamp(34px, 4.5vw, 50px);
+  line-height: 1.15;
+  color: #2b3c25;
+}
+.hello-card p {
+  margin: 14px auto 30px;
+  color: #2d382a;
+  font-size: 16px;
+  max-width: 44ch;
+}
+.hello-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.hello-email-btn {
+  border: 0;
+  background: #2b3c25;
+  color: #f7f2e9;
+  border-radius: 999px;
+  padding: 13px 32px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 10px 24px rgba(32, 43, 32, 0.14);
+}
+.hello-email-btn:hover {
+  background: #202e1b;
+  transform: translateY(-2px);
+}
+.hello-mailto {
+  font-size: 15px;
+  color: #2b3c25;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hello-mailto:hover {
+  color: var(--clay);
+}
+
 /* Footer */
 footer {
   border-top: 1px solid #e5dbce;
@@ -1088,6 +1144,7 @@ button:focus-visible, a:focus-visible {
         <a href="#magnets" data-en="Magnets" data-zh="冰箱贴">Magnets</a>
         <a href="#ai-lab" data-en="Film &amp; Music" data-zh="影像与音乐">Film &amp; Music</a>
         <a href="#story" data-en="About" data-zh="关于">About</a>
+        <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
       </div>
       <div class="language" role="group" aria-label="Language" data-en-label="Language" data-zh-label="语言">
         <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -1476,6 +1533,18 @@ button:focus-visible, a:focus-visible {
       </p>
       <img src="images/fernline-card.jpg" alt="Fernline Studio packaging" data-en-alt="Fernline Studio packaging" data-zh-alt="Fernline Studio 包装背卡" loading="lazy">
     </details>
+  </section>
+
+  <!-- 5. Say hello / Contact -->
+  <section class="shell hello-card reveal" id="contact" aria-labelledby="hello-heading">
+    <h2 id="hello-heading" data-en="Say hello" data-zh="打个招呼">Say hello</h2>
+    <p data-en="For commissions, collaborations, or simply to say hello." data-zh="定制、合作，或者只是打个招呼，都欢迎来信。">
+      For commissions, collaborations, or simply to say hello.
+    </p>
+    <div class="hello-actions">
+      <button type="button" class="hello-email-btn" id="copy-email-btn" data-cursor-en="Copy" data-cursor-zh="复制" aria-label="Copy email address fernlinenz@gmail.com" data-en-label="Copy email address fernlinenz@gmail.com" data-zh-label="复制邮箱 fernlinenz@gmail.com">fernlinenz@gmail.com</button>
+      <a class="hello-mailto" href="mailto:fernlinenz@gmail.com" data-en="Or open your email app" data-zh="或者直接打开邮件应用">Or open your email app</a>
+    </div>
   </section>
 </main>
 
@@ -2019,6 +2088,31 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
 }
+
+const copyEmailBtn = document.getElementById("copy-email-btn");
+let copyResetTimer = null;
+copyEmailBtn.addEventListener("click", async () => {
+  const email = "fernlinenz@gmail.com";
+  try {
+    await navigator.clipboard.writeText(email);
+  } catch {
+    const tmp = document.createElement("textarea");
+    tmp.value = email;
+    tmp.setAttribute("readonly", "");
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.append(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    tmp.remove();
+  }
+  copyEmailBtn.textContent = language === "zh" ? `已复制 · ${email}` : `Copied · ${email}`;
+  playWoolChime(659.25);
+  clearTimeout(copyResetTimer);
+  copyResetTimer = setTimeout(() => {
+    copyEmailBtn.textContent = email;
+  }, 2200);
+});
 
 setLanguage(language);
 </script>
