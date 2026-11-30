@@ -200,6 +200,7 @@ h1, h2, h3 {
   margin-block: 34px 72px;
   background: var(--forest);
   color: var(--cream);
+  border-radius: 24px;
   position: relative;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
@@ -376,6 +377,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   background: var(--forest);
   color: var(--cream);
   padding: 9px 18px;
+  border-top-right-radius: 14px;
   font: italic 15px Georgia, serif;
 }
 
@@ -404,7 +406,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   font-size: 14.5px;
 }
 
-/* Full-frame Editorial Felt Cards (4-column, uncropped) */
+/* Editorial Rounded Felt Cards (4-column) */
 .felt-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -414,26 +416,24 @@ h1 em { font-style: italic; color: #f2d9c2; }
 .felt-work {
   background: #ffffff;
   border: 1px solid rgba(32, 43, 32, 0.08);
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(32, 43, 32, 0.05);
+  box-shadow: 0 14px 36px rgba(32, 43, 32, 0.07);
   display: flex;
   flex-direction: column;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 .felt-work:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 38px rgba(32, 43, 32, 0.09);
+  box-shadow: 0 20px 42px rgba(32, 43, 32, 0.11);
 }
 .felt-work button {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
   background: #f4efe6;
-  padding: 10px;
+  padding: 0;
   border: 0;
   cursor: pointer;
   overflow: hidden;
@@ -441,12 +441,15 @@ h1 em { font-style: italic; color: #f2d9c2; }
 .felt-work img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.felt-work img[src*="felt-kiwi-alpaca"] { object-position: center 46%; }
+.felt-work img[src*="felt-artist-bear"] { object-position: center 36%; }
 .felt-work button:hover img { transform: scale(1.03); }
 .felt-work figcaption {
-  padding: 18px 18px 22px;
+  padding: 20px 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -460,7 +463,8 @@ h1 em { font-style: italic; color: #f2d9c2; }
   font-weight: 700;
 }
 .felt-work h3 {
-  font-size: 19px;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.25;
 }
 .felt-work p {
@@ -554,6 +558,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   flex-direction: column;
   justify-content: space-between;
   border: 1px solid var(--rule);
+  border-radius: 18px;
 }
 .nz-map-label {
   font-size: 11px;
@@ -597,6 +602,8 @@ h1 em { font-style: italic; color: #f2d9c2; }
   align-items: center;
   background: #e9e4d7;
   border: 1px solid var(--rule);
+  border-radius: 18px;
+  overflow: hidden;
 }
 .postcard img {
   height: 100%;
@@ -635,6 +642,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   height: 460px;
   background: linear-gradient(155deg, #eef1ea 0%, #dfe7dc 100%);
   border: 1px solid var(--rule);
+  border-radius: 18px;
   box-shadow: inset 0 2px 18px rgba(255, 255, 255, 0.85);
   overflow: hidden;
   user-select: none;
@@ -687,6 +695,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   background: #fffdf9;
   padding: 7px 7px 10px;
   border: 1px solid rgba(32, 43, 32, 0.12);
+  border-radius: 12px;
   box-shadow: 0 12px 26px rgba(32, 43, 32, 0.14);
   cursor: grab;
   touch-action: none;
@@ -710,6 +719,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
 .real-magnet img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: 7px;
   pointer-events: none;
 }
 .real-magnet span {
@@ -738,6 +748,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   background: #e9e3d6;
   padding: 0;
   border: 0;
+  border-radius: 16px;
   cursor: pointer;
   overflow: hidden;
 }
@@ -754,7 +765,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 #studio-diary .film-open {
   background: transparent;
-  border-radius: 14px;
+  border-radius: 18px;
 }
 #studio-diary .film-open img {
   aspect-ratio: 1 / 1;
@@ -821,6 +832,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   padding: 28px;
   background: #e8e4d7;
   border: 1px solid var(--rule);
+  border-radius: 18px;
 }
 .record {
   width: 100%;
@@ -882,6 +894,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   padding: 10px 14px;
   background: var(--cream-soft);
   border: 1px solid var(--rule);
+  border-radius: 12px;
 }
 .audio-play-btn {
   border: 0;
@@ -949,6 +962,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   max-width: 460px;
   margin-top: 14px;
   border: 1px solid var(--rule);
+  border-radius: 14px;
 }
 
 /* Footer */
@@ -984,11 +998,12 @@ footer {
 /* Dialog */
 .preview-dialog {
   border: 1px solid var(--rule);
+  border-radius: 20px;
   max-width: min(860px, 94vw);
   max-height: 93vh;
   background: var(--cream);
   color: var(--ink);
-  padding: 18px;
+  padding: 20px;
 }
 .preview-dialog::backdrop {
   background: rgba(24, 34, 25, 0.85);
@@ -1004,8 +1019,9 @@ footer {
 .preview-dialog header h2 { font-size: 24px; }
 .preview-dialog header button {
   border: 1px solid var(--rule);
+  border-radius: 999px;
   background: none;
-  padding: 5px 12px;
+  padding: 5px 14px;
   cursor: pointer;
 }
 .dialog-media img,
@@ -1015,6 +1031,7 @@ footer {
   max-height: 74vh;
   display: block;
   margin: auto;
+  border-radius: 10px;
 }
 
 button:focus-visible, a:focus-visible {
