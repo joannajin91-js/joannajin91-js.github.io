@@ -352,6 +352,54 @@
     }
 
     /* AI Creative Section */
+    .video-works {
+      margin: 0 0 28px;
+    }
+
+    .video-works h3 {
+      color: var(--fern);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .video-works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 22px;
+    }
+
+    .video-work {
+      min-width: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .video-work video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: var(--ink);
+    }
+
+    .video-work figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .video-work h4 {
+      color: var(--fern);
+      font-size: 18px;
+    }
+
     .ai-band {
       background: var(--linen);
       border-radius: 24px;
@@ -741,6 +789,72 @@
         </p>
       </div>
 
+      <div class="video-works" aria-labelledby="video-works-title">
+        <h3 class="serif" id="video-works-title">视频作品</h3>
+        <div class="video-works-grid">
+          <figure class="video-work">
+            <div class="studio-diary-frame">
+              <video controls playsinline preload="none" poster="gallery-christmas-story.jpg" aria-labelledby="title-christmas-story">
+                <source src="gallery-christmas-story.mp4" type="video/mp4" />
+                <a href="gallery-christmas-story.mp4">观看《那年圣诞》</a>
+              </video>
+              <button class="studio-diary-play" type="button" aria-label="播放《那年圣诞》" hidden>
+                <span aria-hidden="true">▶</span> 播放
+              </button>
+            </div>
+            <figcaption>
+              <h4 class="serif" id="title-christmas-story">那年圣诞</h4>
+              <span>3:19</span>
+            </figcaption>
+          </figure>
+          <figure class="video-work">
+            <div class="studio-diary-frame">
+              <video controls playsinline preload="none" poster="gallery-journey-animation.jpg" aria-labelledby="title-journey-animation">
+                <source src="gallery-journey-animation.mp4" type="video/mp4" />
+                <a href="gallery-journey-animation.mp4">观看《西游旅途》</a>
+              </video>
+              <button class="studio-diary-play" type="button" aria-label="播放《西游旅途》" hidden>
+                <span aria-hidden="true">▶</span> 播放
+              </button>
+            </div>
+            <figcaption>
+              <h4 class="serif" id="title-journey-animation">西游旅途</h4>
+              <span>3:55</span>
+            </figcaption>
+          </figure>
+          <figure class="video-work">
+            <div class="studio-diary-frame">
+              <video controls playsinline preload="none" poster="gallery-memory.jpg" aria-labelledby="title-memory">
+                <source src="gallery-memory.mp4" type="video/mp4" />
+                <a href="gallery-memory.mp4">观看《Memory》</a>
+              </video>
+              <button class="studio-diary-play" type="button" aria-label="播放《Memory》" hidden>
+                <span aria-hidden="true">▶</span> 播放
+              </button>
+            </div>
+            <figcaption>
+              <h4 class="serif" id="title-memory">Memory</h4>
+              <span>1:29</span>
+            </figcaption>
+          </figure>
+          <figure class="video-work">
+            <div class="studio-diary-frame">
+              <video controls playsinline preload="none" poster="gallery-riverside-music.jpg" aria-labelledby="title-riverside-music">
+                <source src="gallery-riverside-music.mp4" type="video/mp4" />
+                <a href="gallery-riverside-music.mp4">观看《水乡夜色》</a>
+              </video>
+              <button class="studio-diary-play" type="button" aria-label="播放《水乡夜色》" hidden>
+                <span aria-hidden="true">▶</span> 播放
+              </button>
+            </div>
+            <figcaption>
+              <h4 class="serif" id="title-riverside-music">水乡夜色</h4>
+              <span>1:44</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
       <div class="ai-band">
         <div class="ai-card">
           <div class="ai-icon">🎵</div>
@@ -813,28 +927,36 @@
   </div>
 
   <script>
-    const diary = document.querySelector(".studio-diary video");
-    const diaryPlay = document.querySelector(".studio-diary-play");
+    document.querySelectorAll(".studio-diary-frame").forEach((frame) => {
+      const video = frame.querySelector("video");
+      const play = frame.querySelector(".studio-diary-play");
 
-    function showDiaryPoster() {
-      diary.controls = false;
-      diaryPlay.hidden = false;
-    }
+      function showPoster() {
+        video.controls = false;
+        play.hidden = false;
+      }
 
-    showDiaryPoster();
+      showPoster();
 
-    diaryPlay.addEventListener("click", () => {
-      diaryPlay.hidden = true;
-      diary.controls = true;
-      diary.play().catch(showDiaryPoster);
-      diary.focus();
-    });
+      play.addEventListener("click", () => {
+        play.hidden = true;
+        video.controls = true;
+        video.play().catch(showPoster);
+        video.focus();
+      });
 
-    diary.addEventListener("ended", () => {
-      const restoreFocus = document.activeElement === diary;
-      diary.load();
-      showDiaryPoster();
-      if (restoreFocus) diaryPlay.focus();
+      video.addEventListener("play", () => {
+        document.querySelectorAll(".studio-diary-frame video").forEach((other) => {
+          if (other !== video) other.pause();
+        });
+      });
+
+      video.addEventListener("ended", () => {
+        const restoreFocus = document.activeElement === video;
+        video.load();
+        showPoster();
+        if (restoreFocus) play.focus();
+      });
     });
 
     const lightbox = document.getElementById("lightbox");
