@@ -1156,28 +1156,62 @@ h1 em { font-style: italic; color: #f2d9c2; }
 
 /* Say hello / Contact section */
 .hello-card {
-  margin-bottom: 72px;
-  padding: clamp(54px, 8vw, 88px) 24px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 56px;
+  padding: clamp(54px, 8vw, 84px) 28px;
   border-radius: 24px;
-  border: 1px solid rgba(36, 51, 41, 0.08);
-  background-color: #f1eadc;
-  background-image: radial-gradient(rgba(36, 51, 41, 0.1) 1.1px, transparent 1.1px);
-  background-size: 20px 20px;
+  border: 1px solid rgba(242, 217, 194, 0.18);
+  background:
+    radial-gradient(circle at 84% 22%, rgba(217, 138, 108, 0.22), transparent 52%),
+    radial-gradient(circle at 14% 86%, rgba(242, 217, 194, 0.15), transparent 50%),
+    linear-gradient(145deg, #27372c 0%, #1d2a21 100%);
+  color: var(--cream);
   text-align: center;
-  box-shadow: 0 14px 34px rgba(32, 43, 32, 0.05);
+  box-shadow: 0 22px 50px rgba(32, 43, 32, 0.16);
+}
+.hello-card::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgba(242, 217, 194, 0.22);
+  border-radius: 16px;
+  pointer-events: none;
+}
+.hello-fern {
+  position: absolute;
+  right: clamp(18px, 4vw, 44px);
+  bottom: clamp(-8px, -1vw, 8px);
+  width: clamp(110px, 14vw, 155px);
+  height: auto;
+  opacity: 0.12;
+  filter: brightness(0) saturate(100%) invert(89%) sepia(21%) saturate(460%) hue-rotate(330deg);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.hello-kicker {
+  margin: 0 0 10px !important;
+  color: #f2d9c2 !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 .hello-card h2 {
+  position: relative;
   font-size: clamp(34px, 4.5vw, 50px);
   line-height: 1.15;
-  color: var(--forest);
+  color: var(--cream);
 }
-.hello-card p {
+.hello-card p:not(.hand-note):not(.hello-kicker) {
+  position: relative;
   margin: 14px auto 30px;
-  color: var(--muted);
+  color: rgba(247, 242, 233, 0.84);
   font-size: 16px;
   max-width: 44ch;
 }
 .hello-actions {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1185,38 +1219,38 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 .hello-email-btn {
   border: 0;
-  background: var(--forest);
-  color: var(--cream);
+  background: var(--cream);
+  color: var(--forest);
   border-radius: 999px;
-  padding: 13px 32px;
+  padding: 13px 34px;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 10px 24px rgba(32, 43, 32, 0.14);
+  box-shadow: 0 12px 26px rgba(13, 20, 15, 0.24);
 }
 .hello-email-btn:hover {
-  background: #1a261e;
+  background: #f4cca0;
   transform: translateY(-2px);
 }
 .hello-mailto {
   font-size: 15px;
-  color: var(--forest);
+  color: #f2d9c2;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .hello-mailto:hover {
-  color: var(--clay);
+  color: #ffffff;
 }
 
 /* Footer */
 footer {
-  border-top: 1px solid #e5dbce;
+  border-top: 1px solid #d5cbbb;
   padding: 36px 0 48px;
-  color: #766b60;
+  color: #5a5248;
   font-size: 13.5px;
-  background: #fbf7f2;
+  background: #eae0cf;
   position: relative;
   z-index: 1;
 }
@@ -1653,11 +1687,12 @@ p.hand-note {
   color: var(--clay, #a24a35);
 }
 .hello-card p.hand-note {
+  position: relative;
   display: block;
   margin: 8px auto 14px;
   max-width: none;
   font-size: clamp(26px, 2.8vw, 34px);
-  color: var(--clay, #a24a35);
+  color: #f4cca0;
   transform-origin: center center;
 }
 .sheep-speech {
@@ -2253,6 +2288,7 @@ p.hand-note {
 
   <!-- 5. Say hello / Contact -->
   <section class="shell hello-card reveal" id="contact" aria-labelledby="hello-heading">
+    <p class="hello-kicker" data-en="05 / Studio Mailbox" data-zh="05 / 工作室信箱">05 / Studio Mailbox</p>
     <h2 id="hello-heading" data-en="Say hello" data-zh="打个招呼">Say hello</h2>
     <p class="hand-note" data-en="Custom pieces &amp; warm hellos ~" data-zh="定制、合作，或写一封温柔的信 ~">Custom pieces &amp; warm hellos ~</p>
     <p data-en="For commissions, collaborations, or simply to say hello." data-zh="定制、合作，或者只是打个招呼，都欢迎来信。">
@@ -2262,6 +2298,7 @@ p.hand-note {
       <button type="button" class="hello-email-btn" id="copy-email-btn" data-cursor-en="Copy" data-cursor-zh="复制" aria-label="Copy email address fernlinenz@gmail.com" data-en-label="Copy email address fernlinenz@gmail.com" data-zh-label="复制邮箱 fernlinenz@gmail.com">fernlinenz@gmail.com</button>
       <a class="hello-mailto" href="mailto:fernlinenz@gmail.com" data-en="Or open your email app" data-zh="或者直接打开邮件应用">Or open your email app</a>
     </div>
+    <img class="hello-fern" src="images/fernline-fern.png" alt="" aria-hidden="true">
   </section>
 </main>
 
