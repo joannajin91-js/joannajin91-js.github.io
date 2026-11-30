@@ -2485,22 +2485,150 @@ window.addEventListener("mousemove", (e) => {
 });
 
 let chimeCtx = null;
-function playWoolChime(freq = 587.33) {
+function ensureAudioCtx() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
+  if (!Ctx) return null;
   if (!chimeCtx) chimeCtx = new Ctx();
-  if (chimeCtx.state === "suspended") chimeCtx.resume();
-  const osc = chimeCtx.createOscillator();
-  const gain = chimeCtx.createGain();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(freq, chimeCtx.currentTime);
-  gain.gain.setValueAtTime(0.001, chimeCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.06, chimeCtx.currentTime + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, chimeCtx.currentTime + 0.55);
-  osc.connect(gain);
-  gain.connect(chimeCtx.destination);
-  osc.start();
-  osc.stop(chimeCtx.currentTime + 0.6);
+  if (chimeCtx.state === "suspended") return chimeCtx.resume().then(() => chimeCtx).catch(() => chimeCtx);
+  return Promise.resolve(chimeCtx);
+}
+
+function playWoolChime(freq = 587.33) {
+  const ready = ensureAudioCtx();
+  if (!ready) return;
+  ready.then((ctx) => {
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+  });
+}
+
+let baaVariant = 0;
+function playSheepBaa(pitchOffset = 0) {
+  const ready = ensureAudioCtx();
+  if (!ready) return;
+  ready.then((ctx) => {
+    if (!ctx) return;
+    const now = ctx.currentTime + 0.015;
+    const dur = 0.46;
+    const patterns = [
+      { base: 278, peak: 312, end: 242, vib: 24 },
+      { base: 294, peak: 326, end: 258, vib: 26 },
+      { base: 264, peak: 298, end: 230, vib: 23 }
+    ];
+    const p = patterns[baaVariant % patterns.length];
+    baaVariant += 1;
+
+    // Vocal fold source (warm sawtooth + softer triangle sub-harmonic)
+    const srcSaw = ctx.createOscillator();
+    const srcTri = ctx.createOscillator();
+    srcSaw.type = "sawtooth";
+    srcTri.type = "triangle";
+
+    const fStart = p.base + pitchOffset;
+    const fPeak = p.peak + pitchOffset;
+    const fEnd = p.end + pitchOffset;
+
+    srcSaw.frequency.setValueAtTime(fStart * 0.92, now);
+    srcSaw.frequency.linearRampToValueAtTime(fPeak, now + 0.09);
+    srcSaw.frequency.linearRampToValueAtTime(fStart, now + 0.24);
+    srcSaw.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+
+    srcTri.frequency.setValueAtTime(fStart * 0.92, now);
+    srcTri.frequency.linearRampToValueAtTime(fPeak, now + 0.09);
+    srcTri.frequency.linearRampToValueAtTime(fStart, now + 0.24);
+    srcTri.frequency.exponentialRampToValueAtTime(fEnd, now + dur);
+
+    // Rapid woolly bleat vibrato (pitch + amplitude flutter ~24Hz)
+    const lfo = ctx.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.setValueAtTime(p.vib, now);
+
+    const vibPitchDepth = ctx.createGain();
+    vibPitchDepth.gain.setValueAtTime(2, now);
+    vibPitchDepth.gain.linearRampToValueAtTime(14, now + 0.08);
+    vibPitchDepth.gain.linearRampToValueAtTime(10, now + dur - 0.06);
+    lfo.connect(vibPitchDepth);
+    vibPitchDepth.connect(srcSaw.frequency);
+    vibPitchDepth.connect(srcTri.frequency);
+
+    const srcMix = ctx.createGain();
+    const triGain = ctx.createGain();
+    srcMix.gain.value = 0.65;
+    triGain.gain.value = 0.45;
+    srcSaw.connect(srcMix);
+    srcTri.connect(triGain);
+
+    // Vocal tract formants ("m" onset -> open "aa/eh" bleat)
+    const formant1 = ctx.createBiquadFilter();
+    formant1.type = "bandpass";
+    formant1.Q.setValueAtTime(3.2, now);
+    formant1.frequency.setValueAtTime(480, now);
+    formant1.frequency.linearRampToValueAtTime(1120, now + 0.075);
+    formant1.frequency.linearRampToValueAtTime(980, now + 0.26);
+    formant1.frequency.exponentialRampToValueAtTime(760, now + dur);
+
+    const formant2 = ctx.createBiquadFilter();
+    formant2.type = "bandpass";
+    formant2.Q.setValueAtTime(4.0, now);
+    formant2.frequency.setValueAtTime(1550, now);
+    formant2.frequency.linearRampToValueAtTime(2150, now + 0.09);
+    formant2.frequency.exponentialRampToValueAtTime(1680, now + dur);
+
+    const warmthLP = ctx.createBiquadFilter();
+    warmthLP.type = "lowpass";
+    warmthLP.frequency.setValueAtTime(2400, now);
+
+    const f1Gain = ctx.createGain();
+    const f2Gain = ctx.createGain();
+    f1Gain.gain.value = 2.1;
+    f2Gain.gain.value = 0.75;
+
+    srcMix.connect(formant1);
+    triGain.connect(formant1);
+    srcMix.connect(formant2);
+    formant1.connect(f1Gain);
+    formant2.connect(f2Gain);
+    f1Gain.connect(warmthLP);
+    f2Gain.connect(warmthLP);
+
+    // Amplitude flutter node driven by LFO
+    const tremoloGain = ctx.createGain();
+    tremoloGain.gain.setValueAtTime(0.76, now);
+    const lfoAmpDepth = ctx.createGain();
+    lfoAmpDepth.gain.setValueAtTime(0.02, now);
+    lfoAmpDepth.gain.linearRampToValueAtTime(0.24, now + 0.07);
+    lfo.connect(lfoAmpDepth);
+    lfoAmpDepth.connect(tremoloGain.gain);
+
+    // Overall smooth bleat envelope
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.gain.linearRampToValueAtTime(0.24, now + 0.045);
+    masterGain.gain.linearRampToValueAtTime(0.20, now + 0.24);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    warmthLP.connect(tremoloGain);
+    tremoloGain.connect(masterGain);
+    masterGain.connect(ctx.destination);
+
+    srcSaw.start(now);
+    srcTri.start(now);
+    lfo.start(now);
+    srcSaw.stop(now + dur + 0.04);
+    srcTri.stop(now + dur + 0.04);
+    lfo.stop(now + dur + 0.04);
+  });
 }
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -2523,7 +2651,7 @@ function petSheep() {
       setTimeout(() => spark.remove(), 1150);
     }
   }
-  playWoolChime(659.25);
+  playSheepBaa();
 }
 
 sheepBtn.querySelector(".sheep-svg").addEventListener("animationend", (e) => {
@@ -2535,7 +2663,7 @@ sheepGlassesBtn.addEventListener("click", () => {
   const on = sheepGlassesBtn.getAttribute("aria-pressed") !== "true";
   sheepGlassesBtn.setAttribute("aria-pressed", String(on));
   sheepGlasses.style.opacity = on ? "1" : "0";
-  playWoolChime(on ? 783.99 : 523.25);
+  playSheepBaa(on ? 28 : -14);
 });
 
 // --- 3. Draggable Real Magnets on Fridge Door ---
