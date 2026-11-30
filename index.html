@@ -1315,10 +1315,12 @@ body::before { opacity: 0.12; }
 }
 .postcard-stage.is-auckland .postcard-static-img,
 .postcard-stage.is-rotorua .postcard-static-img,
-.postcard-stage.is-wanaka .postcard-static-img { display: none; }
+.postcard-stage.is-wanaka .postcard-static-img,
+.postcard-stage.is-queenstown .postcard-static-img { display: none; }
 .auckland-slider-box,
 .rotorua-slider-box,
-.wanaka-slider-box {
+.wanaka-slider-box,
+.queenstown-slider-box {
   display: none;
   position: relative;
   width: min(100%, 455px);
@@ -1333,9 +1335,13 @@ body::before { opacity: 0.12; }
 .wanaka-slider-box {
   aspect-ratio: 852 / 686;
 }
+.queenstown-slider-box {
+  aspect-ratio: 848 / 716;
+}
 .postcard-stage.is-auckland .auckland-slider-box,
 .postcard-stage.is-rotorua .rotorua-slider-box,
-.postcard-stage.is-wanaka .wanaka-slider-box { display: block; }
+.postcard-stage.is-wanaka .wanaka-slider-box,
+.postcard-stage.is-queenstown .queenstown-slider-box { display: block; }
 .postcard-stage .auckland-bg-img,
 .postcard-stage .auckland-boat-img,
 .postcard-stage .rotorua-bg-img,
@@ -1344,7 +1350,9 @@ body::before { opacity: 0.12; }
 .postcard-stage .rotorua-kiwi-img,
 .postcard-stage .rotorua-water-fg-img,
 .postcard-stage .wanaka-bg-img,
-.postcard-stage .wanaka-plane-img {
+.postcard-stage .wanaka-plane-img,
+.postcard-stage .queenstown-bg-img,
+.postcard-stage .queenstown-glider-img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1388,6 +1396,12 @@ body::before { opacity: 0.12; }
   transform-origin: 54% 58%;
   animation: wanakaPlaneFly 4.8s ease-in-out infinite;
 }
+.postcard-stage .queenstown-glider-img {
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 51% 24%;
+  animation: queenstownGliderSoar 5.4s ease-in-out infinite;
+}
 @keyframes aucklandBoatSail {
   0%, 8%   { transform: translate3d(-5.8%, 0, 0); }
   48%, 54% { transform: translate3d(13.2%, -0.35%, 0); }
@@ -1410,12 +1424,17 @@ body::before { opacity: 0.12; }
   35%      { transform: translate3d(-3.2%, -2.8%, 0) rotate(-1.6deg); }
   68%      { transform: translate3d(-1.4%, -3.8%, 0) rotate(-0.6deg); }
 }
+@keyframes queenstownGliderSoar {
+  0%, 100% { transform: translate3d(-3.0%, 1.6%, 0) scale(0.945) rotate(1.8deg); }
+  50%      { transform: translate3d(2.8%, 1.2%, 0) scale(0.945) rotate(-1.8deg); }
+}
 @media (prefers-reduced-motion: reduce) {
   .postcard-stage .auckland-boat-img,
   .postcard-stage .rotorua-sheep-img,
   .postcard-stage .rotorua-cow-img,
   .postcard-stage .rotorua-kiwi-img,
-  .postcard-stage .wanaka-plane-img { animation: none; }
+  .postcard-stage .wanaka-plane-img,
+  .postcard-stage .queenstown-glider-img { animation: none; }
 }
 .postcard figcaption { min-width: 0; padding: clamp(19px, 3vw, 39px); }
 .postcard h3 {
@@ -1449,7 +1468,8 @@ body::before { opacity: 0.12; }
   .postcard-stage { max-height: 290px; padding: 20px 20px 8px; }
   .auckland-slider-box,
   .rotorua-slider-box,
-  .wanaka-slider-box { width: auto; height: 100%; max-width: 100%; }
+  .wanaka-slider-box,
+  .queenstown-slider-box { width: auto; height: 100%; max-width: 100%; }
 }
 
 @media (max-width: 640px) {
@@ -1949,6 +1969,10 @@ p.hand-note {
               <img class="wanaka-bg-img" src="images/wanaka-postcard-bg.png" alt="Wānaka souvenir magnet" data-en-alt="Wānaka souvenir magnet" data-zh-alt="瓦纳卡旅行冰箱贴">
               <img class="wanaka-plane-img" src="images/wanaka-plane-sprite.png" alt="" aria-hidden="true">
             </div>
+            <div class="queenstown-slider-box">
+              <img class="queenstown-bg-img" src="images/queenstown-postcard-bg.png" alt="Queenstown souvenir magnet" data-en-alt="Queenstown souvenir magnet" data-zh-alt="皇后镇旅行冰箱贴">
+              <img class="queenstown-glider-img" src="images/queenstown-glider-sprite.png" alt="" aria-hidden="true">
+            </div>
           </div>
           <figcaption>
             <span class="stop"></span>
@@ -2267,14 +2291,16 @@ function choose(index, options = {}) {
   const isAuckland = index === 0;
   const isRotorua = index === 1;
   const isWanaka = index === 2;
+  const isQueenstown = index === 3;
   if (stage) {
     stage.classList.toggle("is-auckland", isAuckland);
     stage.classList.toggle("is-rotorua", isRotorua);
     stage.classList.toggle("is-wanaka", isWanaka);
+    stage.classList.toggle("is-queenstown", isQueenstown);
   }
 
   const image = card.querySelector(".postcard-static-img");
-  if (!isAuckland && !isRotorua && !isWanaka && image) {
+  if (!isAuckland && !isRotorua && !isWanaka && !isQueenstown && image) {
     if (image.getAttribute("src") !== item.img) image.src = item.img;
     image.alt = chinese ? item.zh + "旅行冰箱贴" : item.name + " souvenir magnet";
   }
