@@ -1550,6 +1550,7 @@ body::before { opacity: 0.12; }
   word-break: normal;
 }
 .postcard p { font-size: 15px; }
+#nz-felt-map-img, #postcard-stage, .feature img { cursor: zoom-in; }
 
 .fridge-showcase {
   margin-top: clamp(30px, 5vw, 64px);
@@ -2103,7 +2104,7 @@ p.hand-note {
           <div class="fridge-handle" aria-hidden="true"></div>
           <div class="fridge-caption" id="fridge-caption" aria-live="polite">
             <strong id="fridge-caption-title" data-en="Fernline Fridge" data-zh="Fernline 冰箱门">Fernline Fridge</strong>
-            <span id="fridge-caption-note" data-en="Drag or tap any magnet" data-zh="拖拽或点击任意冰箱贴">Drag or tap any magnet</span>
+            <span id="fridge-caption-note" data-en="Drag to move · Double-click to zoom" data-zh="拖拽摆放 · 双击放大欣赏">Drag to move · Double-click to zoom</span>
           </div>
 
           <div class="real-magnet" tabindex="0" role="button" data-stop="0" data-x="8" data-y="22" data-mx="8" data-my="14" style="left:8%; top:22%; transform:rotate(-10deg);" aria-label="Auckland magnet" data-en-label="Auckland magnet" data-zh-label="奥克兰冰箱贴">
@@ -2315,10 +2316,10 @@ p.hand-note {
 <script>
 // --- 1. Data & Bilingual Setup ---
 const stops = [
-  { name: "Auckland", zh: "奥克兰", img: "images/magnet-cutout-auckland.png", sheep: [61.5, 15.5], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
-  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-cutout-rotorua.png", sheep: [78.5, 25.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
-  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-cutout-wanaka.png", sheep: [25.5, 72.5], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
-  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-cutout-queenstown.png", sheep: [19.0, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
+  { name: "Auckland", zh: "奥克兰", img: "images/magnet-cutout-auckland.png", fullImg: "images/magnet-auckland.jpg", sheep: [61.5, 15.5], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
+  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-cutout-rotorua.png", fullImg: "images/magnet-rotorua.jpg", sheep: [78.5, 25.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
+  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-cutout-wanaka.png", fullImg: "images/magnet-wanaka.jpg", sheep: [25.5, 72.5], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
+  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-cutout-queenstown.png", fullImg: "images/magnet-queenstown.jpg", sheep: [19.0, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
 ];
 const english = [
   "Sail around Auckland Harbour past the Sky Tower, Harbour Bridge and distant sailboats.",
@@ -2361,12 +2362,14 @@ function updateFridgeCaption() {
   const chinese = language === "zh";
   if (!magnetHasInteracted) {
     fridgeCaptionTitle.textContent = chinese ? "Fernline 冰箱门" : "Fernline Fridge";
-    fridgeCaptionNote.textContent = chinese ? "拖拽或点击任意冰箱贴" : "Drag or tap any magnet";
+    fridgeCaptionNote.textContent = chinese ? "拖拽摆放 · 双击放大欣赏" : "Drag to move · Double-click to zoom";
     return;
   }
   const item = stops[selected];
   fridgeCaptionTitle.textContent = chinese ? item.zh : item.name;
-  fridgeCaptionNote.textContent = item.coord;
+  fridgeCaptionNote.textContent = chinese
+    ? `${item.coord} · 双击放大`
+    : `${item.coord} · Double-click to zoom`;
 }
 
 function focusMagnet(index, nudge = false) {
@@ -2583,6 +2586,18 @@ realMagnets.forEach((el, index) => {
     focusMagnet(index, !moved);
     playWoolChime(moved ? 493.88 : 587.33);
   });
+
+  el.addEventListener("dblclick", (event) => {
+    event.preventDefault();
+    down = false;
+    const item = stops[index];
+    const chinese = language === "zh";
+    openZoomPhoto(
+      item.fullImg || item.img,
+      el.querySelector("img")?.alt || item.name,
+      chinese ? `${item.zh} · 纪念冰箱贴` : `${item.name} · Souvenir Magnet`
+    );
+  });
   el.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -2748,8 +2763,16 @@ function showMedia(media, title) {
   audio.pause();
   pauseAllVideos();
   dialog.querySelector("h2").textContent = title;
-  dialogMedia.append(media);
-  dialog.showModal();
+  dialogMedia.replaceChildren(media);
+  if (!dialog.open) dialog.showModal();
+}
+
+function openZoomPhoto(src, alt, title) {
+  const picture = document.createElement("img");
+  picture.src = src;
+  picture.alt = alt || title;
+  picture.loading = "eager";
+  showMedia(picture, title);
 }
 
 document.querySelectorAll(".film-open").forEach((button) => button.addEventListener("click", () => {
@@ -2794,6 +2817,42 @@ document.querySelectorAll(".image-open").forEach((button) => button.addEventList
   picture.loading = "eager";
   showMedia(picture, button.dataset[language === "zh" ? "imageTitleZh" : "imageTitleEn"]);
 }));
+
+const heroFeatureImg = document.querySelector(".feature img");
+if (heroFeatureImg) {
+  heroFeatureImg.addEventListener("dblclick", () => {
+    const chinese = language === "zh";
+    openZoomPhoto(
+      heroFeatureImg.currentSrc || heroFeatureImg.src,
+      heroFeatureImg.alt,
+      chinese ? "奇异鸟与羊驼帽" : "Kiwi & Alpaca"
+    );
+  });
+}
+
+const nzMapImg = document.getElementById("nz-felt-map-img");
+if (nzMapImg) {
+  nzMapImg.addEventListener("dblclick", () => {
+    const chinese = language === "zh";
+    openZoomPhoto(
+      nzMapImg.currentSrc || nzMapImg.src,
+      nzMapImg.alt,
+      chinese ? "新西兰立体羊毛毡地图" : "New Zealand Felt Relief Map"
+    );
+  });
+}
+
+if (postcardStage) {
+  postcardStage.addEventListener("dblclick", () => {
+    const item = stops[selected];
+    const chinese = language === "zh";
+    openZoomPhoto(
+      item.fullImg || item.img,
+      chinese ? `${item.zh}纪念冰箱贴` : `${item.name} Souvenir Magnet`,
+      chinese ? `${item.zh} · 纪念冰箱贴` : `${item.name} · Souvenir Magnet`
+    );
+  });
+}
 dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
 });
