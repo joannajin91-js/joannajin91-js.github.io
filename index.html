@@ -599,13 +599,13 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 .map-traveler-sheep {
   position: absolute;
-  left: 60.5%;
-  top: 14.2%;
-  width: 13.5%;
+  left: 61.5%;
+  top: 15.5%;
+  width: 10.5%;
   transform: translate(-50%, -62%);
   z-index: 6;
   pointer-events: none;
-  filter: drop-shadow(0 5px 8px rgba(32, 43, 32, 0.24));
+  filter: drop-shadow(-3px 4px 2.5px rgba(34, 27, 17, 0.42)) drop-shadow(0 1px 1px rgba(34, 27, 17, 0.22));
   transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1), top 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .map-traveler-sheep img {
@@ -1726,10 +1726,10 @@ button:focus-visible, a:focus-visible {
 <script>
 // --- 1. Data & Bilingual Setup ---
 const stops = [
-  { name: "Auckland", zh: "奥克兰", img: "images/magnet-cutout-auckland.png", sheep: [60.5, 14.2], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
-  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-cutout-rotorua.png", sheep: [77.5, 24.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
-  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-cutout-wanaka.png", sheep: [25.0, 72.0], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
-  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-cutout-queenstown.png", sheep: [18.5, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
+  { name: "Auckland", zh: "奥克兰", img: "images/magnet-cutout-auckland.png", sheep: [61.5, 15.5], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
+  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-cutout-rotorua.png", sheep: [78.5, 25.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
+  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-cutout-wanaka.png", sheep: [25.5, 72.5], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
+  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-cutout-queenstown.png", sheep: [19.0, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
 ];
 const english = [
   "Sail around Auckland Harbour past the Sky Tower, Harbour Bridge and distant sailboats.",
