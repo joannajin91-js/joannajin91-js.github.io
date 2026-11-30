@@ -524,100 +524,85 @@ h1 em { font-style: italic; color: #f2d9c2; }
 /* Route Journey View: NZ Stitched Thread Map + Postcard */
 .journey-stage {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 330px 1fr;
   gap: 24px;
   align-items: stretch;
 }
 .nz-map-card {
   position: relative;
-  background: radial-gradient(circle at 24% 16%, #faf7ef 0%, #ede6d6 100%);
-  padding: 16px 16px 18px;
+  background: #ebe6db;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
-  border: 1px solid #d5cab8;
-  border-radius: 22px;
-  box-shadow: 0 14px 30px rgba(32, 43, 32, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(32, 43, 32, 0.08);
 }
-.nz-map-eyelet {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f5df96 0%, #c89d42 62%, #8b671e 100%);
-  padding: 5px;
-  box-shadow: 0 2px 5px rgba(32, 43, 32, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.65);
-  display: grid;
-  place-items: center;
-  margin-bottom: 4px;
+.nz-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #e6e2d8;
 }
-.nz-map-eyelet::after {
-  content: "";
+.nz-map-stage img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
-  background: var(--cream);
-  box-shadow: inset 0 2px 4px rgba(32, 43, 32, 0.28);
+  object-fit: cover;
+  display: block;
 }
-.nz-map-title {
-  font-family: Georgia, "Songti SC", serif;
-  font-size: 19px;
+.map-hotspot {
+  position: absolute;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.map-hotspot:hover {
+  border-color: rgba(255, 252, 245, 0.85);
+  background: rgba(255, 252, 245, 0.14);
+}
+.map-hotspot[aria-pressed="true"] {
+  border-color: rgba(162, 74, 53, 0.9);
+  background: rgba(255, 250, 242, 0.16);
+  box-shadow: 0 0 0 4px rgba(162, 74, 53, 0.18);
+}
+.nz-map-zoom {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  border: 1px solid rgba(32, 43, 32, 0.14);
+  background: rgba(247, 242, 233, 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.15;
-  color: #1c2b36;
-  text-align: center;
-  margin-top: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.nz-map-zoom:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.nz-map-meta {
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #f3eee3;
+  border-top: 1px solid var(--rule);
 }
 .nz-map-label {
   font-size: 10.5px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 700;
-  margin-top: 4px;
-}
-.nz-map-svg {
-  width: 100%;
-  max-width: 248px;
-  margin: 4px auto;
-  display: block;
-}
-.map-pin {
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-.map-pin circle.pin-halo {
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.map-pin[aria-pressed="true"] circle.pin-halo {
-  opacity: 0.24;
-}
-.map-pin circle.pin-dot {
-  transition: r 0.2s ease, fill 0.2s ease;
-}
-.map-pin[aria-pressed="true"] circle.pin-dot {
-  fill: var(--clay);
-}
-.map-pin rect.pin-pill {
-  fill: #faf6eb;
-  stroke: #d4cab6;
-  stroke-width: 1;
-  transition: fill 0.2s ease, stroke 0.2s ease;
-}
-.map-pin[aria-pressed="true"] rect.pin-pill {
-  fill: var(--clay);
-  stroke: var(--clay);
-}
-.map-pin text {
-  font-size: 10px;
-  font-weight: 600;
-  fill: #243329;
-  font-family: Georgia, "PingFang SC", serif;
-  transition: fill 0.2s ease;
-}
-.map-pin[aria-pressed="true"] text {
-  fill: #fffcf7;
 }
 
 .postcard {
@@ -1392,124 +1377,24 @@ button:focus-visible, a:focus-visible {
 
       <div class="cities" role="group" aria-label="Choose a city" data-en-label="Choose a city" data-zh-label="选择城市"></div>
 
-      <!-- Mode A: Stitched NZ Map + Postcard -->
+      <!-- Route Map + Postcard -->
       <div class="journey-stage" id="journey-stage">
         <div class="nz-map-card">
-          <div class="nz-map-eyelet" aria-hidden="true"></div>
-          <svg class="nz-map-svg" viewBox="0 0 280 390" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="New Zealand route map" data-en-label="New Zealand route map" data-zh-label="新西兰路线图">
-            <defs>
-              <filter id="feltShadow" x="-12%" y="-12%" width="124%" height="124%">
-                <feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#202b20" flood-opacity="0.18" />
-              </filter>
-              <filter id="pillShadow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#202b20" flood-opacity="0.16" />
-              </filter>
-              <linearGradient id="nzTerrainNorth" x1="20%" y1="0%" x2="80%" y2="100%">
-                <stop offset="0%" stop-color="#5d7946" />
-                <stop offset="48%" stop-color="#486538" />
-                <stop offset="76%" stop-color="#8b7c4a" />
-                <stop offset="100%" stop-color="#3f5b34" />
-              </linearGradient>
-              <linearGradient id="nzTerrainSouth" x1="15%" y1="10%" x2="85%" y2="90%">
-                <stop offset="0%" stop-color="#4c6b3b" />
-                <stop offset="45%" stop-color="#6c7b48" />
-                <stop offset="72%" stop-color="#a28f5c" />
-                <stop offset="100%" stop-color="#3f5b35" />
-              </linearGradient>
-              <radialGradient id="magnetStud" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#d8d6cf" />
-                <stop offset="100%" stop-color="#88867f" />
-              </radialGradient>
-            </defs>
-
-            <!-- Ocean & Island Typography (inspired by wool relief map) -->
-            <text x="16" y="218" fill="#5e6456" font-family="Georgia, serif" font-style="italic" font-size="10.5">Tasman Sea</text>
-            <text x="150" y="344" fill="#5e6456" font-family="Georgia, serif" font-style="italic" font-size="10.5">South Pacific Ocean</text>
-            <text x="214" y="64" fill="#2d382a" font-family="Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="0.06em">NORTH</text>
-            <text x="214" y="75" fill="#2d382a" font-family="Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="0.06em">ISLAND</text>
-            <text x="18" y="264" fill="#2d382a" font-family="Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="0.06em">SOUTH</text>
-            <text x="18" y="275" fill="#2d382a" font-family="Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="0.06em">ISLAND</text>
-
-            <!-- Little silver magnet studs & tiny silver fern accents -->
-            <circle cx="244" cy="136" r="4.8" fill="url(#magnetStud)" filter="url(#pillShadow)" />
-            <circle cx="48" cy="180" r="5" fill="url(#magnetStud)" filter="url(#pillShadow)" />
-            <circle cx="192" cy="244" r="4.5" fill="url(#magnetStud)" filter="url(#pillShadow)" />
-            <g transform="translate(210 184) rotate(24)" filter="url(#pillShadow)">
-              <path d="M0 14 Q4 7 10 0 Q7 7 3 14 Z" fill="#465842" />
-              <path d="M2 10 L-3 7 M4 8 L9 6 M5 5 L0 3 M7 3 L12 2" stroke="#dbe2d3" stroke-width="1" stroke-linecap="round" />
-            </g>
-            <g transform="translate(158 242) rotate(32)" filter="url(#pillShadow)">
-              <path d="M0 12 Q3 6 8 0 Q6 6 2 12 Z" fill="#465842" />
-              <path d="M2 9 L-2 6 M4 6 L8 5 M5 3 L1 2" stroke="#dbe2d3" stroke-width="0.9" stroke-linecap="round" />
-            </g>
-
-            <!-- North Island: cream felt outer border + tactile mossy terrain + alpine ridges -->
-            <g filter="url(#feltShadow)">
-              <path d="M138 22 C146 20, 152 36, 162 48 C170 58, 170 68, 166 76 C174 74, 184 68, 188 76 C190 88, 204 94, 218 96 C234 94, 240 100, 234 114 C224 130, 212 138, 206 154 C198 172, 186 184, 174 182 C164 178, 166 164, 160 150 C148 142, 136 138, 138 124 C144 112, 148 96, 144 76 C140 58, 130 34, 138 22 Z"
-                    fill="#f7f2e6" stroke="#e4dcc9" stroke-width="1.2" />
-              <path d="M140 27 C146 27, 151 40, 159 50 C166 59, 165 69, 161 77 C171 78, 180 73, 184 79 C185 90, 200 98, 215 100 C227 99, 232 104, 227 114 C218 128, 208 136, 201 151 C194 167, 184 176, 175 175 C169 172, 170 158, 163 145 C151 138, 142 134, 144 123 C149 112, 153 96, 149 76 C145 58, 135 37, 140 27 Z"
-                    fill="url(#nzTerrainNorth)" />
-              <!-- Felt highland contour highlights -->
-              <path d="M180 96 C192 106, 198 124, 188 144 C182 152, 176 146, 178 130 C180 116, 172 104, 180 96 Z"
-                    fill="#b89f64" opacity="0.58" />
-              <path d="M148 122 C154 118, 162 122, 158 130 C154 134, 146 130, 148 122 Z"
-                    fill="#c8b279" opacity="0.52" />
-            </g>
-
-            <!-- South Island + Stewart Island: cream felt outer border + Southern Alps felt relief -->
-            <g filter="url(#feltShadow)">
-              <path d="M132 188 C144 184, 162 190, 162 204 C156 222, 142 238, 136 254 C142 258, 140 266, 130 272 C116 286, 112 310, 96 328 C82 344, 62 348, 44 338 C28 326, 24 306, 38 286 C56 260, 82 232, 108 202 C118 192, 124 190, 132 188 Z"
-                    fill="#f7f2e6" stroke="#e4dcc9" stroke-width="1.2" />
-              <path d="M132 193 C142 190, 156 195, 156 205 C150 222, 136 238, 131 253 C136 257, 134 263, 126 269 C112 283, 107 308, 92 325 C79 339, 62 342, 47 333 C34 323, 31 306, 44 288 C61 262, 87 234, 112 205 C120 196, 126 195, 132 193 Z"
-                    fill="url(#nzTerrainSouth)" />
-              <!-- Southern Alps wool ridge spine -->
-              <path d="M126 208 C108 232, 86 258, 66 286 C56 300, 48 314, 54 320 C62 324, 76 306, 90 284 C106 260, 122 236, 136 214 Z"
-                    fill="#cbb582" opacity="0.62" />
-              <path d="M114 232 C100 250, 86 268, 74 288" stroke="#f5eedc" stroke-width="2" stroke-linecap="round" opacity="0.55" />
-
-              <!-- Stewart Island -->
-              <path d="M44 352 C54 346, 66 352, 62 362 C56 370, 42 366, 44 352 Z"
-                    fill="#f7f2e6" stroke="#e4dcc9" stroke-width="1" />
-              <path d="M47 354 C54 350, 61 354, 58 361 C54 366, 46 363, 47 354 Z"
-                    fill="#4c6b3b" />
-            </g>
-
-            <!-- Crimson felt heart on the South Island (from hangtag reference) -->
-            <path d="M50 326 C50 322.5, 45 322.5, 45 326 C45 329.5, 50 333, 50 333 C50 333, 55 329.5, 55 326 C55 322.5, 50 322.5, 50 326 Z"
-                  fill="#a23338" filter="url(#pillShadow)" />
-
-            <!-- Little hatted glasses-wearing sheep peeking at Cook Strait (from hangtag reference) -->
-            <g transform="translate(96 144)" filter="url(#pillShadow)">
-              <!-- Arms/body peeking -->
-              <path d="M16 32 C16 25, 36 25, 36 32 L38 38 L14 38 Z" fill="#5e794c" stroke="#2c3328" stroke-width="1.2" />
-              <circle cx="19" cy="39" r="3" fill="#e8b89b" stroke="#2c3328" stroke-width="1" />
-              <circle cx="33" cy="39" r="3" fill="#e8b89b" stroke="#2c3328" stroke-width="1" />
-              <!-- Ears -->
-              <ellipse cx="11" cy="21" rx="4.5" ry="2.4" transform="rotate(-18 11 21)" fill="#f7efe3" stroke="#2c3328" stroke-width="1.1" />
-              <ellipse cx="41" cy="21" rx="4.5" ry="2.4" transform="rotate(18 41 21)" fill="#f7efe3" stroke="#2c3328" stroke-width="1.1" />
-              <!-- Face -->
-              <ellipse cx="26" cy="22" rx="12" ry="10.5" fill="#fbf5ec" stroke="#2c3328" stroke-width="1.2" />
-              <!-- Brown explorer hat -->
-              <path d="M14 14 C15 6, 37 6, 38 14 Z" fill="#7c5b48" stroke="#2c3328" stroke-width="1.2" />
-              <ellipse cx="26" cy="14" rx="15" ry="3.2" fill="#8d6852" stroke="#2c3328" stroke-width="1.2" />
-              <!-- Round red-brown glasses + tiny eyes -->
-              <circle cx="21" cy="21" r="3.6" fill="#fffdf8" stroke="#8a4431" stroke-width="1.3" />
-              <circle cx="31" cy="21" r="3.6" fill="#fffdf8" stroke="#8a4431" stroke-width="1.3" />
-              <line x1="24.6" y1="21" x2="27.4" y2="21" stroke="#8a4431" stroke-width="1.3" />
-              <circle cx="21" cy="21" r="1.2" fill="#202b20" />
-              <circle cx="31" cy="21" r="1.2" fill="#202b20" />
-              <path d="M24.5 25.5 Q26 27 27.5 25.5" stroke="#5b4d43" stroke-width="1" stroke-linecap="round" />
-            </g>
-
-            <!-- Stitched thread path connecting the 4 stops -->
-            <path d="M160 78 Q184 90 194 110 Q140 202 80 286 Q72 298 66 310"
-                  stroke="#a24a35" stroke-width="1.9" stroke-dasharray="4 4" stroke-linecap="round" />
-
-            <!-- Interactive felt pins & city tags populated by JS -->
-            <g id="map-pins"></g>
-          </svg>
-          <span class="nz-map-title" data-en="A piece of New Zealand" data-zh="A piece of New Zealand">A piece of New Zealand</span>
-          <span class="nz-map-label" id="map-coord-readout">36.85° S · 174.76° E</span>
+          <div class="nz-map-stage">
+            <img src="images/nz-felt-map.jpg" id="nz-felt-map-img" alt="New Zealand wool-felted relief map with Auckland, Rotorua, Wānaka and Queenstown" data-en-alt="New Zealand wool-felted relief map with Auckland, Rotorua, Wānaka and Queenstown" data-zh-alt="新西兰立体羊毛毡地图，标注奥克兰、罗托鲁瓦、瓦纳卡与皇后镇">
+            <button type="button" class="map-hotspot" data-stop="0" style="left:49%; top:12%; width:19%; height:13%;" aria-label="Auckland" data-en-label="Auckland" data-zh-label="奥克兰" aria-pressed="true"></button>
+            <button type="button" class="map-hotspot" data-stop="1" style="left:63%; top:22.5%; width:22%; height:13.5%;" aria-label="Rotorua" data-en-label="Rotorua" data-zh-label="罗托鲁瓦" aria-pressed="false"></button>
+            <button type="button" class="map-hotspot" data-stop="2" style="left:19%; top:68.5%; width:25%; height:11%;" aria-label="Wānaka" data-en-label="Wānaka" data-zh-label="瓦纳卡" aria-pressed="false"></button>
+            <button type="button" class="map-hotspot" data-stop="3" style="left:13%; top:77.5%; width:30%; height:10.5%;" aria-label="Queenstown" data-en-label="Queenstown" data-zh-label="皇后镇" aria-pressed="false"></button>
+            <button type="button" class="nz-map-zoom image-open" data-cursor-en="View" data-cursor-zh="细看" data-image-title-en="New Zealand Wool-Felted Map" data-image-title-zh="新西兰羊毛毡地图" style="display:inline-flex; width:auto; height:auto;">
+              <img src="images/nz-felt-map.jpg" alt="" hidden>
+              <span data-en="View map" data-zh="查看地图">View map</span>
+            </button>
+          </div>
+          <div class="nz-map-meta">
+            <span class="nz-map-label" data-en="Aotearoa Felt Map" data-zh="新西兰羊毛毡地图">Aotearoa Felt Map</span>
+            <span class="nz-map-label" id="map-coord-readout">36.85° S · 174.76° E</span>
+          </div>
         </div>
 
         <figure class="postcard" aria-live="polite">
@@ -1735,7 +1620,7 @@ const english = [
 
 const cityList = document.querySelector(".cities");
 const card = document.querySelector(".postcard");
-const mapPinsGroup = document.getElementById("map-pins");
+const mapHotspots = [...document.querySelectorAll(".map-hotspot")];
 const mapCoordReadout = document.getElementById("map-coord-readout");
 const languageButtons = [...document.querySelectorAll("[data-language]")];
 
@@ -1752,57 +1637,8 @@ const buttons = stops.map((_item, index) => {
   return button;
 });
 
-// Populate interactive pins on the stitched NZ SVG map
-const svgNS = "http://www.w3.org/2000/svg";
-const mapPinEls = stops.map((item, index) => {
-  const g = document.createElementNS(svgNS, "g");
-  g.classList.add("map-pin");
-  g.setAttribute("role", "button");
-  g.setAttribute("tabindex", "0");
-  g.addEventListener("click", () => choose(index, { fromUser: true }));
-  g.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(index, { fromUser: true }); }
-  });
-
-  const ring = document.createElementNS(svgNS, "circle");
-  ring.setAttribute("cx", item.xy[0]);
-  ring.setAttribute("cy", item.xy[1]);
-  ring.setAttribute("r", "12");
-  ring.setAttribute("fill", "transparent");
-
-  const halo = document.createElementNS(svgNS, "circle");
-  halo.classList.add("pin-halo");
-  halo.setAttribute("cx", item.xy[0]);
-  halo.setAttribute("cy", item.xy[1]);
-  halo.setAttribute("r", "11");
-  halo.setAttribute("fill", "#a24a35");
-
-  const dot = document.createElementNS(svgNS, "circle");
-  dot.classList.add("pin-dot");
-  dot.setAttribute("cx", item.xy[0]);
-  dot.setAttribute("cy", item.xy[1]);
-  dot.setAttribute("r", "4.5");
-  dot.setAttribute("fill", "#243329");
-  dot.setAttribute("stroke", "#f7f2e9");
-  dot.setAttribute("stroke-width", "1.6");
-
-  const labelRight = index >= 1;
-  const pillY = item.xy[1] + (index === 2 ? -13 : index === 3 ? -3 : -9);
-  const pill = document.createElementNS(svgNS, "rect");
-  pill.classList.add("pin-pill");
-  pill.setAttribute("y", pillY);
-  pill.setAttribute("height", "18");
-  pill.setAttribute("rx", "4");
-  pill.setAttribute("filter", "url(#pillShadow)");
-
-  const label = document.createElementNS(svgNS, "text");
-  label.setAttribute("x", item.xy[0] + (labelRight ? 16 : -16));
-  label.setAttribute("y", pillY + 12.5);
-  label.setAttribute("text-anchor", labelRight ? "start" : "end");
-
-  g.append(ring, halo, dot, pill, label);
-  mapPinsGroup.append(g);
-  return { g, dot, pill, label, x: item.xy[0], labelRight };
+mapHotspots.forEach((spot, index) => {
+  spot.addEventListener("click", () => choose(index, { fromUser: true }));
 });
 
 const fridgeCaptionTitle = document.getElementById("fridge-caption-title");
@@ -1844,20 +1680,8 @@ function choose(index, options = {}) {
     button.textContent = chinese ? stops[i].zh : stops[i].name;
     button.setAttribute("aria-pressed", String(i === index));
   });
-  mapPinEls.forEach((pin, i) => {
-    const active = i === index;
-    const text = chinese ? stops[i].zh : stops[i].name;
-    pin.g.setAttribute("aria-pressed", String(active));
-    pin.dot.setAttribute("r", active ? "6.2" : "4.5");
-    pin.label.textContent = text;
-    pin.g.setAttribute("aria-label", text);
-
-    let textW = 0;
-    try { textW = pin.label.getComputedTextLength(); } catch {}
-    const pillW = Math.max(40, (textW || (text.length * (chinese ? 11.5 : 6.8))) + 14);
-    const pillX = pin.labelRight ? (pin.x + 10) : (pin.x - 10 - pillW);
-    pin.pill.setAttribute("x", pillX.toFixed(1));
-    pin.pill.setAttribute("width", pillW.toFixed(1));
+  mapHotspots.forEach((spot, i) => {
+    spot.setAttribute("aria-pressed", String(i === index));
   });
   mapCoordReadout.textContent = item.coord;
 
@@ -2188,6 +2012,7 @@ document.querySelectorAll(".film-open").forEach((button) => button.addEventListe
 document.querySelectorAll(".image-open").forEach((button) => button.addEventListener("click", () => {
   const original = button.querySelector("img");
   const picture = original.cloneNode();
+  picture.hidden = false;
   picture.loading = "eager";
   showMedia(picture, button.dataset[language === "zh" ? "imageTitleZh" : "imageTitleEn"]);
 }));
