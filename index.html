@@ -907,7 +907,14 @@ h1 em { font-style: italic; color: #f2d9c2; }
   gap: 12px;
   align-items: baseline;
 }
-.film-work h3 { font-size: 22px; }
+.film-work h3 {
+  font-family: "Caveat", "Ma Shan Zheng", cursive, serif;
+  font-size: clamp(25px, 2.3vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  color: var(--ink);
+}
 .film-work figcaption span { color: var(--muted); font-size: 13px; }
 .film-work p { color: var(--muted); font-size: 14px; margin-top: 3px; }
 
