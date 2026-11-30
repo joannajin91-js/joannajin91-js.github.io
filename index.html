@@ -566,10 +566,10 @@ h1 em { font-style: italic; color: #f2d9c2; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid var(--rule);
-  border-radius: 20px;
+  border: 1px solid rgba(36, 51, 41, 0.08);
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 14px 30px rgba(32, 43, 32, 0.08);
+  box-shadow: 0 14px 34px rgba(32, 43, 32, 0.06);
 }
 .nz-map-stage {
   position: relative;
@@ -624,13 +624,13 @@ h1 em { font-style: italic; color: #f2d9c2; }
   100% { transform: translateY(0) scale(1) rotate(0deg); }
 }
 .nz-map-meta {
-  padding: 11px 16px;
+  padding: 12px 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: #f3eee3;
-  border-top: 1px solid rgba(32, 43, 32, 0.08);
+  background: #efe9db;
+  border-top: 1px solid rgba(36, 51, 41, 0.08);
 }
 .nz-map-label {
   font-size: 10.5px;
@@ -645,21 +645,22 @@ h1 em { font-style: italic; color: #f2d9c2; }
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   align-items: stretch;
-  background: #f3eee3;
-  border: 1px solid var(--rule);
-  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(36, 51, 41, 0.08);
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 14px 30px rgba(32, 43, 32, 0.06);
+  box-shadow: 0 14px 34px rgba(32, 43, 32, 0.06);
 }
 .postcard img {
   height: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
-  background: #ffffff;
-  padding: 18px;
+  background: transparent;
+  padding: 28px 20px 28px 32px;
+  filter: drop-shadow(0 12px 24px rgba(32, 43, 32, 0.14));
 }
 .postcard figcaption {
-  padding: clamp(22px, 4vw, 50px);
+  padding: clamp(24px, 4vw, 48px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -677,15 +678,14 @@ h1 em { font-style: italic; color: #f2d9c2; }
   letter-spacing: 0.12em;
 }
 
-/* Interactive Fridge Magnet Board (using real magnet photos!) */
+/* Interactive Fridge Magnet Board (warm linen tray + cream enamel door) */
 .fridge-showcase {
   margin-top: 30px;
   padding: clamp(24px, 4vw, 36px);
   border-radius: 24px;
-  border: 1px solid rgba(43, 60, 37, 0.08);
-  background-color: #e8ede0;
-  background-image: radial-gradient(rgba(43, 60, 37, 0.14) 1.15px, transparent 1.15px);
-  background-size: 20px 20px;
+  border: 1px solid rgba(36, 51, 41, 0.08);
+  background: #f1eadc;
+  box-shadow: 0 14px 34px rgba(32, 43, 32, 0.05);
 }
 .fridge-head {
   display: flex;
@@ -697,23 +697,23 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 .fridge-head h3 {
   font-size: clamp(26px, 3.4vw, 38px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
-  color: #2b3c25;
+  color: var(--forest);
 }
 .fridge-head p {
   margin: 6px 0 0;
-  color: #354230;
+  color: var(--muted);
   font-size: 14.5px;
 }
 
 .fridge-board {
   position: relative;
   height: 390px;
-  background: linear-gradient(125deg, #f9fbfc 0%, #e5ebef 56%, #d4dee4 100%);
-  border: 6px solid #ffffff;
-  border-radius: 26px;
-  box-shadow: 0 22px 44px rgba(32, 43, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, #fdfbf7 0%, #f5efe4 58%, #ece4d5 100%);
+  border: 5px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 18px 38px rgba(32, 43, 32, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
   user-select: none;
 }
@@ -725,7 +725,7 @@ h1 em { font-style: italic; color: #f2d9c2; }
   width: 11px;
   height: 180px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #b8c2c8 0%, #9faab1 100%);
+  background: linear-gradient(180deg, #cfc5b4 0%, #b4a792 100%);
   box-shadow: inset 1px 0 2px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(32, 43, 32, 0.12);
   pointer-events: none;
 }
@@ -734,9 +734,9 @@ h1 em { font-style: italic; color: #f2d9c2; }
   left: 20px;
   bottom: 16px;
   z-index: 5;
-  background: rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(32, 43, 32, 0.08);
+  border: 1px solid rgba(36, 51, 41, 0.08);
   border-radius: 999px;
   padding: 5px 14px;
   pointer-events: none;
@@ -755,36 +755,48 @@ h1 em { font-style: italic; color: #f2d9c2; }
   color: var(--muted);
 }
 .fridge-reset {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(43, 60, 37, 0.16);
+  background: #ffffff;
+  border: 1px solid rgba(36, 51, 41, 0.14);
   border-radius: 999px;
   padding: 7px 16px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #2b3c25;
+  color: var(--forest);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 .fridge-reset:hover {
-  background: #ffffff;
+  background: var(--cream-soft);
   transform: translateY(-1px);
 }
 
 .real-magnet {
   position: absolute;
   width: 175px;
-  background: #ffffff;
-  padding: 6px;
-  border: 1px solid rgba(32, 43, 32, 0.08);
-  border-radius: 18px;
-  box-shadow: 0 14px 26px rgba(32, 43, 32, 0.16);
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
   cursor: grab;
   touch-action: none;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: filter 0.2s ease;
 }
-.real-magnet.is-selected {
-  border-color: var(--clay);
-  box-shadow: 0 18px 34px rgba(162, 74, 53, 0.24);
+.real-magnet img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  filter: drop-shadow(0 12px 20px rgba(32, 43, 32, 0.18));
+  pointer-events: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.real-magnet.is-selected img {
+  filter: drop-shadow(0 16px 26px rgba(162, 74, 53, 0.28));
+  transform: scale(1.03);
+}
+.real-magnet:active img {
+  cursor: grabbing;
+  filter: drop-shadow(0 22px 34px rgba(32, 43, 32, 0.26));
 }
 .real-magnet.is-nudged {
   animation: magnetNudge 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -792,16 +804,6 @@ h1 em { font-style: italic; color: #f2d9c2; }
 @keyframes magnetNudge {
   0%, 100% { margin-top: 0; }
   45% { margin-top: -10px; }
-}
-.real-magnet:active {
-  cursor: grabbing;
-  box-shadow: 0 24px 44px rgba(32, 43, 32, 0.24);
-}
-.real-magnet img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 12px;
-  pointer-events: none;
 }
 
 /* Sound & Moving Image */
@@ -903,9 +905,10 @@ h1 em { font-style: italic; color: #f2d9c2; }
   gap: 36px;
   align-items: center;
   padding: 28px;
-  background: #e8e4d7;
-  border: 1px solid var(--rule);
-  border-radius: 18px;
+  background: #f1eadc;
+  border: 1px solid rgba(36, 51, 41, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(32, 43, 32, 0.05);
 }
 .record {
   width: 100%;
@@ -1043,21 +1046,21 @@ h1 em { font-style: italic; color: #f2d9c2; }
   margin-bottom: 72px;
   padding: clamp(54px, 8vw, 88px) 24px;
   border-radius: 24px;
-  border: 1px solid rgba(43, 60, 37, 0.1);
-  background-color: #e8ede0;
-  background-image: radial-gradient(rgba(43, 60, 37, 0.16) 1.15px, transparent 1.15px);
+  border: 1px solid rgba(36, 51, 41, 0.08);
+  background-color: #f1eadc;
+  background-image: radial-gradient(rgba(36, 51, 41, 0.1) 1.1px, transparent 1.1px);
   background-size: 20px 20px;
   text-align: center;
-  box-shadow: var(--shadow-soft);
+  box-shadow: 0 14px 34px rgba(32, 43, 32, 0.05);
 }
 .hello-card h2 {
   font-size: clamp(34px, 4.5vw, 50px);
   line-height: 1.15;
-  color: #2b3c25;
+  color: var(--forest);
 }
 .hello-card p {
   margin: 14px auto 30px;
-  color: #2d382a;
+  color: var(--muted);
   font-size: 16px;
   max-width: 44ch;
 }
@@ -1069,8 +1072,8 @@ h1 em { font-style: italic; color: #f2d9c2; }
 }
 .hello-email-btn {
   border: 0;
-  background: #2b3c25;
-  color: #f7f2e9;
+  background: var(--forest);
+  color: var(--cream);
   border-radius: 999px;
   padding: 13px 32px;
   font-size: 17px;
@@ -1081,12 +1084,12 @@ h1 em { font-style: italic; color: #f2d9c2; }
   box-shadow: 0 10px 24px rgba(32, 43, 32, 0.14);
 }
 .hello-email-btn:hover {
-  background: #202e1b;
+  background: #1a261e;
   transform: translateY(-2px);
 }
 .hello-mailto {
   font-size: 15px;
-  color: #2b3c25;
+  color: var(--forest);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1178,6 +1181,7 @@ button:focus-visible, a:focus-visible {
   }
   .feature { min-height: 360px; }
   .feature img { position: static; min-height: 320px; aspect-ratio: 4 / 5; }
+  .postcard img { padding: 24px 24px 8px; }
 }
 
 @media (max-width: 640px) {
@@ -1191,8 +1195,7 @@ button:focus-visible, a:focus-visible {
   .record { max-width: 140px; margin: auto; }
   .fridge-board { height: 420px; border-width: 4px; border-radius: 20px; }
   .fridge-handle { right: 14px; width: 8px; height: 120px; }
-  .real-magnet { width: 132px; border-radius: 14px; padding: 4px; }
-  .real-magnet img { border-radius: 10px; }
+  .real-magnet { width: 132px; padding: 0; }
   .fridge-caption { left: 14px; right: 14px; bottom: 12px; }
 }
 
@@ -1541,17 +1544,17 @@ button:focus-visible, a:focus-visible {
             <span id="fridge-caption-note" data-en="Drag or tap any magnet" data-zh="拖拽或点击任意冰箱贴">Drag or tap any magnet</span>
           </div>
 
-          <div class="real-magnet" tabindex="0" role="button" data-stop="0" data-x="8" data-y="24" data-mx="8" data-my="14" style="left:8%; top:24%; transform:rotate(-10deg);" aria-label="Auckland magnet" data-en-label="Auckland magnet" data-zh-label="奥克兰冰箱贴">
-            <img src="images/magnet-auckland.jpg" alt="Auckland magnet" data-en-alt="Auckland magnet" data-zh-alt="奥克兰冰箱贴">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="0" data-x="8" data-y="22" data-mx="8" data-my="14" style="left:8%; top:22%; transform:rotate(-10deg);" aria-label="Auckland magnet" data-en-label="Auckland magnet" data-zh-label="奥克兰冰箱贴">
+            <img src="images/magnet-cutout-auckland.png" alt="Auckland magnet" data-en-alt="Auckland magnet" data-zh-alt="奥克兰冰箱贴">
           </div>
-          <div class="real-magnet" tabindex="0" role="button" data-stop="1" data-x="30" data-y="27" data-mx="50" data-my="16" style="left:30%; top:27%; transform:rotate(-8deg);" aria-label="Rotorua magnet" data-en-label="Rotorua magnet" data-zh-label="罗托鲁瓦冰箱贴">
-            <img src="images/magnet-rotorua.jpg" alt="Rotorua magnet" data-en-alt="Rotorua magnet" data-zh-alt="罗托鲁瓦冰箱贴">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="1" data-x="30" data-y="25" data-mx="50" data-my="16" style="left:30%; top:25%; transform:rotate(-8deg);" aria-label="Rotorua magnet" data-en-label="Rotorua magnet" data-zh-label="罗托鲁瓦冰箱贴">
+            <img src="images/magnet-cutout-rotorua.png" alt="Rotorua magnet" data-en-alt="Rotorua magnet" data-zh-alt="罗托鲁瓦冰箱贴">
           </div>
-          <div class="real-magnet" tabindex="0" role="button" data-stop="2" data-x="52" data-y="28" data-mx="10" data-my="50" style="left:52%; top:28%; transform:rotate(2deg);" aria-label="Wānaka magnet" data-en-label="Wānaka magnet" data-zh-label="瓦纳卡冰箱贴">
-            <img src="images/magnet-wanaka.jpg" alt="Wānaka magnet" data-en-alt="Wānaka magnet" data-zh-alt="瓦纳卡冰箱贴">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="2" data-x="52" data-y="26" data-mx="10" data-my="50" style="left:52%; top:26%; transform:rotate(2deg);" aria-label="Wānaka magnet" data-en-label="Wānaka magnet" data-zh-label="瓦纳卡冰箱贴">
+            <img src="images/magnet-cutout-wanaka.png" alt="Wānaka magnet" data-en-alt="Wānaka magnet" data-zh-alt="瓦纳卡冰箱贴">
           </div>
-          <div class="real-magnet" tabindex="0" role="button" data-stop="3" data-x="72" data-y="27" data-mx="50" data-my="48" style="left:72%; top:27%; transform:rotate(-12deg);" aria-label="Queenstown magnet" data-en-label="Queenstown magnet" data-zh-label="皇后镇冰箱贴">
-            <img src="images/magnet-queenstown.jpg" alt="Queenstown magnet" data-en-alt="Queenstown magnet" data-zh-alt="皇后镇冰箱贴">
+          <div class="real-magnet" tabindex="0" role="button" data-stop="3" data-x="72" data-y="25" data-mx="50" data-my="48" style="left:72%; top:25%; transform:rotate(-12deg);" aria-label="Queenstown magnet" data-en-label="Queenstown magnet" data-zh-label="皇后镇冰箱贴">
+            <img src="images/magnet-cutout-queenstown.png" alt="Queenstown magnet" data-en-alt="Queenstown magnet" data-zh-alt="皇后镇冰箱贴">
           </div>
         </div>
       </div>
@@ -1723,10 +1726,10 @@ button:focus-visible, a:focus-visible {
 <script>
 // --- 1. Data & Bilingual Setup ---
 const stops = [
-  { name: "Auckland", zh: "奥克兰", img: "images/magnet-auckland.jpg", sheep: [60.5, 14.2], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
-  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-rotorua.jpg", sheep: [77.5, 24.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
-  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-wanaka.jpg", sheep: [25.0, 72.0], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
-  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-queenstown.jpg", sheep: [18.5, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
+  { name: "Auckland", zh: "奥克兰", img: "images/magnet-cutout-auckland.png", sheep: [60.5, 14.2], coord: "36.85° S · 174.76° E", copy: "坐小船游奥克兰海港，看看天空塔、海港大桥和远处的帆船。" },
+  { name: "Rotorua", zh: "罗托鲁瓦", img: "images/magnet-cutout-rotorua.png", sheep: [77.5, 24.5], coord: "38.14° S · 176.25° E", copy: "蕨叶与地热喷泉之间，小伙伴们泡在暖暖的露天温泉里。" },
+  { name: "Wānaka", zh: "瓦纳卡", img: "images/magnet-cutout-wanaka.png", sheep: [25.0, 72.0], coord: "44.70° S · 169.13° E", copy: "红色水上飞机掠过金秋湖岸，那棵孤独的树也一起入画。" },
+  { name: "Queenstown", zh: "皇后镇", img: "images/magnet-cutout-queenstown.png", sheep: [18.5, 80.5], coord: "45.03° S · 168.66° E", copy: "乘彩虹滑翔伞飞过瓦卡蒂普湖，从空中俯看雪山、蒸汽船和缆车。" }
 ];
 const english = [
   "Sail around Auckland Harbour past the Sky Tower, Harbour Bridge and distant sailboats.",
