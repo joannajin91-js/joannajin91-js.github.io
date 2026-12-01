@@ -3274,17 +3274,30 @@ let chimeCtx = null;
 function ensureAudioCtx() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
+  if (navigator.audioSession) {
+    try { navigator.audioSession.type = "playback"; } catch {}
+  }
   if (!chimeCtx) chimeCtx = new Ctx();
-  if (chimeCtx.state === "suspended") return chimeCtx.resume().then(() => chimeCtx).catch(() => chimeCtx);
-  return Promise.resolve(chimeCtx);
+  if (chimeCtx.state === "suspended") {
+    try { chimeCtx.resume(); } catch {}
+  }
+  return chimeCtx;
 }
+
+// Pre-unlock Web Audio on first touch/click for iOS Safari
+function unlockAudioOnce() {
+  ensureAudioCtx();
+  window.removeEventListener("touchstart", unlockAudioOnce, true);
+  window.removeEventListener("pointerdown", unlockAudioOnce, true);
+}
+window.addEventListener("touchstart", unlockAudioOnce, { capture: true, passive: true });
+window.addEventListener("pointerdown", unlockAudioOnce, { capture: true, passive: true });
 
 function playWoolChime(freq = 587.33) {
   if (sfxMuted) return;
-  const ready = ensureAudioCtx();
-  if (!ready) return;
-  ready.then((ctx) => {
-    if (!ctx) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -3297,16 +3310,15 @@ function playWoolChime(freq = 587.33) {
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.6);
-  });
+  } catch {}
 }
 
 let baaVariant = 0;
 function playSheepBaa(pitchOffset = 0) {
   if (sfxMuted) return;
-  const ready = ensureAudioCtx();
-  if (!ready) return;
-  ready.then((ctx) => {
-    if (!ctx) return;
+  const ctx = ensureAudioCtx();
+  if (!ctx) return;
+  try {
     const now = ctx.currentTime + 0.015;
     const dur = 0.46;
     const patterns = [
@@ -3416,7 +3428,7 @@ function playSheepBaa(pitchOffset = 0) {
     srcSaw.stop(now + dur + 0.04);
     srcTri.stop(now + dur + 0.04);
     lfo.stop(now + dur + 0.04);
-  });
+  } catch {}
 }
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
