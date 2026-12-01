@@ -2032,7 +2032,13 @@ body::before { opacity: 0.12; }
   width: 20px;
   height: auto;
   display: block;
+  pointer-events: auto;
+  cursor: pointer;
   filter: drop-shadow(0 0 3px rgba(248, 244, 234, 0.92));
+  transition: transform 0.25s ease;
+}
+#scroll-thread img:active {
+  transform: scale(1.22) rotate(-12deg);
 }
 .collection {
   border-top: 1.5px dashed rgba(35, 58, 50, 0.18);
@@ -2098,15 +2104,16 @@ p.hand-note {
 }
 @media (max-width: 760px) {
   #scroll-thread {
-    left: 7px;
-    top: 62px;
-    max-height: calc(100dvh - 82px);
-    opacity: 0.72;
+    left: 9px;
+    top: 102px;
+    max-height: calc(100dvh - 126px);
+    opacity: 0.9;
+    z-index: 45;
   }
   #scroll-thread img {
-    width: 17px;
-    left: -7.5px;
-    bottom: -14px;
+    width: 22px;
+    left: -10px;
+    bottom: -18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2307,7 +2314,6 @@ p.hand-note {
   .pillar-card.is-flipped .pillar-inner { transform: none; }
   .pillar-card.is-flipped .pillar-front { display: none; }
   .pillar-card.is-flipped .pillar-back { transform: none; }
-  .fern-drift-leaf { display: none; }
 }
 </style>
 </head>
@@ -3196,10 +3202,6 @@ function isPageMediaPlaying() {
   return false;
 }
 
-function shouldMuteSfxForMobileMedia() {
-  return isMobileAudioDevice && isPageMediaPlaying();
-}
-
 let audioDuckTimer = null;
 function duckBackgroundAudio(durationMs = 1550) {
   if (isMobileAudioDevice) return;
@@ -3215,11 +3217,24 @@ function duckBackgroundAudio(durationMs = 1550) {
 
 let mapBubbleTimer = null;
 let kiaOraTimer = null;
+let speechResumeTimer = null;
 
 function speakKiaOra() {
-  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
+  if (sfxMuted) return;
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
   try {
+    const activeMedia = Array.from(document.querySelectorAll("audio, video")).filter(
+      (el) => !el.paused && !el.ended
+    );
+    const resumePausedMedia = () => {
+      clearTimeout(speechResumeTimer);
+      activeMedia.forEach((el) => {
+        if (el.paused && !el.ended) {
+          el.play().catch(() => {});
+        }
+      });
+    };
+
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance("Kia Ora!");
     const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
@@ -3231,6 +3246,12 @@ function speakKiaOra() {
     utter.rate = 0.96;
     utter.pitch = 1.22;
     utter.volume = 0.9;
+    if (activeMedia.length) {
+      utter.onend = resumePausedMedia;
+      utter.onerror = resumePausedMedia;
+      clearTimeout(speechResumeTimer);
+      speechResumeTimer = setTimeout(resumePausedMedia, 1450);
+    }
     window.speechSynthesis.speak(utter);
   } catch {}
 }
@@ -3246,7 +3267,7 @@ function greetFromCity(index) {
     mapTravelerSheep.classList.remove("is-saying");
   }, 2400);
 
-  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
+  if (sfxMuted) return;
   duckBackgroundAudio(1600);
   playSheepBaa((index - 1) * 14);
   clearTimeout(kiaOraTimer);
@@ -3306,7 +3327,7 @@ function ensureAudioCtx() {
 }
 
 function playWoolChime(freq = 587.33) {
-  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
+  if (sfxMuted) return;
   const ctx = ensureAudioCtx();
   if (!ctx) return;
   try {
@@ -3327,7 +3348,7 @@ function playWoolChime(freq = 587.33) {
 
 let baaVariant = 0;
 function playSheepBaa(pitchOffset = 0) {
-  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
+  if (sfxMuted) return;
   const ctx = ensureAudioCtx();
   if (!ctx) return;
   try {
@@ -3956,6 +3977,14 @@ copyEmailBtn.addEventListener("click", async () => {
 });
 
 const scrollThread = document.getElementById("scroll-thread");
+const scrollThreadLeaf = scrollThread ? scrollThread.querySelector("img") : null;
+if (scrollThreadLeaf) {
+  scrollThreadLeaf.addEventListener("click", (e) => {
+    e.stopPropagation();
+    spawnFernLeaves(8);
+    playWoolChime(659.25);
+  });
+}
 function updateScrollThread() {
   if (!scrollThread) return;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -3975,7 +4004,6 @@ updateScrollThread();
 
 // --- 8. About Studio Enhancements, Live NZ Clock & Easter Eggs ---
 function spawnFernLeaves(count = 8) {
-  if (reducedMotion.matches) return;
   const tones = ["#233a32", "#3d7a53", "#934d3b", "#647f63"];
   for (let i = 0; i < count; i++) {
     const leaf = document.createElement("span");
