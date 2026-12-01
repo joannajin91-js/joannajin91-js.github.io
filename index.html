@@ -3181,8 +3181,24 @@ if (sfxToggleBtn) {
   });
 }
 
+const isMobileAudioDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+function isPageMediaPlaying() {
+  const els = document.querySelectorAll("audio, video");
+  for (const el of els) {
+    if (!el.paused && !el.ended && el.currentTime > 0) return true;
+  }
+  return false;
+}
+
+function shouldMuteSfxForMobileMedia() {
+  return isMobileAudioDevice && isPageMediaPlaying();
+}
+
 let audioDuckTimer = null;
 function duckBackgroundAudio(durationMs = 1550) {
+  if (isMobileAudioDevice) return;
   if (typeof audio === "undefined" || !audio || audio.paused) return;
   try {
     audio.volume = 0.22;
@@ -3197,7 +3213,7 @@ let mapBubbleTimer = null;
 let kiaOraTimer = null;
 
 function speakKiaOra() {
-  if (sfxMuted) return;
+  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
   try {
     window.speechSynthesis.cancel();
@@ -3226,7 +3242,8 @@ function greetFromCity(index) {
     mapTravelerSheep.classList.remove("is-saying");
   }, 2400);
 
-  if (!sfxMuted) duckBackgroundAudio(1600);
+  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
+  duckBackgroundAudio(1600);
   playSheepBaa((index - 1) * 14);
   clearTimeout(kiaOraTimer);
   kiaOraTimer = setTimeout(() => {
@@ -3274,7 +3291,7 @@ let chimeCtx = null;
 function ensureAudioCtx() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
-  if (navigator.audioSession) {
+  if (navigator.audioSession && !isPageMediaPlaying()) {
     try { navigator.audioSession.type = "playback"; } catch {}
   }
   if (!chimeCtx) chimeCtx = new Ctx();
@@ -3284,17 +3301,8 @@ function ensureAudioCtx() {
   return chimeCtx;
 }
 
-// Pre-unlock Web Audio on first touch/click for iOS Safari
-function unlockAudioOnce() {
-  ensureAudioCtx();
-  window.removeEventListener("touchstart", unlockAudioOnce, true);
-  window.removeEventListener("pointerdown", unlockAudioOnce, true);
-}
-window.addEventListener("touchstart", unlockAudioOnce, { capture: true, passive: true });
-window.addEventListener("pointerdown", unlockAudioOnce, { capture: true, passive: true });
-
 function playWoolChime(freq = 587.33) {
-  if (sfxMuted) return;
+  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
   const ctx = ensureAudioCtx();
   if (!ctx) return;
   try {
@@ -3315,7 +3323,7 @@ function playWoolChime(freq = 587.33) {
 
 let baaVariant = 0;
 function playSheepBaa(pitchOffset = 0) {
-  if (sfxMuted) return;
+  if (sfxMuted || shouldMuteSfxForMobileMedia()) return;
   const ctx = ensureAudioCtx();
   if (!ctx) return;
   try {
