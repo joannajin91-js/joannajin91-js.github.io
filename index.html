@@ -1986,12 +1986,12 @@ body::before { opacity: 0.12; }
 
 @media (max-width: 860px) {
   .journey-stage { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); }
-  .postcard { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
-  .postcard-stage { max-height: 290px; padding: 20px 20px 8px; }
+  .postcard { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .postcard-stage { height: auto; max-height: none; padding: 20px 20px 10px; }
   .auckland-slider-box,
   .rotorua-slider-box,
   .wanaka-slider-box,
-  .queenstown-slider-box { width: auto; height: 100%; max-width: 100%; }
+  .queenstown-slider-box { width: min(100%, 340px); height: auto; max-height: none; }
 }
 
 @media (max-width: 640px) {
@@ -2002,7 +2002,11 @@ body::before { opacity: 0.12; }
   .navlinks { column-gap: 10px; row-gap: 4px; }
   .journey-stage { grid-template-columns: minmax(0, 1fr); }
   .postcard { grid-row: 1; }
-  .postcard-stage { aspect-ratio: 4 / 3; max-height: 250px; height: auto; padding: 14px; }
+  .postcard-stage { aspect-ratio: auto; max-height: none; height: auto; padding: 16px; }
+  .auckland-slider-box,
+  .rotorua-slider-box,
+  .wanaka-slider-box,
+  .queenstown-slider-box { width: min(100%, 300px); height: auto; }
   .postcard h3 { margin-block: 5px 8px; }
   .nz-map-card { width: min(100%, 330px); justify-self: center; }
   .city { font-size: clamp(11px, 3.3vw, 14px); padding-inline: 2px; }
