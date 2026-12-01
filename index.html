@@ -1740,9 +1740,6 @@ button:focus-visible, a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sheep-svg, .sheep-eyelid, .record.is-playing, .real-magnet.is-nudged, .map-traveler-sheep.is-traveling img { animation: none; }
-  .map-traveler-sheep { transition: none; }
-  .sheep-spark { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -1948,14 +1945,6 @@ body::before { opacity: 0.12; }
 @keyframes queenstownGliderSoar {
   0%, 100% { transform: translate3d(-4.2%, 1.2%, 0) rotate(1.6deg); }
   50%      { transform: translate3d(4.0%, 0.6%, 0) rotate(-1.6deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .postcard-stage .auckland-boat-img,
-  .postcard-stage .rotorua-sheep-img,
-  .postcard-stage .rotorua-cow-img,
-  .postcard-stage .rotorua-kiwi-img,
-  .postcard-stage .wanaka-plane-img,
-  .postcard-stage .queenstown-glider-img { animation: none; }
 }
 .postcard figcaption { min-width: 0; padding: clamp(19px, 3vw, 39px); }
 .postcard h3 {
@@ -3553,9 +3542,12 @@ realMagnets.forEach((el, index) => {
     if (!down) return;
     down = false;
     magnetHasInteracted = true;
-    choose(index);
+    choose(index, { fromUser: !moved });
     focusMagnet(index, !moved);
-    playWoolChime(moved ? 493.88 : 587.33);
+    if (moved) playWoolChime(493.88);
+  });
+  el.addEventListener("pointercancel", () => {
+    down = false;
   });
 
   el.addEventListener("dblclick", (event) => {
