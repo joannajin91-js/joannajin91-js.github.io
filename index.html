@@ -1564,6 +1564,77 @@ h1 em { font-style: italic; color: #f2d9c2; }
 .hello-mailto:hover {
   color: #ffffff;
 }
+.hello-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.hello-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 204, 160, 0.34);
+  background: rgba(247, 242, 233, 0.08);
+  color: #f4e6d2;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.hello-share-btn:hover {
+  background: rgba(244, 204, 160, 0.18);
+  border-color: rgba(244, 204, 160, 0.72);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.footer-share-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.footer-share-link:hover {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.share-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.share-card-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--cream);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.share-card-dl:hover {
+  background: var(--clay);
+  transform: translateY(-1px);
+}
+.share-card-tip {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
 
 /* Footer */
 footer {
@@ -2983,6 +3054,10 @@ p.hand-note {
     <div class="hello-actions">
       <button type="button" class="hello-email-btn" id="copy-email-btn" data-cursor-en="Copy" data-cursor-zh="复制" aria-label="Copy email address fernlinenz@gmail.com" data-en-label="Copy email address fernlinenz@gmail.com" data-zh-label="复制邮箱 fernlinenz@gmail.com">fernlinenz@gmail.com</button>
       <a class="hello-mailto" href="mailto:fernlinenz@gmail.com" data-en="Or open your email app" data-zh="或者直接打开邮件应用">Or open your email app</a>
+      <div class="hello-share-row">
+        <button type="button" class="hello-share-btn" id="share-site-btn" data-cursor-en="Share" data-cursor-zh="分享" data-en="Share studio ↗" data-zh="分享主页 ↗">Share studio ↗</button>
+        <button type="button" class="hello-share-btn" id="share-card-btn" data-cursor-en="QR Card" data-cursor-zh="名片" data-en="Studio QR card" data-zh="保存分享名片">Studio QR card</button>
+      </div>
     </div>
     <img class="hello-fern" src="images/fernline-fern.png" alt="" aria-hidden="true">
   </section>
@@ -2998,6 +3073,7 @@ p.hand-note {
       </div>
     </div>
     <div class="footer-links">
+      <button type="button" class="footer-share-link" id="footer-share-btn" data-en="Share ↗" data-zh="分享主页 ↗">Share ↗</button>
       <a href="https://github.com/joannajin91-js" target="_blank" rel="noopener">GitHub (@joannajin91-js)</a>
       <a href="toolbox.html" data-en="Creative Toolbox →" data-zh="创作百宝箱 →">创作百宝箱 →</a>
       <a href="#top" data-en="Back to top ↑" data-zh="回到顶部 ↑">Back to top ↑</a>
@@ -3997,6 +4073,92 @@ copyEmailBtn.addEventListener("click", async () => {
     copyEmailBtn.textContent = email;
   }, 2200);
 });
+
+const shareSiteBtn = document.getElementById("share-site-btn");
+const footerShareBtn = document.getElementById("footer-share-btn");
+const shareCardBtn = document.getElementById("share-card-btn");
+let shareResetTimer = null;
+
+async function copyTextFallback(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const tmp = document.createElement("textarea");
+    tmp.value = text;
+    tmp.setAttribute("readonly", "");
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.append(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    tmp.remove();
+  }
+}
+
+async function handleShareStudio(triggerBtn) {
+  const url = "https://joannajin91-js.github.io/";
+  const title = "Fernline Studio";
+  const text = language === "zh"
+    ? "源自新西兰奥克兰的独立设计工作室：手工羊毛毡、旅途冰箱贴、原创短片与黑胶音乐。"
+    : "Independent design studio in Auckland, New Zealand — needle-felted wool, NZ magnets, original films & vinyl.";
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url });
+      playWoolChime(659.25);
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+
+  await copyTextFallback(url);
+  playWoolChime(659.25);
+  if (triggerBtn) {
+    const restoreText = triggerBtn.dataset[language] || triggerBtn.textContent;
+    triggerBtn.textContent = language === "zh" ? "链接已复制 ✓" : "Link copied ✓";
+    clearTimeout(shareResetTimer);
+    shareResetTimer = setTimeout(() => {
+      triggerBtn.textContent = triggerBtn.dataset[language] || restoreText;
+    }, 2200);
+  }
+}
+
+if (shareSiteBtn) shareSiteBtn.addEventListener("click", () => handleShareStudio(shareSiteBtn));
+if (footerShareBtn) footerShareBtn.addEventListener("click", () => handleShareStudio(footerShareBtn));
+
+if (shareCardBtn) {
+  shareCardBtn.addEventListener("click", () => {
+    const img = document.createElement("img");
+    img.src = "images/fernline-share-card.png";
+    img.alt = language === "zh" ? "Fernline Studio 分享名片与二维码" : "Fernline Studio QR share card";
+    img.style.maxHeight = "72vh";
+
+    const wrap = document.createElement("div");
+    wrap.style.display = "flex";
+    wrap.style.flexDirection = "column";
+    wrap.style.alignItems = "center";
+    wrap.append(img);
+
+    const actions = document.createElement("div");
+    actions.className = "share-card-actions";
+    const dl = document.createElement("a");
+    dl.className = "share-card-dl";
+    dl.href = "images/fernline-share-card.png";
+    dl.download = "fernline-studio-card.png";
+    dl.textContent = language === "zh" ? "下载名片图 ↓" : "Download card ↓";
+
+    const tip = document.createElement("p");
+    tip.className = "share-card-tip";
+    tip.textContent = language === "zh" ? "手机可长按图片保存或直接发给好友" : "Long-press image on mobile to save or share";
+
+    actions.append(dl, tip);
+    wrap.append(actions);
+
+    showMedia(language === "zh" ? "Fernline Studio · 分享名片" : "Fernline Studio · QR Share Card", wrap);
+    playWoolChime(587.33);
+  });
+}
 
 const scrollThread = document.getElementById("scroll-thread");
 const scrollThreadLeaf = scrollThread ? scrollThread.querySelector("img") : null;
