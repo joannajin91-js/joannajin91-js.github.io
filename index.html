@@ -2098,6 +2098,272 @@ p.hand-note {
 @media (prefers-reduced-motion: reduce) {
   #scroll-thread { transition: none; }
 }
+
+/* Blueprint / Stitch Grid Easter Egg */
+.grid-toggle {
+  width: 34px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--forest);
+  font-size: 13px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.grid-toggle:hover {
+  border-color: var(--forest);
+  background: rgba(36, 51, 41, 0.06);
+}
+.grid-toggle[aria-pressed="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+
+body.is-blueprint::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 34;
+  background-image:
+    linear-gradient(to right, rgba(35, 58, 50, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 58, 50, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+body.is-blueprint .shell,
+body.is-blueprint .hero,
+body.is-blueprint section[id] {
+  position: relative;
+  outline: 1px dashed rgba(147, 77, 59, 0.34);
+  outline-offset: 6px;
+}
+.blueprint-badge {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(35, 58, 50, 0.9);
+  color: #f8f4ea;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 25;
+}
+body.is-blueprint .blueprint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+#magnets .blueprint-badge {
+  background: rgba(248, 244, 234, 0.92);
+  color: var(--forest);
+}
+
+/* About Fernline Studio — Narrative, Live Status & Tactile Pillar Cards */
+.about-story-copy p + p {
+  margin-top: 13px;
+}
+.about-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.nz-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(35, 58, 50, 0.16);
+  background: var(--cream-soft);
+  color: var(--forest);
+  font-size: 12.5px;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.nz-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3d7a53;
+  box-shadow: 0 0 0 3px rgba(61, 122, 83, 0.18);
+  flex-shrink: 0;
+}
+.nz-status-pill.is-night .nz-status-dot {
+  background: #c68b45;
+  box-shadow: 0 0 0 3px rgba(198, 139, 69, 0.2);
+}
+.breeze-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px dashed rgba(147, 77, 59, 0.45);
+  background: transparent;
+  color: var(--clay);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.breeze-btn:hover {
+  background: rgba(147, 77, 59, 0.08);
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+.studio-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 36px;
+}
+.pillar-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 210px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1100px;
+}
+.pillar-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pillar-card.is-flipped .pillar-inner {
+  transform: rotateY(180deg);
+}
+.pillar-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 22px 18px;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.pillar-front {
+  background: var(--cream-soft);
+  border: 1px solid rgba(35, 58, 50, 0.12);
+  box-shadow: 0 10px 26px rgba(32, 43, 32, 0.04);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.pillar-card:hover .pillar-front {
+  border-color: rgba(147, 77, 59, 0.45);
+}
+.pillar-back {
+  background: var(--forest);
+  color: var(--cream);
+  border: 1px solid rgba(247, 242, 233, 0.16);
+  transform: rotateY(180deg);
+}
+.pillar-index {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--clay);
+  font-weight: 700;
+}
+.pillar-back .pillar-index {
+  color: #f4cca0;
+}
+.pillar-title {
+  margin: 8px 0 6px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--forest);
+}
+.pillar-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.pillar-note {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+.pillar-hint {
+  margin-top: 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+  font-weight: 650;
+}
+.pillar-back .pillar-hint {
+  color: #f4cca0;
+}
+
+/* Drifting SVG Fern Leaves Easter Egg */
+.fern-drift-leaf {
+  position: fixed;
+  top: -36px;
+  z-index: 95;
+  pointer-events: none;
+  color: var(--forest);
+  opacity: 0.85;
+  animation: fernDrift var(--dur, 3.6s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes fernDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(var(--dx, 60px), 105vh, 0) rotate(var(--rot, 240deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .studio-pillars {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .pillar-card,
+  .pillar-inner {
+    min-height: 185px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-inner { transition: none; }
+  .pillar-card.is-flipped .pillar-inner { transform: none; }
+  .pillar-card.is-flipped .pillar-front { display: none; }
+  .pillar-card.is-flipped .pillar-back { transform: none; }
+  .fern-drift-leaf { display: none; }
+}
 </style>
 </head>
 <body>
@@ -2119,6 +2385,7 @@ p.hand-note {
         <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
       </div>
       <div class="nav-tools">
+        <button type="button" class="grid-toggle" id="grid-toggle" aria-pressed="false" aria-label="Toggle studio stitch grid" data-en-label="Toggle studio stitch grid" data-zh-label="切换设计师缝线网格" title="Studio stitch grid">#</button>
         <button type="button" class="sfx-toggle" id="sfx-toggle" aria-pressed="false" aria-label="Mute interactive sounds" data-en-label="Mute interactive sounds" data-zh-label="静音互动音效" title="Sound effects">♪</button>
         <div class="language" role="group" aria-label="Language" data-en-label="Language" data-zh-label="语言">
           <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -2653,15 +2920,25 @@ p.hand-note {
   <!-- 4. About Fernline Studio -->
   <section class="shell collection about reveal" id="story">
     <div class="about-grid">
-      <div>
+      <div class="about-story-copy">
         <p class="kicker" data-en="About Fernline Studio" data-zh="关于 Fernline Studio">About Fernline Studio</p>
         <h2 class="collection-heading" data-en="Made by hand, one at a time." data-zh="一针一线，慢慢做。">Made by hand, one at a time.</h2>
-        <p data-en="Fern is the plant. Line is the thread. A frond unfurls a little at a time. A thread passes through, stitch by stitch." data-zh="Fern 是蕨叶，Line 是线。蕨叶一点点舒展，线一针针穿过。">
-          Fern is the plant. Line is the thread. A frond unfurls a little at a time. A thread passes through, stitch by stitch.
+        <p data-en="Fern is the plant. Line is the thread. A frond unfurls a little at a time; a thread passes through, stitch by stitch." data-zh="Fern 是蕨叶，Line 是线。蕨叶一点点舒展，线一针针穿过。">
+          Fern is the plant. Line is the thread. A frond unfurls a little at a time; a thread passes through, stitch by stitch.
         </p>
-        <p data-en="I’m Joanna, a designer based in New Zealand. I make needle-felted characters by hand. A small idea can slowly grow into a world you can see, hear and feel." data-zh="我是 Joanna，一名在新西兰创作的设计师。我一针一针做出羊毛毡角色，也让一个小念头，慢慢做成一个可以看见、听见、感受到的小世界。">
-          I’m Joanna, a designer based in New Zealand. I make needle-felted characters by hand. A small idea can slowly grow into a world you can see, hear and feel.
+        <p data-en="Fernline Studio is my independent creative corner in Auckland, Aotearoa — where slow wool craft meets playful digital storytelling. I’m Joanna, a designer and maker who believes good work doesn’t have to shout to be memorable." data-zh="Fernline Studio 是我在新西兰奥克兰的独立创作角落——把慢节奏的手工羊毛毡，与充满玩心的数字叙事放在同一个世界里。我是 Joanna，一名相信“好作品不必喧哗”的设计师与创作者。">
+          Fernline Studio is my independent creative corner in Auckland, Aotearoa — where slow wool craft meets playful digital storytelling. I’m Joanna, a designer and maker who believes good work doesn’t have to shout to be memorable.
         </p>
+        <p data-en="Whether I’m sculpting a tiny kiwi with a felting needle, mapping a four-stop New Zealand road trip onto souvenir magnets, or scoring an AI short film on a rainy afternoon, everything here starts the same way: with tactile curiosity, unhurried detail, and a quiet little wink." data-zh="无论是用戳针一针针塑造戴着眼镜的奇异鸟、把新西兰四站旅程画成冰箱贴，还是在奥克兰的雨天里为短片谱一首曲子——这里的一切都从同一个念头出发：保持触手可及的好奇心、不慌不忙的细节，以及一点会心一笑的俏皮。">
+          Whether I’m sculpting a tiny kiwi with a felting needle, mapping a four-stop New Zealand road trip onto souvenir magnets, or scoring an AI short film on a rainy afternoon, everything here starts the same way: with tactile curiosity, unhurried detail, and a quiet little wink.
+        </p>
+        <div class="about-meta-bar">
+          <div class="nz-status-pill" id="nz-studio-status" aria-live="polite">
+            <span class="nz-status-dot" aria-hidden="true"></span>
+            <span id="nz-status-text">Auckland, NZ · Studio open</span>
+          </div>
+          <button type="button" class="breeze-btn" id="fern-breeze-btn" data-cursor-en="Breeze" data-cursor-zh="微风" data-en="Send a little NZ breeze 🌿" data-zh="吹来一阵新西兰微风 🌿">Send a little NZ breeze 🌿</button>
+        </div>
         <p class="hand-note" data-en="Auckland, New Zealand · Wool · Time · A Little Heart" data-zh="新西兰奥克兰 · 羊毛 · 时间 · 一点偏心">Auckland, New Zealand · Wool · Time · A Little Heart</p>
       </div>
 
@@ -2673,6 +2950,68 @@ p.hand-note {
         <figcaption data-en="Studio Diary · 27 seconds" data-zh="工作室手记 · 27 秒">Studio Diary · 27 seconds</figcaption>
         <p class="hand-note" data-en="27 seconds in my sunny corner ~" data-zh="阳光里的小小工作室日常 ~">27 seconds in my sunny corner ~</p>
       </figure>
+    </div>
+
+    <div class="studio-pillars" aria-label="Studio principles" data-en-label="Studio principles" data-zh-label="工作室创作信条">
+      <button type="button" class="pillar-card" aria-pressed="false" data-cursor-en="Flip" data-cursor-zh="翻面">
+        <span class="pillar-inner">
+          <span class="pillar-face pillar-front">
+            <span>
+              <span class="pillar-index">01 · CRAFT</span>
+              <span class="pillar-title" style="display:block;" data-en="Tactile First" data-zh="触感优先">Tactile First</span>
+              <span class="pillar-text" style="display:block;" data-en="Paper grain, stitch marks, and warm wood — digital spaces can feel physical too." data-zh="纸张肌理、针脚痕迹与温润木纹——数字页面也可以有手作的温度。">Paper grain, stitch marks, and warm wood — digital spaces can feel physical too.</span>
+            </span>
+            <span class="pillar-hint" data-en="Tap for studio note ↻" data-zh="轻点翻看笔记 ↻">Tap for studio note ↻</span>
+          </span>
+          <span class="pillar-face pillar-back">
+            <span>
+              <span class="pillar-index" data-en="STUDIO NOTE · 01" data-zh="工作室笔记 · 01">STUDIO NOTE · 01</span>
+              <span class="pillar-note" style="display:block;" data-en="“Even on a glass screen, I want everything to feel like wool, paper, and quiet afternoon sun.”" data-zh="“哪怕隔着玻璃屏幕，我也希望一切摸起来像羊毛、纸张与午后阳光。”">“Even on a glass screen, I want everything to feel like wool, paper, and quiet afternoon sun.”</span>
+            </span>
+            <span class="pillar-hint" data-en="Tap to flip back ↺" data-zh="轻点翻回正面 ↺">Tap to flip back ↺</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="pillar-card" aria-pressed="false" data-cursor-en="Flip" data-cursor-zh="翻面">
+        <span class="pillar-inner">
+          <span class="pillar-face pillar-front">
+            <span>
+              <span class="pillar-index">02 · PLAY</span>
+              <span class="pillar-title" style="display:block;" data-en="A Little Wild" data-zh="一点野趣">A Little Wild</span>
+              <span class="pillar-text" style="display:block;" data-en="Hidden sheep glasses, draggable magnets, and subtle chimes turn scrolling into play." data-zh="能戴眼镜的小羊、可拖拽的冰箱贴、轻响的音效，让浏览变成一场探索。">Hidden sheep glasses, draggable magnets, and subtle chimes turn scrolling into play.</span>
+            </span>
+            <span class="pillar-hint" data-en="Tap for studio note ↻" data-zh="轻点翻看笔记 ↻">Tap for studio note ↻</span>
+          </span>
+          <span class="pillar-face pillar-back">
+            <span>
+              <span class="pillar-index" data-en="STUDIO NOTE · 02" data-zh="工作室笔记 · 02">STUDIO NOTE · 02</span>
+              <span class="pillar-note" style="display:block;" data-en="“Serious about craft, never too serious about ourselves. Yes, the kiwi wears sunglasses.”" data-zh="“对待手艺很认真，对待自己不必太严肃——没错，奇异鸟就是要戴墨镜。”">“Serious about craft, never too serious about ourselves. Yes, the kiwi wears sunglasses.”</span>
+            </span>
+            <span class="pillar-hint" data-en="Tap to flip back ↺" data-zh="轻点翻回正面 ↺">Tap to flip back ↺</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="pillar-card" aria-pressed="false" data-cursor-en="Flip" data-cursor-zh="翻面">
+        <span class="pillar-inner">
+          <span class="pillar-face pillar-front">
+            <span>
+              <span class="pillar-index">03 · PLACE</span>
+              <span class="pillar-title" style="display:block;" data-en="Made in Aotearoa" data-zh="源自新西兰">Made in Aotearoa</span>
+              <span class="pillar-text" style="display:block;" data-en="Rooted in Auckland’s rhythm — unhurried mornings, native ferns, and real road trips." data-zh="长在新西兰的节奏里——不紧不慢的清晨、银蕨叶与真实的南北岛旅途。">Rooted in Auckland’s rhythm — unhurried mornings, native ferns, and real road trips.</span>
+            </span>
+            <span class="pillar-hint" data-en="Tap for studio note ↻" data-zh="轻点翻看笔记 ↻">Tap for studio note ↻</span>
+          </span>
+          <span class="pillar-face pillar-back">
+            <span>
+              <span class="pillar-index" data-en="STUDIO NOTE · 03" data-zh="工作室笔记 · 03">STUDIO NOTE · 03</span>
+              <span class="pillar-note" style="display:block;" data-en="“Fueled by Auckland flat whites, coastal walks, and the occasional late-night CSS tweak.”" data-zh="“靠奥克兰的澳白咖啡、海边散步，以及偶尔深夜的几行代码灵感供电。”">“Fueled by Auckland flat whites, coastal walks, and the occasional late-night CSS tweak.”</span>
+            </span>
+            <span class="pillar-hint" data-en="Tap to flip back ↺" data-zh="轻点翻回正面 ↺">Tap to flip back ↺</span>
+          </span>
+        </span>
+      </button>
     </div>
 
     <details class="care">
@@ -3142,12 +3481,22 @@ function playSheepBaa(pitchOffset = 0) {
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+let sheepPetCount = 0;
+
 function petSheep() {
+  sheepPetCount += 1;
   sheepBtn.classList.remove("is-hopping");
   void sheepBtn.offsetWidth;
   sheepBtn.classList.add("is-hopping");
-  sheepLineIdx = (sheepLineIdx + 1) % sheepLines[language].length;
-  sheepSpeech.textContent = sheepLines[language][sheepLineIdx];
+  if (sheepPetCount % 3 === 0) {
+    sheepSpeech.textContent = language === "zh"
+      ? "“秘密彩蛋！蕨叶与缝线在奥克兰轻轻摇曳~ 🌿”"
+      : "“Secret unlocked! Fern fronds & wool threads in Auckland~ 🌿”";
+    if (typeof spawnFernLeaves === "function") spawnFernLeaves(8);
+  } else {
+    sheepLineIdx = (sheepLineIdx + 1) % sheepLines[language].length;
+    sheepSpeech.textContent = sheepLines[language][sheepLineIdx];
+  }
 
   if (!reducedMotion.matches) {
     for (let i = 0; i < 2; i++) {
@@ -3282,6 +3631,8 @@ function setLanguage(value) {
   updateAudioPlayButton();
   updateTrackStates();
   syncSfxButton();
+  if (typeof syncGridButton === "function") syncGridButton();
+  if (typeof updateNzStudioStatus === "function") updateNzStudioStatus();
 }
 languageButtons.forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.language)));
 
@@ -3373,6 +3724,8 @@ audio.addEventListener("play", () => {
   updateAudioPlayButton();
   updateTrackStates();
   syncSfxButton();
+  if (typeof syncGridButton === "function") syncGridButton();
+  if (typeof updateNzStudioStatus === "function") updateNzStudioStatus();
 });
 audio.addEventListener("pause", () => {
   record.classList.remove("is-playing");
@@ -3380,6 +3733,8 @@ audio.addEventListener("pause", () => {
   updateAudioPlayButton();
   updateTrackStates();
   syncSfxButton();
+  if (typeof syncGridButton === "function") syncGridButton();
+  if (typeof updateNzStudioStatus === "function") updateNzStudioStatus();
 });
 audio.addEventListener("ended", () => {
   selectTrack((activeTrack + 1) % tracks.length, true);
@@ -3656,6 +4011,126 @@ window.addEventListener("resize", () => {
   fitPostcardHeading();
 }, { passive: true });
 updateScrollThread();
+
+// --- 8. About Studio Enhancements, Live NZ Clock & Easter Eggs ---
+function spawnFernLeaves(count = 8) {
+  if (reducedMotion.matches) return;
+  const tones = ["#233a32", "#3d7a53", "#934d3b", "#647f63"];
+  for (let i = 0; i < count; i++) {
+    const leaf = document.createElement("span");
+    leaf.className = "fern-drift-leaf";
+    leaf.setAttribute("aria-hidden", "true");
+    leaf.style.left = `${6 + Math.random() * 88}vw`;
+    leaf.style.color = tones[i % tones.length];
+    leaf.style.setProperty("--dur", `${(2.8 + Math.random() * 1.6).toFixed(2)}s`);
+    leaf.style.setProperty("--dx", `${Math.round((Math.random() - 0.5) * 140)}px`);
+    leaf.style.setProperty("--rot", `${Math.round(140 + Math.random() * 260)}deg`);
+    leaf.style.animationDelay = `${(i * 0.08).toFixed(2)}s`;
+    leaf.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4"/><path d="M12 16c-3-1.5-5-3.5-5.5-6"/><path d="M12 12c-2.5-1.2-4-2.8-4.4-4.8"/><path d="M12 16c3-1.5 5-3.5 5.5-6"/><path d="M12 12c2.5-1.2 4-2.8 4.4-4.8"/><path d="M12 7.5c1.6-.9 2.4-2 2.4-3.2a2.4 2.4 0 0 0-4.8 0"/></svg>`;
+    document.body.append(leaf);
+    setTimeout(() => leaf.remove(), 4800);
+  }
+}
+
+const nzStatusPill = document.getElementById("nz-studio-status");
+const nzStatusText = document.getElementById("nz-status-text");
+function updateNzStudioStatus() {
+  if (!nzStatusPill || !nzStatusText) return;
+  const now = new Date();
+  let timeStr = "";
+  let hour = 12;
+  try {
+    timeStr = new Intl.DateTimeFormat("en-NZ", {
+      timeZone: "Pacific/Auckland",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+      timeZoneName: "short"
+    }).format(now);
+    const hourPart = new Intl.DateTimeFormat("en-NZ", {
+      timeZone: "Pacific/Auckland",
+      hour: "numeric",
+      hour12: false
+    }).format(now);
+    hour = parseInt(hourPart, 10);
+  } catch {
+    timeStr = "NZST";
+  }
+
+  const isNight = hour >= 22 || hour < 6;
+  nzStatusPill.classList.toggle("is-night", isNight);
+
+  const chinese = language === "zh";
+  let mood = "";
+  if (hour >= 6 && hour < 12) {
+    mood = chinese ? "早茶与画稿中" : "Morning flat white & sketching";
+  } else if (hour >= 12 && hour < 18) {
+    mood = chinese ? "工作室创作中" : "In the studio · felting & designing";
+  } else if (hour >= 18 && hour < 22) {
+    mood = chinese ? "听着黑胶打磨细节" : "Evening studio · spinning a record";
+  } else {
+    mood = chinese ? "夜深了，信箱常开" : "Studio resting · mailbox open";
+  }
+  nzStatusText.textContent = chinese
+    ? `奥克兰 ${timeStr} · ${mood}`
+    : `Auckland ${timeStr} · ${mood}`;
+}
+updateNzStudioStatus();
+setInterval(updateNzStudioStatus, 30000);
+
+document.querySelectorAll(".pillar-card").forEach((cardBtn, idx) => {
+  cardBtn.addEventListener("click", () => {
+    const flipped = cardBtn.classList.toggle("is-flipped");
+    cardBtn.setAttribute("aria-pressed", String(flipped));
+    playWoolChime(flipped ? 587.33 + idx * 65 : 440);
+  });
+});
+
+const fernBreezeBtn = document.getElementById("fern-breeze-btn");
+if (fernBreezeBtn) {
+  fernBreezeBtn.addEventListener("click", () => {
+    spawnFernLeaves(10);
+    playWoolChime(659.25);
+  });
+}
+
+const gridToggleBtn = document.getElementById("grid-toggle");
+const blueprintSections = [
+  { el: document.querySelector(".hero"), tag: "HERO · WOOL & PIXELS" },
+  { el: document.getElementById("felt"), tag: "#FELT · NEEDLE-CRAFT" },
+  { el: document.getElementById("magnets"), tag: "#MAGNETS · NZ ROUTE" },
+  { el: document.getElementById("ai-lab"), tag: "#AI-LAB · SOUND & FILM" },
+  { el: document.getElementById("story"), tag: "#STORY · ABOUT STUDIO" },
+  { el: document.getElementById("contact"), tag: "#CONTACT · MAILBOX" }
+];
+blueprintSections.forEach(({ el, tag }) => {
+  if (!el || el.querySelector(".blueprint-badge")) return;
+  const badge = document.createElement("span");
+  badge.className = "blueprint-badge";
+  badge.setAttribute("aria-hidden", "true");
+  badge.textContent = tag;
+  el.append(badge);
+});
+
+let blueprintOn = false;
+function syncGridButton() {
+  if (!gridToggleBtn) return;
+  gridToggleBtn.setAttribute("aria-pressed", String(blueprintOn));
+  const label = language === "zh"
+    ? (blueprintOn ? "关闭设计师缝线网格" : "开启设计师缝线网格")
+    : (blueprintOn ? "Hide studio stitch grid" : "Show studio stitch grid");
+  gridToggleBtn.setAttribute("aria-label", label);
+  gridToggleBtn.title = label;
+}
+if (gridToggleBtn) {
+  gridToggleBtn.addEventListener("click", () => {
+    blueprintOn = !blueprintOn;
+    document.body.classList.toggle("is-blueprint", blueprintOn);
+    syncGridButton();
+    playWoolChime(blueprintOn ? 783.99 : 523.25);
+    if (blueprintOn) spawnFernLeaves(6);
+  });
+}
 
 setLanguage(language);
 </script>
