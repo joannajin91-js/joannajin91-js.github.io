@@ -3208,6 +3208,22 @@ let mapBubbleTimer = null;
 let kiaOraTimer = null;
 let speechResumeTimer = null;
 
+let cachedKiaOraVoice = null;
+function loadPreferredKiaOraVoice() {
+  if (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices || !voices.length) return cachedKiaOraVoice;
+  cachedKiaOraVoice = voices.find((v) => /en[-_]NZ/i.test(v.lang))
+    || voices.find((v) => /en[-_](AU|GB)/i.test(v.lang))
+    || voices.find((v) => /Samantha|Karen|Daniel|en/i.test(v.name || v.lang))
+    || null;
+  return cachedKiaOraVoice;
+}
+if ("speechSynthesis" in window) {
+  loadPreferredKiaOraVoice();
+  try { window.speechSynthesis.addEventListener("voiceschanged", loadPreferredKiaOraVoice); } catch {}
+}
+
 function speakKiaOra() {
   if (sfxMuted) return;
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
@@ -3224,22 +3240,21 @@ function speakKiaOra() {
       });
     };
 
-    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
     const utter = new SpeechSynthesisUtterance("Kia Ora!");
-    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const preferred = voices.find((v) => /en[-_]NZ/i.test(v.lang))
-      || voices.find((v) => /en[-_](AU|GB)/i.test(v.lang))
-      || voices.find((v) => /Samantha|Karen|Daniel|en/i.test(v.name || v.lang));
+    const preferred = cachedKiaOraVoice || loadPreferredKiaOraVoice();
     if (preferred) utter.voice = preferred;
     utter.lang = preferred?.lang || "en-NZ";
-    utter.rate = 0.96;
+    utter.rate = 0.98;
     utter.pitch = 1.22;
     utter.volume = 0.9;
     if (activeMedia.length) {
       utter.onend = resumePausedMedia;
       utter.onerror = resumePausedMedia;
       clearTimeout(speechResumeTimer);
-      speechResumeTimer = setTimeout(resumePausedMedia, 1450);
+      speechResumeTimer = setTimeout(resumePausedMedia, 1300);
     }
     window.speechSynthesis.speak(utter);
   } catch {}
@@ -3257,12 +3272,12 @@ function greetFromCity(index) {
   }, 2400);
 
   if (sfxMuted) return;
-  duckBackgroundAudio(1600);
+  duckBackgroundAudio(1400);
   playSheepBaa((index - 1) * 14);
   clearTimeout(kiaOraTimer);
   kiaOraTimer = setTimeout(() => {
     speakKiaOra();
-  }, 380);
+  }, 180);
 }
 
 // --- 2. Interactive Fernline Studio Sheep ---
@@ -3302,11 +3317,15 @@ window.addEventListener("mousemove", (e) => {
 });
 
 let chimeCtx = null;
+let audioSessionConfigured = false;
 function ensureAudioCtx() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
-  if (navigator.audioSession && !isPageMediaPlaying()) {
-    try { navigator.audioSession.type = "playback"; } catch {}
+  if (!audioSessionConfigured && navigator.audioSession) {
+    audioSessionConfigured = true;
+    if (!isPageMediaPlaying()) {
+      try { navigator.audioSession.type = "playback"; } catch {}
+    }
   }
   if (!chimeCtx) chimeCtx = new Ctx();
   if (chimeCtx.state === "suspended") {
@@ -3341,8 +3360,8 @@ function playSheepBaa(pitchOffset = 0) {
   const ctx = ensureAudioCtx();
   if (!ctx) return;
   try {
-    const now = ctx.currentTime + 0.015;
-    const dur = 0.46;
+    const now = ctx.currentTime + 0.004;
+    const dur = 0.44;
     const patterns = [
       { base: 278, peak: 312, end: 242, vib: 24 },
       { base: 294, peak: 326, end: 258, vib: 26 },
@@ -3665,7 +3684,10 @@ function selectTrack(index, autoplay = true) {
     audioTime.textContent = "0:00 / 0:00";
     highlightTrack(index);
   }
-  if (autoplay) audio.play().catch(() => {});
+  if (autoplay) {
+    ensureAudioCtx();
+    audio.play().catch(() => {});
+  }
 }
 
 tracks.forEach((item, index) => item.addEventListener("click", () => {
@@ -3675,14 +3697,22 @@ tracks.forEach((item, index) => item.addEventListener("click", () => {
 
 if (turntableDeck) {
   turntableDeck.addEventListener("click", () => {
-    if (audio.paused) audio.play().catch(() => {});
-    else audio.pause();
+    if (audio.paused) {
+      ensureAudioCtx();
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
   });
 }
 
 audioPlayBtn.addEventListener("click", () => {
-  if (audio.paused) audio.play().catch(() => {});
-  else audio.pause();
+  if (audio.paused) {
+    ensureAudioCtx();
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
 });
 
 audioNextBtn.addEventListener("click", () => {
