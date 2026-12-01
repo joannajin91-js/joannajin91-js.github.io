@@ -2093,79 +2093,20 @@ p.hand-note {
   font-weight: 700;
 }
 @media (max-width: 760px) {
-  #scroll-thread { display: none; }
+  #scroll-thread {
+    left: 7px;
+    top: 62px;
+    max-height: calc(100dvh - 82px);
+    opacity: 0.72;
+  }
+  #scroll-thread img {
+    width: 17px;
+    left: -7.5px;
+    bottom: -14px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   #scroll-thread { transition: none; }
-}
-
-/* Blueprint / Stitch Grid Easter Egg */
-.grid-toggle {
-  width: 34px;
-  height: 30px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--forest);
-  font-size: 13px;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.grid-toggle:hover {
-  border-color: var(--forest);
-  background: rgba(36, 51, 41, 0.06);
-}
-.grid-toggle[aria-pressed="true"] {
-  background: var(--forest);
-  border-color: var(--forest);
-  color: var(--cream);
-}
-
-body.is-blueprint::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 34;
-  background-image:
-    linear-gradient(to right, rgba(35, 58, 50, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(35, 58, 50, 0.08) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-body.is-blueprint .shell,
-body.is-blueprint .hero,
-body.is-blueprint section[id] {
-  position: relative;
-  outline: 1px dashed rgba(147, 77, 59, 0.34);
-  outline-offset: 6px;
-}
-.blueprint-badge {
-  display: none;
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(35, 58, 50, 0.9);
-  color: #f8f4ea;
-  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  pointer-events: none;
-  z-index: 25;
-}
-body.is-blueprint .blueprint-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-#magnets .blueprint-badge {
-  background: rgba(248, 244, 234, 0.92);
-  color: var(--forest);
 }
 
 /* About Fernline Studio — Narrative, Live Status & Tactile Pillar Cards */
@@ -2385,7 +2326,6 @@ body.is-blueprint .blueprint-badge {
         <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
       </div>
       <div class="nav-tools">
-        <button type="button" class="grid-toggle" id="grid-toggle" aria-pressed="false" aria-label="Toggle studio stitch grid" data-en-label="Toggle studio stitch grid" data-zh-label="切换设计师缝线网格" title="Studio stitch grid">#</button>
         <button type="button" class="sfx-toggle" id="sfx-toggle" aria-pressed="false" aria-label="Mute interactive sounds" data-en-label="Mute interactive sounds" data-zh-label="静音互动音效" title="Sound effects">♪</button>
         <div class="language" role="group" aria-label="Language" data-en-label="Language" data-zh-label="语言">
           <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
@@ -3631,7 +3571,6 @@ function setLanguage(value) {
   updateAudioPlayButton();
   updateTrackStates();
   syncSfxButton();
-  if (typeof syncGridButton === "function") syncGridButton();
   if (typeof updateNzStudioStatus === "function") updateNzStudioStatus();
 }
 languageButtons.forEach((b) => b.addEventListener("click", () => setLanguage(b.dataset.language)));
@@ -3724,7 +3663,6 @@ audio.addEventListener("play", () => {
   updateAudioPlayButton();
   updateTrackStates();
   syncSfxButton();
-  if (typeof syncGridButton === "function") syncGridButton();
   if (typeof updateNzStudioStatus === "function") updateNzStudioStatus();
 });
 audio.addEventListener("pause", () => {
@@ -3733,7 +3671,6 @@ audio.addEventListener("pause", () => {
   updateAudioPlayButton();
   updateTrackStates();
   syncSfxButton();
-  if (typeof syncGridButton === "function") syncGridButton();
   if (typeof updateNzStudioStatus === "function") updateNzStudioStatus();
 });
 audio.addEventListener("ended", () => {
@@ -4091,44 +4028,6 @@ if (fernBreezeBtn) {
   fernBreezeBtn.addEventListener("click", () => {
     spawnFernLeaves(10);
     playWoolChime(659.25);
-  });
-}
-
-const gridToggleBtn = document.getElementById("grid-toggle");
-const blueprintSections = [
-  { el: document.querySelector(".hero"), tag: "HERO · WOOL & PIXELS" },
-  { el: document.getElementById("felt"), tag: "#FELT · NEEDLE-CRAFT" },
-  { el: document.getElementById("magnets"), tag: "#MAGNETS · NZ ROUTE" },
-  { el: document.getElementById("ai-lab"), tag: "#AI-LAB · SOUND & FILM" },
-  { el: document.getElementById("story"), tag: "#STORY · ABOUT STUDIO" },
-  { el: document.getElementById("contact"), tag: "#CONTACT · MAILBOX" }
-];
-blueprintSections.forEach(({ el, tag }) => {
-  if (!el || el.querySelector(".blueprint-badge")) return;
-  const badge = document.createElement("span");
-  badge.className = "blueprint-badge";
-  badge.setAttribute("aria-hidden", "true");
-  badge.textContent = tag;
-  el.append(badge);
-});
-
-let blueprintOn = false;
-function syncGridButton() {
-  if (!gridToggleBtn) return;
-  gridToggleBtn.setAttribute("aria-pressed", String(blueprintOn));
-  const label = language === "zh"
-    ? (blueprintOn ? "关闭设计师缝线网格" : "开启设计师缝线网格")
-    : (blueprintOn ? "Hide studio stitch grid" : "Show studio stitch grid");
-  gridToggleBtn.setAttribute("aria-label", label);
-  gridToggleBtn.title = label;
-}
-if (gridToggleBtn) {
-  gridToggleBtn.addEventListener("click", () => {
-    blueprintOn = !blueprintOn;
-    document.body.classList.toggle("is-blueprint", blueprintOn);
-    syncGridButton();
-    playWoolChime(blueprintOn ? 783.99 : 523.25);
-    if (blueprintOn) spawnFernLeaves(6);
   });
 }
 
